@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   title: 'NEXGEN ARENA & CAFE — Play. Eat. Repeat.',
   description:
     'Sports arena, PS5 & Counter-Strike gaming, indoor tables, and late-night café fuel open daily 4 PM – 5 AM.',
+  icons: {
+    icon: '/nexgen-removebg-preview.png',
+  },
   openGraph: {
     title: 'NEXGEN ARENA & CAFE — Play. Eat. Repeat.',
     description:
