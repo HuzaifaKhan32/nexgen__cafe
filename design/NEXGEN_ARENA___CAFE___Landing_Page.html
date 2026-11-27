@@ -1,0 +1,1914 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXGEN ARENA &amp; CAFE — Play. Eat. Repeat.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="29bc069468bccf32===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF2A3C',
+        'on-primary': '#070910',
+        'secondary': '#1E6BFF',
+        'on-secondary': '#FEFEFD',
+        'crimson-red': '#FF2A3C',
+        'on-crimson-red': '#070910',
+        'electric-blue': '#1E6BFF',
+        'on-electric-blue': '#FEFEFD',
+        'sky-blue': '#3898FF',
+        'warm-amber': '#FFB800',
+        'on-warm-amber': '#070910',
+        'ground': '#070910',
+        'on-ground': '#EFE9DF',
+        'surface': '#090D18',
+        'on-surface': '#EFE9DF',
+        'deep-navy': '#090D18',
+        'on-deep-navy': '#EFE9DF',
+        'navy-surface': '#0D1322',
+        'on-navy-surface': '#EFE9DF',
+        'burgundy': '#1D0B12',
+        'on-burgundy': '#EFE9DF',
+        'warm-off-white': '#EFE9DF',
+        'surface-container-low': '#0A0E1A',
+        'on-surface-container-low': '#EFE9DF',
+        'surface-container': '#0D1322',
+        'on-surface-container': '#EFE9DF',
+        'surface-container-high': '#141B2D',
+        'on-surface-container-high': '#EFE9DF',
+        'on-surface-variant': '#C4C8D4',
+        'outline': '#2D3852',
+        'outline-variant': '#1D253B',
+        'light-card': '#EFE9DF',
+        'on-light-card': '#070910',
+        'light-card-muted': '#3C4252',
+        'error': '#FF5449',
+        'on-error': '#070910',
+        'success': '#3898FF',
+        'on-success': '#070910',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['80px', { lineHeight: '74px', letterSpacing: '-2px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-0.75px', fontWeight: '900' }],
+        'display-md': ['56px', { lineHeight: '54px', letterSpacing: '-1.25px', fontWeight: '900' }],
+        'display-md-mobile': ['28px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'headline-lg': ['40px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-sm': ['24px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Subtle Film Grain */
+    .arena-film-grain {
+      background-image: radial-gradient(rgba(239, 233, 223, 0.035) 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+    }
+
+    /* Venue Spotlights & Atmospheric Light Fields (Electric Blue / Hot Red / Restrained Cafe Amber) */
+    .atmo-blue {
+      background: radial-gradient(ellipse 68% 58% at 50% 50%, rgba(30, 107, 255, 0.22), rgba(56, 152, 255, 0.07) 48%, transparent 76%);
+    }
+
+    .atmo-red {
+      background: radial-gradient(ellipse 68% 58% at 50% 50%, rgba(255, 42, 60, 0.19), rgba(255, 42, 60, 0.06) 48%, transparent 76%);
+    }
+
+    .atmo-cafe-warm {
+      background: radial-gradient(ellipse 72% 62% at 68% 50%, rgba(255, 184, 0, 0.14), rgba(255, 102, 28, 0.05) 46%, transparent 76%);
+    }
+
+    /* Elevation & Shadow System */
+    .elev-recessed {
+      background-color: #06080F;
+      box-shadow:
+        inset 0 2px 10px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(0, 0, 0, 0.65),
+        0 1px 0 rgba(56, 152, 255, 0.06);
+    }
+
+    .elev-low {
+      box-shadow:
+        inset 1px 1px 0 rgba(239, 233, 223, 0.08),
+        2px 3px 6px rgba(0, 0, 0, 0.68),
+        6px 10px 18px -4px rgba(0, 0, 0, 0.58);
+    }
+
+    .elev-med {
+      box-shadow:
+        inset 1px 1px 0 rgba(56, 152, 255, 0.14),
+        3px 5px 10px rgba(0, 0, 0, 0.78),
+        10px 18px 34px -6px rgba(0, 0, 0, 0.78),
+        18px 28px 54px -12px rgba(0, 0, 0, 0.62);
+    }
+
+    .elev-high {
+      box-shadow:
+        inset 1px 1px 0 rgba(56, 152, 255, 0.18),
+        4px 6px 12px rgba(0, 0, 0, 0.84),
+        14px 26px 52px -8px rgba(0, 0, 0, 0.88),
+        24px 40px 76px -14px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Solid White / Warm Off-White Physical Service Cards with Subtle Right-Edge Thickness */
+    .card-white-physical {
+      background-color: #F7F4EE;
+      color: #070910;
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.98),
+        inset -4px 0 0 rgba(212, 207, 198, 0.92),
+        inset -1px 0 0 rgba(124, 130, 145, 0.55),
+        inset 0 -3px 0 rgba(206, 201, 192, 0.72),
+        3px 5px 8px rgba(0, 0, 0, 0.86),
+        14px 22px 40px -6px rgba(0, 0, 0, 0.88),
+        26px 38px 72px -10px rgba(0, 0, 0, 0.78);
+    }
+
+    /* Directional Blue / Red Environmental Light Spill + Deep Right-Bottom Shadow Falloff */
+    .shadow-env-blue {
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.98),
+        inset -4px 0 0 rgba(205, 212, 224, 0.92),
+        inset -1px 0 0 rgba(56, 152, 255, 0.38),
+        inset 0 -3px 0 rgba(198, 204, 218, 0.72),
+        -12px -10px 38px -12px rgba(30, 107, 255, 0.34),
+        3px 5px 8px rgba(0, 0, 0, 0.88),
+        14px 22px 42px -6px rgba(0, 0, 0, 0.9),
+        28px 40px 76px -10px rgba(0, 0, 0, 0.8);
+    }
+
+    .shadow-env-red {
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.98),
+        inset -4px 0 0 rgba(218, 206, 208, 0.92),
+        inset -1px 0 0 rgba(255, 42, 60, 0.38),
+        inset 0 -3px 0 rgba(212, 200, 202, 0.72),
+        12px -10px 38px -12px rgba(255, 42, 60, 0.32),
+        3px 5px 8px rgba(0, 0, 0, 0.88),
+        14px 22px 42px -6px rgba(0, 0, 0, 0.9),
+        28px 40px 76px -10px rgba(0, 0, 0, 0.8);
+    }
+
+    .shadow-env-dual {
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.98),
+        inset -4px 0 0 rgba(210, 208, 214, 0.92),
+        inset -1px 0 0 rgba(124, 130, 145, 0.48),
+        inset 0 -3px 0 rgba(204, 200, 198, 0.72),
+        -12px -8px 36px -12px rgba(30, 107, 255, 0.28),
+        12px 10px 36px -12px rgba(255, 42, 60, 0.26),
+        3px 5px 8px rgba(0, 0, 0, 0.88),
+        16px 24px 46px -6px rgba(0, 0, 0, 0.92),
+        28px 42px 80px -10px rgba(0, 0, 0, 0.82);
+    }
+
+    /* Near-Black Environment-Emerging Dark Surfaces (for non-service dark containers) */
+    .card-navy,
+    .card-navy-deep,
+    .card-burgundy {
+      background: linear-gradient(165deg, rgba(10, 14, 24, 0.86) 0%, rgba(7, 9, 16, 0.96) 100%);
+    }
+
+    .edge-light-blue {
+      box-shadow:
+        inset 1px 1px 0 rgba(56, 152, 255, 0.24),
+        -10px -8px 34px -14px rgba(30, 107, 255, 0.24),
+        10px 22px 46px -8px rgba(0, 0, 0, 0.94),
+        0 4px 10px rgba(0, 0, 0, 0.78);
+    }
+
+    .edge-light-red {
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 42, 60, 0.24),
+        10px -8px 34px -14px rgba(255, 42, 60, 0.22),
+        10px 22px 46px -8px rgba(0, 0, 0, 0.94),
+        0 4px 10px rgba(0, 0, 0, 0.78);
+    }
+
+    .edge-light-dual {
+      box-shadow:
+        inset 1px 1px 0 rgba(56, 152, 255, 0.22),
+        inset -1px -1px 0 rgba(255, 42, 60, 0.18),
+        -10px -6px 32px -14px rgba(30, 107, 255, 0.22),
+        10px 8px 32px -14px rgba(255, 42, 60, 0.2),
+        12px 24px 50px -8px rgba(0, 0, 0, 0.95);
+    }
+
+    .edge-light-amber {
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 184, 0, 0.22),
+        10px -6px 32px -14px rgba(255, 184, 0, 0.16),
+        -8px 8px 28px -14px rgba(30, 107, 255, 0.14),
+        10px 22px 46px -8px rgba(0, 0, 0, 0.94);
+    }
+
+    /* Physical Stage & Deep Right-Bottom Occlusion Backplate */
+    .physical-stage {
+      position: relative;
+      perspective: 1100px;
+    }
+
+    .physical-backplate {
+      position: absolute;
+      inset: 8px -8px -12px 8px;
+      border-radius: 10px;
+      background: rgba(3, 5, 10, 0.94);
+      border: 1px solid rgba(56, 152, 255, 0.10);
+      box-shadow: 12px 24px 48px -6px rgba(0, 0, 0, 0.96);
+      pointer-events: none;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+
+    /* Zone Cards: Tight Contact Shadow at Rest, Bright Alternating Neon-Glow Only on Hover */
+    .neon-glow-white,
+    .neon-glow-red,
+    .neon-glow-blue,
+    .neon-glow-yellow {
+      box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.72);
+    }
+
+    .neon-glow-white:hover {
+      box-shadow:
+        -10px -8px 44px -4px rgba(30, 107, 255, 0.72),
+        12px 14px 52px -4px rgba(255, 42, 60, 0.56),
+        0 22px 48px -8px rgba(0, 0, 0, 0.92);
+    }
+
+    .neon-glow-red:hover {
+      box-shadow:
+        -10px -8px 46px -2px rgba(56, 152, 255, 0.80),
+        12px 16px 56px -4px rgba(30, 107, 255, 0.62),
+        0 22px 48px -8px rgba(0, 0, 0, 0.92);
+    }
+
+    .neon-glow-blue:hover {
+      box-shadow:
+        -10px -8px 46px -2px rgba(255, 42, 60, 0.80),
+        12px 16px 56px -4px rgba(255, 42, 60, 0.62),
+        0 22px 48px -8px rgba(0, 0, 0, 0.92);
+    }
+
+    .neon-glow-yellow:hover {
+      box-shadow:
+        -12px -8px 48px -2px rgba(255, 42, 60, 0.68),
+        14px 16px 56px -2px rgba(56, 152, 255, 0.72),
+        0 22px 48px -8px rgba(0, 0, 0, 0.92);
+    }
+
+    /* 3D Perspective & Layered Depth Cards */
+    [data-tilt-card] {
+      position: relative;
+      z-index: 1;
+      will-change: transform, box-shadow;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease-out;
+    }
+
+    [data-tilt-card].is-tilting {
+      transform-style: preserve-3d;
+      transition: transform 80ms ease-out, box-shadow 80ms ease-out, border-color 180ms ease-out;
+    }
+
+    [data-tilt-layer] {
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-tilt-card].is-tilting [data-tilt-layer] {
+      transition: transform 80ms ease-out;
+    }
+
+    /* Border animations disabled — :before rotating glow handles hover energy */
+    .liquid-border {
+      display: none;
+    }
+
+    .badge-lime {
+      background-color: #C8FF2E;
+      color: #070910;
+    }
+
+    .card-specular {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.08), transparent 70%);
+      transition: opacity 220ms ease-out;
+      z-index: 25;
+    }
+
+    [data-tilt-card]:hover .card-specular,
+    [data-tilt-card].is-tilting .card-specular {
+      opacity: 1;
+    }
+
+    @property --glow-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes conicGlowSpin {
+      from { --glow-angle: 0deg; }
+      to { --glow-angle: 360deg; }
+    }
+
+    /* Smooth 360-Degree Rotating Conic Glow Behind Cards & Buttons (Hover Only) */
+    .physical-stage {
+      z-index: 1;
+    }
+
+    .physical-stage::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 26px;
+      background: conic-gradient(
+        from var(--glow-angle),
+        rgba(30, 107, 255, 0.92) 0deg,
+        rgba(56, 152, 255, 0.55) 90deg,
+        rgba(255, 42, 60, 0.92) 180deg,
+        rgba(255, 42, 60, 0.55) 270deg,
+        rgba(30, 107, 255, 0.92) 360deg
+      );
+      filter: blur(22px);
+      opacity: 0;
+      z-index: -1;
+      pointer-events: none;
+      transition: opacity 260ms ease-out;
+    }
+
+    .physical-stage:hover::before {
+      opacity: 0.9;
+      animation: conicGlowSpin 3.4s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-tilt-card],
+      [data-tilt-layer],
+      .physical-backplate {
+        transform: none !important;
+        transition: border-color 150ms ease-out !important;
+      }
+      .physical-stage:hover::before {
+        animation: none !important;
+      }
+    }
+
+    /* Hollow Neon-Outline Single-Line Display Typography (Clean steady ignition on viewport entry) */
+    @keyframes neonRedIgnite {
+      0%   { color: rgba(255, 42, 60, 0.04); -webkit-text-stroke: 2px rgba(255, 42, 60, 0.34); text-shadow: none; }
+      18%  { color: rgba(255, 42, 60, 0.10); -webkit-text-stroke: 2px rgba(255, 42, 60, 0.78); text-shadow: 0 0 14px rgba(255, 42, 60, 0.45); }
+      28%  { color: rgba(255, 42, 60, 0.06); -webkit-text-stroke: 2px rgba(255, 42, 60, 0.50); text-shadow: 0 0 6px rgba(255, 42, 60, 0.20); }
+      100% { color: rgba(255, 42, 60, 0.14); -webkit-text-stroke: 2px #FF2A3C; text-shadow: 0 0 18px rgba(255, 42, 60, 0.65), 0 0 46px rgba(255, 42, 60, 0.44), 0 0 88px rgba(255, 42, 60, 0.28), 0 0 132px rgba(255, 42, 60, 0.16); }
+    }
+
+    @keyframes neonBlueIgnite {
+      0%   { color: rgba(30, 107, 255, 0.04); -webkit-text-stroke: 2px rgba(30, 107, 255, 0.34); text-shadow: none; }
+      18%  { color: rgba(30, 107, 255, 0.10); -webkit-text-stroke: 2px rgba(30, 107, 255, 0.78); text-shadow: 0 0 14px rgba(30, 107, 255, 0.45); }
+      28%  { color: rgba(30, 107, 255, 0.06); -webkit-text-stroke: 2px rgba(30, 107, 255, 0.50); text-shadow: 0 0 6px rgba(30, 107, 255, 0.20); }
+      100% { color: rgba(30, 107, 255, 0.14); -webkit-text-stroke: 2px #1E6BFF; text-shadow: 0 0 18px rgba(30, 107, 255, 0.65), 0 0 46px rgba(30, 107, 255, 0.44), 0 0 88px rgba(30, 107, 255, 0.28), 0 0 132px rgba(30, 107, 255, 0.16); }
+    }
+
+    @keyframes neonAmberIgnite {
+      0%   { color: rgba(255, 184, 0, 0.04); -webkit-text-stroke: 2px rgba(255, 184, 0, 0.34); text-shadow: none; }
+      18%  { color: rgba(255, 184, 0, 0.10); -webkit-text-stroke: 2px rgba(255, 184, 0, 0.78); text-shadow: 0 0 14px rgba(255, 184, 0, 0.45); }
+      28%  { color: rgba(255, 184, 0, 0.06); -webkit-text-stroke: 2px rgba(255, 184, 0, 0.50); text-shadow: 0 0 6px rgba(255, 184, 0, 0.20); }
+      100% { color: rgba(255, 184, 0, 0.14); -webkit-text-stroke: 2px #FFB800; text-shadow: 0 0 18px rgba(255, 184, 0, 0.62), 0 0 46px rgba(255, 184, 0, 0.42), 0 0 88px rgba(255, 184, 0, 0.26), 0 0 132px rgba(255, 184, 0, 0.15); }
+    }
+
+    @keyframes neonTubeSteadyIgnite {
+      0%   { opacity: 0.12; }
+      18%  { opacity: 0.55; }
+      28%  { opacity: 0.38; }
+      100% { opacity: 1; }
+    }
+
+    .neon-char {
+      display: inline;
+    }
+
+    .neon-outline-red,
+    .neon-outline-blue,
+    .neon-outline-amber {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      white-space: nowrap;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .neon-outline-red .neon-char {
+      color: rgba(255, 42, 60, 0.04);
+      -webkit-text-stroke: 2px rgba(255, 42, 60, 0.34);
+      text-shadow: none;
+    }
+
+    .neon-outline-blue .neon-char {
+      color: rgba(30, 107, 255, 0.04);
+      -webkit-text-stroke: 2px rgba(30, 107, 255, 0.34);
+      text-shadow: none;
+    }
+
+    .neon-outline-amber .neon-char {
+      color: rgba(255, 184, 0, 0.04);
+      -webkit-text-stroke: 2px rgba(255, 184, 0, 0.34);
+      text-shadow: none;
+    }
+
+    .neon-outline-red.is-ignited .neon-char {
+      animation: neonRedIgnite 1.5s ease-out calc(var(--i, 0) * 140ms) both;
+    }
+
+    .neon-outline-blue.is-ignited .neon-char {
+      animation: neonBlueIgnite 1.5s ease-out calc(var(--i, 0) * 140ms) both;
+    }
+
+    .neon-outline-amber.is-ignited .neon-char {
+      animation: neonAmberIgnite 1.5s ease-out calc(var(--i, 0) * 140ms) both;
+    }
+
+    /* Vertical Neon Tube Lights (Hot white-tinted central core + soft wide glowing aura, clean glowing ends) */
+    .tubelight-left-blue {
+      position: absolute;
+      left: 6px;
+      width: 7px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #3898FF 0%, #EFF6FF 12%, #FFFFFF 50%, #EFF6FF 88%, #3898FF 100%);
+      box-shadow:
+        0 0 8px 2px rgba(235, 245, 255, 0.78),
+        0 0 22px 6px rgba(56, 152, 255, 0.85),
+        0 0 54px 16px rgba(30, 107, 255, 0.56),
+        18px 0 96px 28px rgba(30, 107, 255, 0.30);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .tubelight-right-red {
+      position: absolute;
+      right: 6px;
+      width: 7px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #FF2A3C 0%, #FFF0F2 12%, #FFFFFF 50%, #FFF0F2 88%, #FF2A3C 100%);
+      box-shadow:
+        0 0 8px 2px rgba(255, 240, 242, 0.78),
+        0 0 22px 6px rgba(255, 42, 60, 0.85),
+        0 0 54px 16px rgba(255, 42, 60, 0.56),
+        -18px 0 96px 28px rgba(255, 42, 60, 0.30);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .tubelight-left-blue.is-ignited,
+    .tubelight-right-red.is-ignited {
+      animation: neonTubeSteadyIgnite 1.6s ease-out calc(var(--tube-i, 0) * 220ms) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .neon-char,
+      .tubelight-left-blue,
+      .tubelight-right-red {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+      .neon-outline-red .neon-char {
+        color: rgba(255, 42, 60, 0.14);
+        -webkit-text-stroke: 2px #FF2A3C;
+        text-shadow: 0 0 18px rgba(255, 42, 60, 0.65), 0 0 46px rgba(255, 42, 60, 0.44), 0 0 88px rgba(255, 42, 60, 0.28);
+      }
+      .neon-outline-blue .neon-char {
+        color: rgba(30, 107, 255, 0.14);
+        -webkit-text-stroke: 2px #1E6BFF;
+        text-shadow: 0 0 18px rgba(30, 107, 255, 0.65), 0 0 46px rgba(30, 107, 255, 0.44), 0 0 88px rgba(30, 107, 255, 0.28);
+      }
+      .neon-outline-amber .neon-char {
+        color: rgba(255, 184, 0, 0.14);
+        -webkit-text-stroke: 2px #FFB800;
+        text-shadow: 0 0 18px rgba(255, 184, 0, 0.62), 0 0 46px rgba(255, 184, 0, 0.42), 0 0 88px rgba(255, 184, 0, 0.26);
+      }
+      [data-scroll-reveal],
+      [data-hero-reveal] {
+        opacity: 1 !important;
+        translate: none !important;
+        scale: none !important;
+        filter: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Hero Entrance Animations (Standalone translate/scale keeps poster tilts intact) */
+    @keyframes heroFadeUp {
+      0% {
+        opacity: 0;
+        translate: 0 34px;
+        scale: 0.96;
+      }
+      100% {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+
+    [data-hero-reveal] {
+      animation: heroFadeUp 950ms cubic-bezier(0.22, 1, 0.36, 1) var(--hero-delay, 0ms) both;
+      will-change: opacity, translate, scale;
+    }
+
+    /* Scroll-Based Viewport Reveal Animations (Uses CSS translate & scale so rotate-* & 3D tilt transforms stay intact) */
+    [data-scroll-reveal] {
+      opacity: 0;
+      transition:
+        opacity 1050ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        translate 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        scale 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        filter 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+      will-change: opacity, translate, scale;
+    }
+
+    [data-scroll-reveal="up"] {
+      translate: 0 42px;
+    }
+
+    [data-scroll-reveal="card"] {
+      translate: 0 56px;
+      scale: 0.92;
+    }
+
+    [data-scroll-reveal="left"] {
+      translate: -64px 0;
+    }
+
+    [data-scroll-reveal="right"] {
+      translate: 64px 0;
+    }
+
+    [data-scroll-reveal="feature-left"] {
+      translate: -76px 24px;
+      scale: 0.91;
+      filter: brightness(0.72);
+    }
+
+    [data-scroll-reveal="feature-right"] {
+      translate: 76px 24px;
+      scale: 0.91;
+      filter: brightness(0.72);
+    }
+
+    [data-scroll-reveal="card-left"] {
+      translate: -72px 36px;
+      scale: 0.90;
+    }
+
+    [data-scroll-reveal="card-right"] {
+      translate: 72px 36px;
+      scale: 0.90;
+    }
+
+    [data-scroll-reveal="card-left"] [data-tilt-layer="image"] {
+      opacity: 0;
+      translate: -44px 20px;
+      scale: 0.93;
+      transition:
+        opacity 1150ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 120ms),
+        translate 1200ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 120ms),
+        scale 1200ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 120ms);
+    }
+
+    [data-scroll-reveal="card-right"] [data-tilt-layer="image"] {
+      opacity: 0;
+      translate: 44px 20px;
+      scale: 0.93;
+      transition:
+        opacity 1150ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 120ms),
+        translate 1200ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 120ms),
+        scale 1200ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 120ms);
+    }
+
+    [data-scroll-reveal="card-left"].is-revealed [data-tilt-layer="image"],
+    [data-scroll-reveal="card-right"].is-revealed [data-tilt-layer="image"] {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+
+    [data-scroll-reveal].is-revealed {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      filter: brightness(1);
+    }
+
+    /* Tactile Arcade Cabinet Gaming Buttons with Card-Matched Neon Shadows */
+    .arcade-btn {
+      position: relative;
+      border-radius: 9999px;
+      transition:
+        transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 180ms ease-out;
+    }
+
+    .arcade-btn-red {
+      background: linear-gradient(180deg, #FF4757 0%, #FF2A3C 62%, #E0192B 100%);
+      border: 2px solid #FF6B78;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.42),
+        0 5px 0 #8F0A17,
+        0 6px 14px -2px rgba(0, 0, 0, 0.78);
+    }
+
+    .arcade-btn-red:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.55),
+        0 7px 0 #8F0A17,
+        -10px -8px 46px -2px rgba(56, 152, 255, 0.80),
+        12px 16px 56px -4px rgba(255, 42, 60, 0.72),
+        0 22px 48px -8px rgba(0, 0, 0, 0.92);
+    }
+
+    .arcade-btn-red:active {
+      transform: translateY(3px);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.28),
+        0 2px 0 #8F0A17,
+        0 6px 14px -4px rgba(0, 0, 0, 0.90);
+    }
+
+    .arcade-btn-blue {
+      background: linear-gradient(180deg, #1A2F5E 0%, #0E1A36 65%, #091228 100%);
+      border: 2px solid #3898FF;
+      box-shadow:
+        inset 0 2px 0 rgba(125, 189, 255, 0.35),
+        0 5px 0 #0A3D91,
+        0 6px 14px -2px rgba(0, 0, 0, 0.78);
+    }
+
+    .arcade-btn-blue:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 2px 0 rgba(155, 206, 255, 0.50),
+        0 7px 0 #0A3D91,
+        -10px -8px 46px -2px rgba(255, 42, 60, 0.78),
+        12px 16px 56px -4px rgba(30, 107, 255, 0.72),
+        0 22px 48px -8px rgba(0, 0, 0, 0.92);
+    }
+
+    .arcade-btn-blue:active {
+      transform: translateY(3px);
+      box-shadow:
+        inset 0 2px 0 rgba(125, 189, 255, 0.25),
+        0 2px 0 #0A3D91,
+        0 6px 14px -4px rgba(0, 0, 0, 0.90);
+    }
+
+    /* Tactile Arcade Small Pills Inside Cards (3D lip at rest, neon glow on hover) */
+    .arcade-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 9999px;
+      transition:
+        transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .arcade-pill-blue {
+      background: linear-gradient(180deg, #3898FF 0%, #1E6BFF 70%, #1655D4 100%);
+      border: 1.5px solid #6BB5FF;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+        0 3px 0 #0D3A99,
+        0 4px 8px -2px rgba(0, 0, 0, 0.45);
+    }
+
+    .arcade-pill-red {
+      background: linear-gradient(180deg, #FF4757 0%, #FF2A3C 70%, #E0192B 100%);
+      border: 1.5px solid #FF7A85;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+        0 3px 0 #8F0A17,
+        0 4px 8px -2px rgba(0, 0, 0, 0.45);
+    }
+
+    .arcade-pill-dark {
+      background: linear-gradient(180deg, #1E2942 0%, #0B1222 75%, #060A14 100%);
+      border: 1.5px solid rgba(255, 184, 0, 0.45);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.18),
+        0 3px 0 #03060C,
+        0 4px 8px -2px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-tilt-card]:hover .arcade-pill-blue {
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+        0 3px 0 #0D3A99,
+        0 0 14px rgba(30, 107, 255, 0.55);
+    }
+
+    [data-tilt-card]:hover .arcade-pill-red {
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+        0 3px 0 #8F0A17,
+        0 0 14px rgba(255, 42, 60, 0.55);
+    }
+
+    [data-tilt-card]:hover .arcade-pill-dark {
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+        0 3px 0 #03060C,
+        0 0 14px rgba(255, 184, 0, 0.42);
+    }
+
+    /* Mobile Hamburger Button & Smooth Card-Styled Menu Drawer */
+    .hamburger-line {
+      display: block;
+      width: 20px;
+      height: 2.5px;
+      border-radius: 9999px;
+      background-color: #EFE9DF;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease-out;
+      transform-origin: center;
+    }
+
+    .hamburger-btn.is-open .hamburger-line-1 {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .hamburger-btn.is-open .hamburger-line-2 {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger-btn.is-open .hamburger-line-3 {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    .mobile-menu-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition:
+        grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-menu-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .mobile-menu-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-ground text-on-ground font-body antialiased selection:bg-crimson-red selection:text-on-crimson-red">
+
+  <!-- 1. Top Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-outline-variant bg-ground/95">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-gutter-md px-gutter-md py-gutter-md md:px-page-margin">
+      <a href="#top" class="flex items-center shrink-0" aria-label="NEXGEN ARENA &amp; CAFE Home">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlQTt7AHxf9tG6xVBh9phGPJXF7ECjA5hnLIliLOxseBarbGZU1_OSRhBFlRLWO77RwtgFJeznBM6rfcNem_-xIViJQag0sIGGGZS0XXHY_JQm_L_o-kiwdlQ8d2hk7CnbilEAJCxzKwy24aTPI5aZODo7pYinAQcmBf-hK9sn4kcu5EGto3CxYRYkleP6L4ehpgJqvYaNJnliVeOUfKSYNxv3_96qmVgQfTI7jbnnPryE4hWd_LyV798" alt="NEXGEN ARENA &amp; CAFE" class="h-10 w-auto object-contain md:h-14 lg:h-16" data-stitch-original-src="4ffc14e82273c71d===../../uploads/whatsapp-image-2026-11-25-at-9-37-36-pm-89fa3b.jpg">
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden items-center gap-gutter-lg lg:flex">
+        <a href="#zones" class="font-body text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface" data-design-text-token="label-lg">Zones</a>
+        <a href="#ps5-slots" class="font-body text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface" data-design-text-token="label-lg">Gaming</a>
+        <a href="#cafe" class="font-body text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface" data-design-text-token="label-lg">Cafe</a>
+        <a href="#events" class="font-body text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface" data-design-text-token="label-lg">Schedule</a>
+        <a href="#reserve" class="font-body text-label-lg text-sky-blue transition-colors duration-state-change ease-state-change hover:text-on-surface" data-design-text-token="label-lg">Book Now</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-primary -->
+        <a href="#reserve" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden lg:inline-flex arcade-btn arcade-btn-red items-center justify-center gap-2 text-on-crimson-red px-5 py-2 font-headline text-label-lg uppercase tracking-wider">
+          <span data-design-text-token="label-lg">Reserve Spot</span>
+        </a>
+
+        <!-- Mobile Arcade Hamburger Button -->
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="lg:hidden hamburger-btn arcade-btn arcade-btn-blue inline-flex h-11 w-11 flex-col items-center justify-center gap-[4px] p-2">
+          <span class="hamburger-line hamburger-line-1"></span>
+          <span class="hamburger-line hamburger-line-2"></span>
+          <span class="hamburger-line hamburger-line-3"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Hamburger Menu Drawer (Card + Arcade Button Styling) -->
+    <div id="mobile-nav-drawer" class="lg:hidden mobile-menu-panel px-gutter-md">
+      <div class="mobile-menu-inner">
+        <div class="mb-gutter-md rounded-lg border-2 border-electric-blue/40 card-navy edge-light-dual p-gutter-lg flex flex-col gap-gutter-md">
+          <nav aria-label="Mobile navigation" class="flex flex-col gap-2">
+            <a href="#zones" class="mobile-menu-link flex items-center justify-between rounded-md px-3 py-2 font-headline text-title-md uppercase tracking-wider text-on-surface transition-colors hover:bg-electric-blue/15 hover:text-sky-blue">
+              <span>Zones</span>
+              <span class="material-symbols-outlined text-title-md text-sky-blue" aria-hidden="true">chevron_right</span>
+            </a>
+            <a href="#ps5-slots" class="mobile-menu-link flex items-center justify-between rounded-md px-3 py-2 font-headline text-title-md uppercase tracking-wider text-on-surface transition-colors hover:bg-electric-blue/15 hover:text-sky-blue">
+              <span>Gaming</span>
+              <span class="material-symbols-outlined text-title-md text-sky-blue" aria-hidden="true">chevron_right</span>
+            </a>
+            <a href="#cafe" class="mobile-menu-link flex items-center justify-between rounded-md px-3 py-2 font-headline text-title-md uppercase tracking-wider text-on-surface transition-colors hover:bg-electric-blue/15 hover:text-sky-blue">
+              <span>Cafe</span>
+              <span class="material-symbols-outlined text-title-md text-sky-blue" aria-hidden="true">chevron_right</span>
+            </a>
+            <a href="#events" class="mobile-menu-link flex items-center justify-between rounded-md px-3 py-2 font-headline text-title-md uppercase tracking-wider text-on-surface transition-colors hover:bg-electric-blue/15 hover:text-sky-blue">
+              <span>Schedule</span>
+              <span class="material-symbols-outlined text-title-md text-sky-blue" aria-hidden="true">chevron_right</span>
+            </a>
+          </nav>
+
+          <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-3">
+            <a href="#reserve" class="mobile-menu-link arcade-btn arcade-btn-red inline-flex w-full items-center justify-center gap-2 text-on-crimson-red px-5 py-2.5 font-headline text-label-lg uppercase tracking-wider">
+              <span>Reserve Spot</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <div class="grid grid-cols-2 gap-3">
+              <a href="#reserve" class="mobile-menu-link arcade-btn arcade-btn-blue inline-flex items-center justify-center gap-1.5 text-on-surface px-3 py-2 font-headline text-label-md uppercase tracking-wider">
+                <span>Book Slot</span>
+              </a>
+              <a href="#cafe" class="mobile-menu-link arcade-btn arcade-btn-blue inline-flex items-center justify-center gap-1.5 text-on-surface px-3 py-2 font-headline text-label-md uppercase tracking-wider">
+                <span>Order Now</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative overflow-x-clip">
+    <!-- Layer 3 & 5: Cursor-Reactive Irregular Technical Grid & Subtle Film Grain -->
+    <canvas id="arena-grid-canvas" class="pointer-events-none fixed inset-0 z-0 h-full w-full" aria-hidden="true" width="1280" height="7263"></canvas>
+    <div class="pointer-events-none fixed inset-0 z-0 arena-film-grain opacity-75" aria-hidden="true"></div>
+
+    <!-- 2. Hero Section (Full-Viewport Centered Cinematic Venue Presentation) -->
+    <section class="relative z-10 flex w-full min-h-[480px] sm:min-h-[540px] md:min-h-[calc(100dvh-5.5rem)] items-center justify-center overflow-hidden border-b border-outline-variant bg-ground">
+      <!-- Layer 1 & 2: Venue Photography + Red/Blue Venue Spotlights -->
+      <div class="absolute inset-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBY5HDMW6_wlSUlzhTwkSxKWobnJgWrasxl8E0lBI7qtnbXaK8JRZvXzdCpxcHhZ1B0s12J8i5F1BJSncJqYJSSW_Qr5yrIJv4LdnCIpu4wnczL57oWo0JbzdXlDlxTc3GcObWueCDl0m7CrXfc7tnANwWTR9L3UXQVKgecjmbnf1MUmnRr1CDa87UDnkZ1ckqwXAVC1ipzUWELeAJ80JlZeoG07C5A8Ouz-gjTO0OMEaF_VFS2R1ArXt4" alt="NEXGEN ARENA &amp; CAFE dark gaming lounge with PS5 stations and cafe energy" class="h-full w-full object-cover object-center opacity-55" data-stitch-original-src="c2cf024331983003===../../images/hero_arena_lounge.jpg">
+        <div class="absolute inset-0 bg-gradient-to-b from-ground/80 via-ground/40 to-ground"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-ground/85 via-transparent to-ground/85"></div>
+        <div class="absolute -left-24 -top-12 h-[320px] w-[360px] md:h-[500px] md:w-[580px] rounded-full atmo-blue" aria-hidden="true"></div>
+        <div class="absolute -right-20 bottom-0 h-[300px] w-[340px] md:h-[480px] md:w-[560px] rounded-full atmo-red" aria-hidden="true"></div>
+      </div>
+
+      <!-- Layer 4: Oversized Ghost Typography -->
+      <svg class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:block h-44 w-[760px] select-none" viewBox="0 0 760 176" aria-hidden="true">
+        <text x="380" y="146" text-anchor="middle" fill="#efe9df14" font-family="Barlow Condensed, sans-serif" font-size="168" font-weight="900" letter-spacing="-4">NEXGEN</text>
+      </svg>
+
+      <div class="relative mx-auto flex w-full max-w-5xl flex-col items-center justify-center gap-gutter-md md:gap-gutter-lg px-gutter-md py-10 sm:py-12 text-center md:px-page-margin md:py-section-lg">
+        <p data-hero-reveal style="--hero-delay: 80ms" class="font-headline text-headline-sm sm:text-headline-md md:text-headline-lg lg:text-display-md uppercase tracking-wider text-on-surface" data-design-text-token="display-md">NEXGEN ARENA &amp; CAFE · <span class="whitespace-nowrap">4 PM – 5 AM</span></p>
+
+        <!-- Dominant Editorial Statement inside Offset Hot-Red Poster Shape with Electric-Blue Backing -->
+        <div data-hero-reveal style="--hero-delay: 220ms" class="relative my-gutter-xs md:my-gutter-sm inline-block max-w-full">
+          <div class="pointer-events-none absolute -inset-1 translate-x-2 translate-y-2 md:translate-x-2.5 md:translate-y-2.5 rotate-1 rounded-sm bg-electric-blue/90" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -inset-1 -translate-x-1.5 -translate-y-1.5 -rotate-2 rounded-sm bg-ground/90 border-2 border-electric-blue/50" aria-hidden="true"></div>
+          <div class="relative -rotate-1 rounded-sm bg-crimson-red px-5 py-2.5 md:px-10 md:py-5 elev-high">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-crimson-red tracking-tight">PLAY. EAT. REPEAT.</h1>
+          </div>
+        </div>
+
+        <!-- COMPONENT: typography-body -->
+        <p data-hero-reveal style="--hero-delay: 380ms" data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-on-surface max-w-md text-pretty">Food. Games. Friends. Late nights.</p>
+
+        <div data-hero-reveal style="--hero-delay: 520ms" class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-gutter-md pt-gutter-xs">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="#reserve" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="arcade-btn arcade-btn-red inline-flex shrink-0 items-center justify-center gap-2 text-on-crimson-red px-5 py-2.5 sm:px-6 md:px-7 md:py-3 font-headline text-label-md sm:text-label-lg uppercase tracking-wider">
+            <span data-design-text-token="label-lg">BOOK YOUR SLOT</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="#cafe" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="arcade-btn arcade-btn-blue inline-flex shrink-0 items-center justify-center gap-2 text-on-surface px-5 py-2.5 sm:px-6 md:px-7 md:py-3 font-headline text-label-md sm:text-label-lg uppercase tracking-wider">
+            <span data-design-text-token="label-lg">ORDER NOW</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Timings & Crowd Schedule Strip -->
+    <section class="relative z-10 mx-auto max-w-7xl px-gutter-md pt-section-sm pb-gutter-md md:px-page-margin md:pt-section-md">
+      <div class="grid grid-cols-2 gap-gutter-lg border-y border-outline-variant py-gutter-lg lg:grid-cols-4">
+        <div data-scroll-reveal="up" style="--reveal-delay: 0ms" class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-headline-md text-sky-blue tabular-nums" data-design-text-token="headline-md">4 PM–5 AM</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Open Daily</span>
+        </div>
+
+        <div data-scroll-reveal="up" style="--reveal-delay: 110ms" class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-headline-md text-crimson-red tabular-nums" data-design-text-token="headline-md">MON–THU</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Family Only</span>
+        </div>
+
+        <div data-scroll-reveal="up" style="--reveal-delay: 220ms" class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">FRI–SUN</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mixed Get-Together</span>
+        </div>
+
+        <div data-scroll-reveal="up" style="--reveal-delay: 330ms" class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-headline-md text-warm-amber tabular-nums" data-design-text-token="headline-md">100%</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sports, Gaming &amp; Cafe</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Quick Category Strip (Solid White, Red, Blue, Yellow Funky Cards + Neon Glows) -->
+    <section id="zones" class="relative z-10 py-section-sm md:py-section-md">
+      <!-- Atmospheric Light & Architectural Markings -->
+      <div class="hidden lg:block tubelight-left-blue top-24 bottom-24" style="--tube-i:0" aria-hidden="true"></div>
+      <svg class="pointer-events-none absolute right-12 top-6 hidden lg:block h-5 w-48" viewBox="0 0 192 20" aria-hidden="true">
+        <text x="192" y="14" text-anchor="end" fill="rgba(239,233,223,0.14)" font-family="Source Code Pro, monospace" font-size="11" font-weight="600" letter-spacing="1.5">SEC-01 // NEXGEN FLOOR</text>
+      </svg>
+      <span class="pointer-events-none absolute left-14 top-1/2 -translate-y-1/2 hidden xl:block select-none neon-outline-red" style="font-size: 128px;" aria-hidden="true"><span class="neon-char" style="--i:0">P</span><span class="neon-char" style="--i:1">L</span><span class="neon-char" style="--i:2">A</span><span class="neon-char" style="--i:3">Y</span></span>
+
+      <div class="relative mx-auto max-w-7xl px-gutter-md md:px-page-margin">
+        <div class="mb-4 block xl:hidden select-none">
+          <span class="neon-outline-red inline-block" style="font-size: clamp(48px, 13vw, 72px);" aria-hidden="true"><span class="neon-char" style="--i:0">P</span><span class="neon-char" style="--i:1">L</span><span class="neon-char" style="--i:2">A</span><span class="neon-char" style="--i:3">Y</span></span>
+        </div>
+        <div class="grid grid-cols-1 gap-gutter-xl lg:grid-cols-12">
+
+          <!-- Card 1: Sports Arena (7 cols — White Card + Funky Tilt + Curvy Border + Blue/Red Neon Glow) -->
+          <div data-scroll-reveal="card-left" style="--reveal-delay: 0ms" class="physical-stage lg:col-span-7 lg:-rotate-1 transition-transform duration-state-change ease-state-change hover:rotate-0">
+            <article data-tilt-card="high" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex h-full flex-col justify-between overflow-hidden rounded-tl-xl rounded-tr-md rounded-br-xl rounded-bl-md border-[3px] border-electric-blue/80 bg-light-card text-on-light-card neon-glow-white">
+              <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+              <div class="card-specular" aria-hidden="true"></div>
+              <div data-tilt-layer="image" class="aspect-[16/9] w-full overflow-hidden bg-ground">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYSQVzUWfgwHeko8_laiy5lRX5u8iprEtqGvsbEPYqBvbsIw0HIKuhhjsrOSP_yWG5Rjl-BGdaiPJQ_4XeT09hNferFAg6mIFkCsa6uc6mpJdPQgigZM__6z0Ghi59u4RBXDTH1oD0IIYrlpm88FdhESrQrHGl9lG59RTbNCQ0b9DXRMitmdvU7j-NPbyqmWfZ1m6E3iZcmMpOK4AchnGsLzgEYkPsdEe25YSRSrQnlCjOovQST7ZDrkggvg" alt="NEXGEN Sports Arena Padel Court and Cricket Bowling Machine" class="h-full w-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="51422dcdf3b40262===../../images/zone_arena_hangout.jpg">
+              </div>
+              <div class="flex flex-1 flex-col justify-between gap-gutter-md p-gutter-lg md:p-gutter-xl">
+                <div class="flex flex-col gap-gutter-xs" data-tilt-layer="text">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h2 class="font-headline text-headline-sm text-on-light-card" data-design-text-token="headline-sm">Sports Arena</h2>
+                    <span data-tilt-layer="badge" class="arcade-pill arcade-pill-blue text-on-electric-blue px-3 py-1 font-label text-label-md uppercase tracking-wider" data-design-text-token="label-md">LIVE · COURTS</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-card-muted max-w-lg" data-design-text-token="body-md">Padel Court · Cricket with Bowling Machine.</p>
+                </div>
+                <div data-tilt-layer="cta">
+                  <a href="#ps5-slots" class="inline-flex items-center gap-1.5 font-headline text-label-lg uppercase tracking-wider text-on-light-card hover:text-electric-blue">
+                    <span data-design-text-token="label-lg">Explore Arena</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 2: Digital Gaming (5 cols — Red Card + Funky Tilt + Curvy Border + Electric-Blue Neon Glow) -->
+          <div data-scroll-reveal="card-right" style="--reveal-delay: 140ms" class="physical-stage lg:col-span-5 lg:rotate-1 transition-transform duration-state-change ease-state-change hover:rotate-0">
+            <article data-tilt-card="med" data-component-id="card-burgundy" data-component-type="card" data-component-variant="elevated" class="group flex h-full flex-col justify-between overflow-hidden rounded-tl-md rounded-tr-xl rounded-br-md rounded-bl-xl border-[3px] border-sky-blue/80 bg-crimson-red text-on-crimson-red neon-glow-red">
+              <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+              <div class="card-specular" aria-hidden="true"></div>
+              <div data-tilt-layer="image" class="aspect-[4/3] w-full overflow-hidden bg-ground">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCG3sW0Zi5FrwjCsgj59auQE6jqFtKEj3izP3lrX-h2VJKrhEVvENg3US8Ocr74e6u0zDXPWHBVSOH4xuUmtLHMcnVv6dI7zFWyhnEqrF7dVw1TJS-hH6Tj8A3Ocz_zGYFxcRqWPDZQ2-AifT_sB-zsEZI3-yoRvIbV_v1EFGncQxkfKeMh5sG7kndzQWyQijsGKOHcLpGG5NFTe8BxjWO5NpuMJPlcVNwvOqIqjNxOmzWLrSq7Qewi-A" alt="NEXGEN Digital Gaming PS5 pods and Counter-Strike PC setups" class="h-full w-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="7cb863c2cf9c3c58===../../images/zone_ps5_lounge.jpg">
+              </div>
+              <div class="flex flex-1 flex-col justify-between gap-gutter-md p-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs" data-tilt-layer="text">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h2 class="font-headline text-title-lg text-on-crimson-red" data-design-text-token="title-lg">Digital Gaming</h2>
+                    <span data-tilt-layer="badge" class="arcade-pill arcade-pill-red text-on-crimson-red px-3 py-1 font-label text-label-md uppercase tracking-wider" data-design-text-token="label-md">PS5 &amp; PC</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-crimson-red" data-design-text-token="body-sm">PS5 · Counter-Strike PC Games.</p>
+                </div>
+                <div data-tilt-layer="cta">
+                  <a href="#ps5-slots" class="inline-flex items-center gap-1.5 font-headline text-label-md uppercase tracking-wider text-on-crimson-red hover:underline">
+                    <span data-design-text-token="label-md">See Gaming Rigs</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 3: Indoor & Table Games (5 cols — Blue Card + Funky Tilt + Curvy Border + Hot-Red Neon Glow) -->
+          <div data-scroll-reveal="card-left" style="--reveal-delay: 140ms" class="physical-stage lg:col-span-5 lg:-rotate-1 transition-transform duration-state-change ease-state-change hover:rotate-0">
+            <article data-tilt-card="med" data-component-id="card-recessed" data-component-type="card" data-component-variant="elevated" class="group flex h-full flex-col justify-between overflow-hidden rounded-tl-md rounded-tr-xl rounded-br-md rounded-bl-xl border-[3px] border-crimson-red/85 bg-electric-blue text-on-electric-blue neon-glow-blue">
+              <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+              <div class="card-specular" aria-hidden="true"></div>
+              <div data-tilt-layer="image" class="aspect-[4/3] w-full overflow-hidden bg-ground">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUf3WwTk2eTMlRU-AeQXPqa9f06zT43wN9H143HWM9mfwKq71lgikDGUvEDh4zd9MZNYwkvFI9SdMWrfTSDtIPoahBUxC8-QCJ22PUljXqq4j6htDrXOdJBWiqcSeamVYTNefunsl7Dau9Tw3wV4_T8tdxyqkJA_GszYGv9chYt7SolVi9XECtM9YzBu7y9dRud3voVSjhoe9cZ8H-bbYLUQf-43zT2Q3qZnIlENefTs3eztL-Sk7cIE1w" alt="NEXGEN Indoor and Table Games Snooker, Pool, Carrom, and Foosball" class="h-full w-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="7e94b18ed6cf7712===../../images/zone_slots_arcade.jpg">
+              </div>
+              <div class="flex flex-1 flex-col justify-between gap-gutter-md p-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs" data-tilt-layer="text">
+                  <h2 class="font-headline text-title-lg text-on-electric-blue" data-design-text-token="title-lg">Indoor &amp; Table Games</h2>
+                  <p class="font-body text-body-sm text-on-electric-blue text-balance" data-design-text-token="body-sm">Snooker Table · Pool Table · Daboo / Carrom · Patti / Foosball.</p>
+                </div>
+                <div data-tilt-layer="cta">
+                  <a href="#ps5-slots" class="inline-flex items-center gap-1.5 font-headline text-label-md uppercase tracking-wider text-on-electric-blue hover:underline">
+                    <span data-design-text-token="label-md">Book a Table</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 4: Café & Lounge (7 cols — Yellow Card + Funky Tilt + Curvy Border + Red/Blue Neon Glow) -->
+          <div data-scroll-reveal="card-right" style="--reveal-delay: 260ms" class="physical-stage lg:col-span-7 lg:rotate-[0.75deg] transition-transform duration-state-change ease-state-change hover:rotate-0">
+            <article data-tilt-card="high" data-component-id="card-cafe-amber" data-component-type="card" data-component-variant="elevated" class="group flex h-full flex-col justify-between overflow-hidden rounded-tl-xl rounded-tr-md rounded-br-xl rounded-bl-md border-[3px] border-electric-blue/80 bg-warm-amber text-on-warm-amber neon-glow-yellow">
+              <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+              <div class="card-specular" aria-hidden="true"></div>
+              <div data-tilt-layer="image" class="aspect-[16/9] w-full overflow-hidden bg-ground">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrjwJddocFulfvVkzLr4ERMmxcc57gEPZ1yLNC2H7VvgENcuPWSUMYLZDJ_ez9MjM898kljReCXnwAcDKxXjRCNofjqzW2J7k0XVhEI-4u6njgYN4Uqcs4GjgxHuudMOyRxSXJs89CS3YpGeM-ZF5kLaSBrPpk4r9TQD3v1xaNw9NrJdWwWySGYTy38HQR7dWnC-XhlztQ3jw8vITd2X5Ostafsdrr8EoXNV9gRrm7TnqtR_iJbezpTQ" alt="NEXGEN Cafe food, drinks, and lounge experience" class="h-full w-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="8d0f7a836ca5dd40===../../images/zone_nexgen_cafe.jpg">
+              </div>
+              <div class="flex flex-1 flex-col justify-between gap-gutter-md p-gutter-lg md:p-gutter-xl">
+                <div class="flex flex-col gap-gutter-xs" data-tilt-layer="text">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h2 class="font-headline text-headline-sm text-on-warm-amber" data-design-text-token="headline-sm">Café &amp; Lounge</h2>
+                    <span data-tilt-layer="badge" class="arcade-pill arcade-pill-dark text-warm-amber px-3 py-1 font-label text-label-md uppercase tracking-wider" data-design-text-token="label-md">Open Till 5 AM</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-warm-amber max-w-lg" data-design-text-token="body-md">Café Food · Drinks · Lounge Experience.</p>
+                </div>
+                <div data-tilt-layer="cta">
+                  <a href="#cafe" class="inline-flex items-center gap-1.5 font-headline text-label-lg uppercase tracking-wider text-on-warm-amber hover:underline">
+                    <span data-design-text-token="label-lg">View Cafe Menu</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Staggered Feature Showcase (Embedded Background Photography + Ghost Type + Solid White Physical Cards) -->
+    <section id="ps5-slots" class="relative z-10 py-section-sm md:py-section-md">
+      <!-- Darkened Embedded Photographic Fragment & Atmospheric Light -->
+      <div class="pointer-events-none absolute inset-x-0 top-16 h-[560px] overflow-hidden opacity-[0.08]" aria-hidden="true">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBY5HDMW6_wlSUlzhTwkSxKWobnJgWrasxl8E0lBI7qtnbXaK8JRZvXzdCpxcHhZ1B0s12J8i5F1BJSncJqYJSSW_Qr5yrIJv4LdnCIpu4wnczL57oWo0JbzdXlDlxTc3GcObWueCDl0m7CrXfc7tnANwWTR9L3UXQVKgecjmbnf1MUmnRr1CDa87UDnkZ1ckqwXAVC1ipzUWELeAJ80JlZeoG07C5A8Ouz-gjTO0OMEaF_VFS2R1ArXt4" alt class="h-full w-full object-cover" data-stitch-original-src="c2cf024331983003===../../images/hero_arena_lounge.jpg">
+        <div class="absolute inset-0 bg-gradient-to-b from-ground via-transparent to-ground"></div>
+      </div>
+      <span class="pointer-events-none absolute right-14 top-12 hidden xl:block select-none neon-outline-blue" style="font-size: 124px;" aria-hidden="true"><span class="neon-char" style="--i:0">A</span><span class="neon-char" style="--i:1">R</span><span class="neon-char" style="--i:2">E</span><span class="neon-char" style="--i:3">N</span><span class="neon-char" style="--i:4">A</span></span>
+      <span class="pointer-events-none absolute left-14 bottom-32 hidden xl:block select-none neon-outline-red" style="font-size: 112px;" aria-hidden="true"><span class="neon-char" style="--i:0">C</span><span class="neon-char" style="--i:1">O</span><span class="neon-char" style="--i:2">M</span><span class="neon-char" style="--i:3">P</span><span class="neon-char" style="--i:4">E</span><span class="neon-char" style="--i:5">T</span><span class="neon-char" style="--i:6">E</span></span>
+      <div class="hidden lg:block tubelight-right-red top-10 h-72" style="--tube-i:1" aria-hidden="true"></div>
+      <div class="hidden lg:block tubelight-left-blue bottom-16 h-72" style="--tube-i:2" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-7xl px-gutter-md md:px-page-margin">
+        <div class="mb-4 block xl:hidden select-none">
+          <span class="neon-outline-blue inline-block" style="font-size: clamp(46px, 12vw, 68px);" aria-hidden="true"><span class="neon-char" style="--i:0">A</span><span class="neon-char" style="--i:1">R</span><span class="neon-char" style="--i:2">E</span><span class="neon-char" style="--i:3">N</span><span class="neon-char" style="--i:4">A</span></span>
+        </div>
+        <div class="flex flex-col gap-section-md">
+
+          <!-- Block 1: Image Left (7), Solid White Card Right (5) — Sports Arena -->
+          <div class="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
+            <div data-scroll-reveal="left" class="lg:col-span-7 overflow-hidden rounded-lg border-2 border-electric-blue/30 bg-navy-surface edge-light-blue -rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYSQVzUWfgwHeko8_laiy5lRX5u8iprEtqGvsbEPYqBvbsIw0HIKuhhjsrOSP_yWG5Rjl-BGdaiPJQ_4XeT09hNferFAg6mIFkCsa6uc6mpJdPQgigZM__6z0Ghi59u4RBXDTH1oD0IIYrlpm88FdhESrQrHGl9lG59RTbNCQ0b9DXRMitmdvU7j-NPbyqmWfZ1m6E3iZcmMpOK4AchnGsLzgEYkPsdEe25YSRSrQnlCjOovQST7ZDrkggvg" alt="NEXGEN Sports Arena Padel Court and Cricket Bowling Machine" class="aspect-[16/10] w-full object-cover" data-stitch-original-src="51422dcdf3b40262===../../images/zone_arena_hangout.jpg">
+            </div>
+            <div data-scroll-reveal="right" class="physical-stage lg:col-span-5">
+              <div class="physical-backplate" data-tilt-layer="backplate" aria-hidden="true"></div>
+              <article data-tilt-card="high" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between gap-gutter-lg rounded-lg border-2 border-electric-blue/35 card-white-physical shadow-env-blue p-gutter-xl">
+                <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+                <div class="card-specular" aria-hidden="true"></div>
+                <header class="flex flex-col gap-gutter-sm" data-tilt-layer="text">
+                  <span data-tilt-layer="badge" class="w-fit arcade-pill arcade-pill-blue text-on-electric-blue px-3 py-1 font-label text-label-md uppercase tracking-widest" data-design-text-token="label-md">Sports Arena</span>
+                  <h2 class="font-headline text-headline-md text-on-light-card" data-design-text-token="headline-md">Padel Court &amp; Cricket Bowling Machine</h2>
+                  <p class="font-body text-body-md text-light-card-muted" data-design-text-token="body-md">Floodlit Padel matches and high-speed Cricket bowling machine sessions built for serious rallies and squad rivalries.</p>
+                </header>
+                <footer data-tilt-layer="cta">
+                  <a href="#reserve" class="inline-flex items-center gap-2 font-headline text-label-lg uppercase tracking-wider text-on-light-card transition-colors duration-state-change ease-state-change hover:text-electric-blue">
+                    <span data-design-text-token="label-lg">Reserve Court / Pitch</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </article>
+            </div>
+          </div>
+
+          <!-- Block 2: Solid White Card Left (4), Image Right (8) — Digital Gaming -->
+          <div class="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
+            <div data-scroll-reveal="left" class="physical-stage order-2 lg:order-1 lg:col-span-4">
+              <div class="physical-backplate" data-tilt-layer="backplate" aria-hidden="true"></div>
+              <article data-tilt-card="med" data-component-id="card-showcase-burgundy" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between gap-gutter-lg rounded-lg border-2 border-crimson-red/35 card-white-physical shadow-env-red p-gutter-xl">
+                <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+                <div class="card-specular" aria-hidden="true"></div>
+                <header class="flex flex-col gap-gutter-sm" data-tilt-layer="text">
+                  <span data-tilt-layer="badge" class="w-fit arcade-pill arcade-pill-red text-on-crimson-red px-3 py-1 font-label text-label-md uppercase tracking-widest" data-design-text-token="label-md">Digital Gaming</span>
+                  <h2 class="font-headline text-headline-md text-on-light-card" data-design-text-token="headline-md">PS5 &amp; Counter-Strike PCs</h2>
+                  <p class="font-body text-body-md text-light-card-muted" data-design-text-token="body-md">4K PS5 lounge setups and high-refresh Counter-Strike PC stations tuned for zero-lag competitive play.</p>
+                </header>
+                <footer data-tilt-layer="cta">
+                  <a href="#reserve" class="inline-flex items-center gap-2 font-headline text-label-lg uppercase tracking-wider text-on-light-card transition-colors duration-state-change ease-state-change hover:text-crimson-red">
+                    <span data-design-text-token="label-lg">Book Gaming Rig</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </article>
+            </div>
+            <div data-scroll-reveal="right" class="order-1 lg:order-2 lg:col-span-8 overflow-hidden rounded-lg border-2 border-crimson-red/25 bg-navy-surface edge-light-red rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCG3sW0Zi5FrwjCsgj59auQE6jqFtKEj3izP3lrX-h2VJKrhEVvENg3US8Ocr74e6u0zDXPWHBVSOH4xuUmtLHMcnVv6dI7zFWyhnEqrF7dVw1TJS-hH6Tj8A3Ocz_zGYFxcRqWPDZQ2-AifT_sB-zsEZI3-yoRvIbV_v1EFGncQxkfKeMh5sG7kndzQWyQijsGKOHcLpGG5NFTe8BxjWO5NpuMJPlcVNwvOqIqjNxOmzWLrSq7Qewi-A" alt="NEXGEN PS5 pods and Counter-Strike PC gaming stations" class="aspect-[16/9] w-full object-cover" data-stitch-original-src="7cb863c2cf9c3c58===../../images/zone_ps5_lounge.jpg">
+            </div>
+          </div>
+
+          <div class="block xl:hidden select-none -mb-6">
+            <span class="neon-outline-red inline-block" style="font-size: clamp(42px, 11vw, 64px);" aria-hidden="true"><span class="neon-char" style="--i:0">C</span><span class="neon-char" style="--i:1">O</span><span class="neon-char" style="--i:2">M</span><span class="neon-char" style="--i:3">P</span><span class="neon-char" style="--i:4">E</span><span class="neon-char" style="--i:5">T</span><span class="neon-char" style="--i:6">E</span></span>
+          </div>
+
+          <!-- Block 3: Image Left (7), Solid White Card Right (5) — Indoor & Table Games -->
+          <div class="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
+            <div data-scroll-reveal="left" class="lg:col-span-7 overflow-hidden rounded-lg border-2 border-electric-blue/25 bg-navy-surface edge-light-blue -rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUf3WwTk2eTMlRU-AeQXPqa9f06zT43wN9H143HWM9mfwKq71lgikDGUvEDh4zd9MZNYwkvFI9SdMWrfTSDtIPoahBUxC8-QCJ22PUljXqq4j6htDrXOdJBWiqcSeamVYTNefunsl7Dau9Tw3wV4_T8tdxyqkJA_GszYGv9chYt7SolVi9XECtM9YzBu7y9dRud3voVSjhoe9cZ8H-bbYLUQf-43zT2Q3qZnIlENefTs3eztL-Sk7cIE1w" alt="NEXGEN Indoor and Table Games Snooker, Pool, Daboo Carrom, and Patti Foosball" class="aspect-[16/10] w-full object-cover" data-stitch-original-src="7e94b18ed6cf7712===../../images/zone_slots_arcade.jpg">
+            </div>
+            <div data-scroll-reveal="right" class="physical-stage lg:col-span-5">
+              <div class="physical-backplate" data-tilt-layer="backplate" aria-hidden="true"></div>
+              <article data-tilt-card="high" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between gap-gutter-lg rounded-lg border-2 border-electric-blue/35 card-white-physical shadow-env-blue p-gutter-xl">
+                <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+                <div class="card-specular" aria-hidden="true"></div>
+                <header class="flex flex-col gap-gutter-sm" data-tilt-layer="text">
+                  <span data-tilt-layer="badge" class="w-fit arcade-pill arcade-pill-blue text-on-electric-blue px-3 py-1 font-label text-label-md uppercase tracking-widest" data-design-text-token="label-md">Indoor &amp; Table Games</span>
+                  <h2 class="font-headline text-headline-md text-on-light-card" data-design-text-token="headline-md">Snooker, Pool, Daboo &amp; Patti</h2>
+                  <p class="font-body text-body-md text-light-card-muted" data-design-text-token="body-md">Tournament-grade Snooker Table, Pool Table, Daboo / Carrom boards, and Patti / Foosball tables for late-night rounds.</p>
+                </header>
+                <footer data-tilt-layer="cta">
+                  <a href="#reserve" class="inline-flex items-center gap-2 font-headline text-label-lg uppercase tracking-wider text-on-light-card transition-colors duration-state-change ease-state-change hover:text-electric-blue">
+                    <span data-design-text-token="label-lg">Book a Table</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </article>
+            </div>
+          </div>
+
+          <!-- Block 4: Solid White Card Left (5), Image Right (7) — Café & Lounge -->
+          <div class="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
+            <div data-scroll-reveal="left" class="physical-stage order-2 lg:order-1 lg:col-span-5">
+              <div class="physical-backplate" data-tilt-layer="backplate" aria-hidden="true"></div>
+              <article data-tilt-card="med" data-component-id="card-showcase-dark" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between gap-gutter-lg rounded-lg border-2 border-crimson-red/35 card-white-physical shadow-env-dual p-gutter-xl">
+                <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+                <div class="card-specular" aria-hidden="true"></div>
+                <header class="flex flex-col gap-gutter-sm" data-tilt-layer="text">
+                  <span data-tilt-layer="badge" class="w-fit arcade-pill arcade-pill-dark text-warm-amber px-3 py-1 font-label text-label-md uppercase tracking-widest" data-design-text-token="label-md">Café &amp; Lounge</span>
+                  <h2 class="font-headline text-headline-md text-on-light-card" data-design-text-token="headline-md">Café Food, Drinks &amp; Lounge</h2>
+                  <p class="font-body text-body-md text-light-card-muted" data-design-text-token="body-md">Refuel between matches with loaded café food, signature drinks, and relaxed lounge seating till 5 AM.</p>
+                </header>
+                <footer data-tilt-layer="cta">
+                  <a href="#cafe" class="inline-flex items-center gap-2 font-headline text-label-lg uppercase tracking-wider text-on-light-card transition-colors duration-state-change ease-state-change hover:text-crimson-red">
+                    <span data-design-text-token="label-lg">See Cafe Favorites</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </article>
+            </div>
+            <div data-scroll-reveal="right" class="order-1 lg:order-2 lg:col-span-7 overflow-hidden rounded-lg border-2 border-warm-amber/25 bg-navy-surface edge-light-amber rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrjwJddocFulfvVkzLr4ERMmxcc57gEPZ1yLNC2H7VvgENcuPWSUMYLZDJ_ez9MjM898kljReCXnwAcDKxXjRCNofjqzW2J7k0XVhEI-4u6njgYN4Uqcs4GjgxHuudMOyRxSXJs89CS3YpGeM-ZF5kLaSBrPpk4r9TQD3v1xaNw9NrJdWwWySGYTy38HQR7dWnC-XhlztQ3jw8vITd2X5Ostafsdrr8EoXNV9gRrm7TnqtR_iJbezpTQ" alt="NEXGEN Cafe and lounge food and iced drinks" class="aspect-[16/10] w-full object-cover" data-stitch-original-src="8d0f7a836ca5dd40===../../images/zone_nexgen_cafe.jpg">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Reservation Banner & Timings / Crowd Schedule -->
+    <section id="reserve" class="relative z-10 mx-auto max-w-7xl px-gutter-md py-section-sm md:px-page-margin md:py-section-md">
+      <div class="relative overflow-hidden rounded-lg border-2 border-electric-blue/30 card-navy edge-light-dual">
+        <div class="absolute inset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBY5HDMW6_wlSUlzhTwkSxKWobnJgWrasxl8E0lBI7qtnbXaK8JRZvXzdCpxcHhZ1B0s12J8i5F1BJSncJqYJSSW_Qr5yrIJv4LdnCIpu4wnczL57oWo0JbzdXlDlxTc3GcObWueCDl0m7CrXfc7tnANwWTR9L3UXQVKgecjmbnf1MUmnRr1CDa87UDnkZ1ckqwXAVC1ipzUWELeAJ80JlZeoG07C5A8Ouz-gjTO0OMEaF_VFS2R1ArXt4" alt="NEXGEN lounge interior" class="h-full w-full object-cover opacity-30" data-stitch-original-src="c2cf024331983003===../../images/hero_arena_lounge.jpg">
+          <div class="absolute inset-0 bg-gradient-to-r from-ground/95 via-ground/80 to-ground/60"></div>
+        </div>
+
+        <div class="relative grid grid-cols-1 items-center gap-gutter-xl p-gutter-xl lg:grid-cols-12 lg:p-section-sm">
+          <div data-scroll-reveal="left" class="flex flex-col gap-gutter-sm lg:col-span-7">
+            <span class="font-label text-label-md uppercase tracking-widest text-sky-blue" data-design-text-token="label-md">Open Daily · 4:00 PM to 5:00 AM</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Lock in your court, rig, or table before peak hours</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Monday–Thursday: Family Only · Friday–Sunday: Mixed Get-Together</p>
+          </div>
+
+          <div data-scroll-reveal="right" class="physical-stage lg:col-span-5">
+            <div class="physical-backplate" data-tilt-layer="backplate" aria-hidden="true"></div>
+            <div data-tilt-card="high" class="flex flex-col gap-gutter-md rounded-lg border-2 border-crimson-red/35 card-white-physical shadow-env-red p-gutter-xl">
+              <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+              <div class="flex items-center gap-gutter-sm" data-tilt-layer="text">
+                <span class="material-symbols-outlined text-headline-sm text-crimson-red" aria-hidden="true">event_available</span>
+                <span class="font-headline text-title-lg text-on-light-card" data-design-text-token="title-lg">Walk Right In</span>
+              </div>
+              <p data-tilt-layer="text" class="font-body text-body-md text-light-card-muted text-pretty" data-design-text-token="body-md">Pick your zone, choose your time, and walk right in.</p>
+              <a data-tilt-layer="cta" href="#top" class="arcade-btn arcade-btn-red inline-flex w-full items-center justify-center gap-2 text-on-crimson-red px-6 py-3 font-headline text-label-lg uppercase tracking-wider">
+                <span data-design-text-token="label-lg">Reserve Your Spot</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Stacked Overlapping Tilted Ribbons -->
+    <section class="relative z-10 mx-auto max-w-6xl px-gutter-md py-section-sm md:px-page-margin md:py-section-md">
+      <div data-scroll-reveal="up" class="flex flex-col items-center gap-gutter-lg text-center">
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">All Under One Roof.</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Discover What Makes NEXGEN Different.</p>
+        </div>
+
+        <div class="flex w-full max-w-4xl flex-col items-center gap-gutter-xs py-gutter-md">
+          <div class="inline-flex rotate-2 items-center justify-center bg-electric-blue text-on-electric-blue px-8 py-2 md:px-12 md:py-2.5">
+            <span class="whitespace-nowrap font-display text-headline-md md:text-display-md uppercase tracking-tight leading-none" data-design-text-token="display-md">PADEL &amp; CRICKET</span>
+          </div>
+
+          <div class="inline-flex -rotate-1 items-center justify-center bg-crimson-red text-on-crimson-red px-6 py-2 md:px-12 md:py-2.5">
+            <span class="whitespace-nowrap font-display text-headline-sm sm:text-headline-md md:text-display-md uppercase tracking-tight leading-none" data-design-text-token="display-md">SNOOKER, POOL &amp; PATTI FOOSBALL</span>
+          </div>
+
+          <div class="inline-flex rotate-1 items-center justify-center bg-warm-amber text-on-warm-amber px-10 py-2 md:px-16 md:py-2.5">
+            <span class="whitespace-nowrap font-display text-headline-md md:text-display-md uppercase tracking-tight leading-none" data-design-text-token="display-md">PS5 &amp; CS PC</span>
+          </div>
+
+          <div class="inline-flex -rotate-2 items-center justify-center bg-light-card text-on-light-card px-8 py-2 md:px-14 md:py-2.5">
+            <span class="whitespace-nowrap font-display text-headline-md md:text-display-md uppercase tracking-tight leading-none" data-design-text-token="display-md">4 PM – 5 AM</span>
+          </div>
+        </div>
+
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">And much more ...</p>
+      </div>
+    </section>
+
+    <!-- 8. Cafe & Food Spotlight (Warmer Amber/Orange Atmosphere + Overlapping Food Photography) -->
+    <section id="cafe" class="relative z-10 py-section-sm md:py-section-md">
+      <div class="pointer-events-none absolute inset-0 atmo-cafe-warm" aria-hidden="true"></div>
+      <div class="hidden lg:block tubelight-left-blue top-4 h-56" style="--tube-i:3" aria-hidden="true"></div>
+      <span class="pointer-events-none absolute left-14 top-4 hidden xl:block select-none neon-outline-amber" style="font-size: 112px;" aria-hidden="true"><span class="neon-char" style="--i:0">E</span><span class="neon-char" style="--i:1">A</span><span class="neon-char" style="--i:2">T</span></span>
+      <svg class="pointer-events-none absolute right-12 top-4 hidden lg:block h-5 w-48" viewBox="0 0 192 20" aria-hidden="true">
+        <text x="192" y="14" text-anchor="end" fill="rgba(255,184,0,0.22)" font-family="Source Code Pro, monospace" font-size="11" font-weight="600" letter-spacing="1.5">SEC-03 // CAFE COUNTER</text>
+      </svg>
+
+      <div class="relative mx-auto max-w-7xl px-gutter-md md:px-page-margin">
+        <div class="mb-4 block xl:hidden select-none">
+          <span class="neon-outline-amber inline-block" style="font-size: clamp(48px, 13vw, 72px);" aria-hidden="true"><span class="neon-char" style="--i:0">E</span><span class="neon-char" style="--i:1">A</span><span class="neon-char" style="--i:2">T</span></span>
+        </div>
+        <div class="grid grid-cols-1 items-center gap-gutter-xl rounded-lg border-2 border-warm-amber/25 card-navy edge-light-amber p-gutter-xl lg:grid-cols-12">
+          <div data-scroll-reveal="left" class="flex flex-col gap-gutter-lg lg:col-span-5">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md uppercase tracking-widest text-warm-amber" data-design-text-token="label-md">NexGen Cafe</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Fuel up before, during, and after the game.</h2>
+              <p id="cafe-spotlight-copy" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Double smash burgers, crispy loaded fries, cold-brew iced coffees, and thick shakes served straight to your pod or booth.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Cafe menu categories">
+              <button type="button" data-cafe-tab="burgers" class="cafe-pill arcade-btn arcade-btn-red text-on-crimson-red px-4 py-2 font-headline text-label-md uppercase tracking-wider">
+                <span data-design-text-token="label-md">Burgers &amp; Fries</span>
+              </button>
+              <button type="button" data-cafe-tab="shakes" class="cafe-pill arcade-btn arcade-btn-blue text-on-surface px-4 py-2 font-headline text-label-md uppercase tracking-wider">
+                <span data-design-text-token="label-md">Shakes &amp; Coffee</span>
+              </button>
+              <button type="button" data-cafe-tab="shareables" class="cafe-pill arcade-btn arcade-btn-blue text-on-surface px-4 py-2 font-headline text-label-md uppercase tracking-wider">
+                <span data-design-text-token="label-md">Shareables</span>
+              </button>
+              <button type="button" data-cafe-tab="latenight" class="cafe-pill arcade-btn arcade-btn-blue text-on-surface px-4 py-2 font-headline text-label-md uppercase tracking-wider">
+                <span data-design-text-token="label-md">Late-Night Bites</span>
+              </button>
+            </div>
+          </div>
+
+          <div data-scroll-reveal="right" class="relative lg:col-span-7 lg:-mr-6 lg:-my-6">
+            <div class="pointer-events-none absolute -top-12 -right-12 h-52 w-52 rounded-full" style="background: radial-gradient(circle, rgba(255, 184, 0, 0.36) 0%, rgba(255, 184, 0, 0.12) 48%, transparent 74%);" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -bottom-12 -left-12 h-52 w-52 rounded-full" style="background: radial-gradient(circle, rgba(255, 184, 0, 0.32) 0%, rgba(255, 184, 0, 0.10) 48%, transparent 74%);" aria-hidden="true"></div>
+            <div class="relative z-10 overflow-hidden rounded-lg bg-ground elev-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoesDBjM3ACOoML9JrwxhqTh0sYO3D2XjAqmC1rdhg8Asg5bq6aaZ5ugp5iV0SobKNpxv2fV-1eQ-mcS77-qUqTDMenap46Ba0QpT4VMrb0PLOKXH_S9_xmzzgoosZMfN6r3htXsLZgbel-CFLKcSvFHLvV3-xrCSqVmKlvlnEazNc2nqfpH-EwCqJZZ4BfUgXdtdU4JqL95tlXKwK5p3Q3g4mCTvmO4AjnLZRa44Z1TuNUdUAiu_nu4uJ5GMe" alt="Loaded double burger, seasoned fries, and iced shake at NexGen Cafe" class="aspect-video w-full object-cover" data-stitch-original-src="ad117f4f9c7627ec===../../images/cafe_spotlight_feast.jpg">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Crowd Schedule & Match Nights (Red Atmosphere + Blue Counter-Light, 2-3px Liquid Borders) -->
+    <section id="events" class="relative z-10 py-section-sm md:py-section-md">
+
+      <div class="relative mx-auto max-w-7xl px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12 items-stretch">
+
+          <!-- Left Card (Fri–Sun Mixed Get-Together & Match Nights - 7 cols) -->
+          <div data-scroll-reveal="feature-left" style="--reveal-delay: 0ms" class="physical-stage lg:col-span-7">
+            <div class="physical-backplate" data-tilt-layer="backplate" aria-hidden="true"></div>
+            <a data-tilt-card="high" href="#reserve" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex h-full flex-col justify-between gap-gutter-lg overflow-hidden rounded-lg border-2 border-crimson-red/35 card-white-physical shadow-env-red p-gutter-xl">
+              <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+              <div class="card-specular" aria-hidden="true"></div>
+              <header class="flex flex-col gap-gutter-sm" data-tilt-layer="text">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span data-tilt-layer="badge" class="arcade-pill arcade-pill-red gap-1.5 text-on-crimson-red px-3 py-1 font-label text-label-md uppercase tracking-widest" data-design-text-token="label-md">FRI–SUN · MIXED GET-TOGETHER</span>
+                  <span class="font-label text-label-md uppercase tracking-widest text-light-card-muted" data-design-text-token="label-md">4:00 PM – 5:00 AM</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-on-light-card" data-design-text-token="headline-md">Weekend Squads &amp; Match Nights</h2>
+                <p class="font-body text-body-md text-light-card-muted max-w-md" data-design-text-token="body-md">Padel brackets, Counter-Strike LANs, Snooker challenges, and group lounge booths till 5 AM.</p>
+              </header>
+              <div data-tilt-layer="image" class="aspect-video w-full overflow-hidden rounded-md bg-ground">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAeVB5XXRyh09YKJhgiV-W94kvdlgg4umdeDlrN9y__3LFL8P0Ij4uRx8O1udGXKnP9m1nB8DDuVJsgOF94Af1j6cRgfaM0PdaIxl1GflNI5MuYzkBj7t7bZV7w_3Q0voZh9N2Sr6En3oNZ9VrEd1lBF5OcocidXaOalVyzjlCqi2VKdgWE2is_XqYVXNaat0m5wZcbJKYqbgztX8oA8JEyXJCHfiomdSjrXwk_Pi4XbnCLhuAaVRurL4m" alt="Friends hosting a match night party at NEXGEN ARENA" class="h-full w-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="dd739949a737cadb===../../images/perks_party_night.jpg">
+              </div>
+            </a>
+          </div>
+
+          <!-- Right Card (Mon–Thu Family Only - 5 cols) -->
+          <div data-scroll-reveal="feature-right" style="--reveal-delay: 150ms" class="physical-stage lg:col-span-5">
+            <div class="physical-backplate" data-tilt-layer="backplate" aria-hidden="true"></div>
+            <article class="h-full">
+              <a data-tilt-card="med" href="#reserve" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex h-full flex-col justify-between gap-gutter-lg overflow-hidden rounded-lg border-2 border-electric-blue/35 card-white-physical shadow-env-blue p-gutter-xl">
+                <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+                <div class="card-specular" aria-hidden="true"></div>
+                <header class="flex flex-col gap-gutter-sm" data-tilt-layer="text">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span data-tilt-layer="badge" class="arcade-pill arcade-pill-blue text-on-electric-blue px-3 py-1 font-label text-label-md uppercase tracking-widest" data-design-text-token="label-md">MON–THU · FAMILY ONLY</span>
+                  </div>
+                  <h2 class="font-headline text-headline-md text-on-light-card" data-design-text-token="headline-md">Family Sessions &amp; Cafe</h2>
+                  <p class="font-body text-body-md text-light-card-muted" data-design-text-token="body-md">Dedicated family-friendly evenings across Padel, Bowling Machine, Carrom, Foosball, and Café Lounge.</p>
+                </header>
+                <div data-tilt-layer="image" class="aspect-[4/3] w-full overflow-hidden rounded-md bg-ground">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKgRLnwQAi8swxVHYKeRw4kk3JS32R70Kafsmq7ad50MKRPYqysRuANTzvH1GD8jfZ7--okPbjiASKOO3GT4wkiDtZ6H1Gj3WJu2VeCG7lcR2jpXz596Q_rvpQrmrWu-ZZxpxJ4azSYWUR0KjMWXEmDskwqx_jdztyuyfEMwQ9i5-c_5TSsv0SS1F1kXlPppfTgo7_ysLWN_u0pEg9a2v8UdNuCuLNEEZtGsiNPUvxJELR7c8kEsbt3YlyyQ" alt="NEXGEN family session controller and iced coffee combo" class="h-full w-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]" data-stitch-original-src="5b206fd3a947bcbe===../../images/perks_member_drops.jpg">
+                </div>
+              </a>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Social Proof / Testimonials (Editorial, Asymmetric & Integrated into Venue Photography) -->
+    <section class="relative z-10 py-section-sm md:py-section-md">
+
+      <div class="relative mx-auto max-w-7xl px-gutter-md md:px-page-margin">
+        <div class="flex flex-col gap-gutter-xl">
+          <div data-scroll-reveal="up" class="flex flex-col gap-gutter-xs md:flex-row md:items-end md:justify-between">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface text-balance" data-design-text-token="headline-lg">REAL VIBES FROM NEXGEN ARENA &amp; CAFE</h2>
+            <span class="font-label text-label-md uppercase tracking-widest text-sky-blue" data-design-text-token="label-md">From the Floor · Open Till 5 AM</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12 items-stretch">
+            <!-- Lead Quote Overlapping Dark Venue Photography (7 cols) -->
+            <div data-scroll-reveal="left" class="physical-stage lg:col-span-7">
+              <div class="physical-backplate" data-tilt-layer="backplate" aria-hidden="true"></div>
+              <article data-tilt-card="high" class="relative flex h-full min-h-[280px] flex-col justify-between overflow-hidden rounded-lg border-2 border-electric-blue/35 edge-light-blue p-gutter-xl">
+                <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAeVB5XXRyh09YKJhgiV-W94kvdlgg4umdeDlrN9y__3LFL8P0Ij4uRx8O1udGXKnP9m1nB8DDuVJsgOF94Af1j6cRgfaM0PdaIxl1GflNI5MuYzkBj7t7bZV7w_3Q0voZh9N2Sr6En3oNZ9VrEd1lBF5OcocidXaOalVyzjlCqi2VKdgWE2is_XqYVXNaat0m5wZcbJKYqbgztX8oA8JEyXJCHfiomdSjrXwk_Pi4XbnCLhuAaVRurL4m" alt class="absolute inset-0 h-full w-full object-cover opacity-25" aria-hidden="true" data-stitch-original-src="dd739949a737cadb===../../images/perks_party_night.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-ground via-ground/80 to-ground/55" aria-hidden="true"></div>
+                <div class="relative z-10 flex flex-col gap-gutter-md" data-tilt-layer="text">
+                  <span class="font-label text-label-md uppercase tracking-widest text-sky-blue" data-design-text-token="label-md">Padel &amp; PS5 Regular</span>
+                  <p class="font-headline text-headline-md text-on-surface text-pretty" data-design-text-token="headline-md">
+                    &#34;An hour on the Padel court, straight into 4K PS5 matches and smash burgers till 3 AM. Nothing else in town has this energy.&#34;
+                  </p>
+                </div>
+                <div class="relative z-10 flex items-center justify-between border-t border-outline-variant pt-gutter-sm" data-tilt-layer="cta">
+                  <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">Rohan K.</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Friday Mixed Get-Together</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Stacked Asymmetric Quotes (5 cols - Solid White Physical Cards with Red/Blue Spill) -->
+            <div data-scroll-reveal="right" class="flex flex-col justify-between gap-gutter-md lg:col-span-5">
+              <div class="physical-stage flex-1">
+                <div class="physical-backplate" data-tilt-layer="backplate" aria-hidden="true"></div>
+                <article data-tilt-card="med" class="flex h-full flex-col justify-between gap-gutter-sm rounded-lg border-2 border-crimson-red/35 card-white-physical shadow-env-red p-gutter-lg">
+                  <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+                  <p data-tilt-layer="text" class="font-body text-body-md text-on-light-card text-pretty" data-design-text-token="body-md">&#34;The Cricket bowling machine and Counter-Strike PCs are dialled in. Clean setup, great café drinks, and zero wait.&#34;</p>
+                  <div class="flex items-center justify-between" data-tilt-layer="cta">
+                    <span class="font-headline text-label-lg text-on-light-card" data-design-text-token="label-lg">Maya T.</span>
+                    <span class="font-body text-body-sm text-light-card-muted" data-design-text-token="body-sm">Sports &amp; CS PC</span>
+                  </div>
+                </article>
+              </div>
+
+              <div class="physical-stage flex-1">
+                <div class="physical-backplate" data-tilt-layer="backplate" aria-hidden="true"></div>
+                <article data-tilt-card="med" class="flex h-full flex-col justify-between gap-gutter-sm rounded-lg border-2 border-electric-blue/35 card-white-physical shadow-env-blue p-gutter-lg">
+                  <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+                  <p data-tilt-layer="text" class="font-body text-body-md text-on-light-card text-pretty" data-design-text-token="body-md">&#34;Monday–Thursday family nights are our go-to. Snooker, Daboo, Foosball, and loaded fries for everyone.&#34;</p>
+                  <div class="flex items-center justify-between" data-tilt-layer="cta">
+                    <span class="font-headline text-label-lg text-on-light-card" data-design-text-token="label-lg">Devansh S.</span>
+                    <span class="font-body text-body-sm text-light-card-muted" data-design-text-token="body-sm">Family Night Regular</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Final Cinematic CTA Moment (Dark Venue Photo + Red/Blue Spotlights + SEE YOU AT NEXGEN.) -->
+    <section class="relative z-10 overflow-hidden border-t border-outline-variant bg-ground py-section-lg">
+      <div class="absolute inset-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBY5HDMW6_wlSUlzhTwkSxKWobnJgWrasxl8E0lBI7qtnbXaK8JRZvXzdCpxcHhZ1B0s12J8i5F1BJSncJqYJSSW_Qr5yrIJv4LdnCIpu4wnczL57oWo0JbzdXlDlxTc3GcObWueCDl0m7CrXfc7tnANwWTR9L3UXQVKgecjmbnf1MUmnRr1CDa87UDnkZ1ckqwXAVC1ipzUWELeAJ80JlZeoG07C5A8Ouz-gjTO0OMEaF_VFS2R1ArXt4" alt class="h-full w-full object-cover opacity-30" aria-hidden="true" data-stitch-original-src="c2cf024331983003===../../images/hero_arena_lounge.jpg">
+        <div class="absolute inset-0 bg-gradient-to-b from-ground via-ground/65 to-ground"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-4xl px-gutter-md md:px-page-margin">
+        <div data-scroll-reveal="up" class="physical-stage">
+          <div class="physical-backplate" data-tilt-layer="backplate" aria-hidden="true"></div>
+          <div data-tilt-card="high" class="flex flex-col items-center gap-gutter-lg rounded-lg border-2 border-electric-blue/35 card-white-physical shadow-env-dual px-gutter-xl py-section-sm text-center">
+            <div class="liquid-border" aria-hidden="true"><div class="liquid-arc-red"></div><div class="liquid-arc-blue"></div></div>
+            <span data-tilt-layer="badge" class="arcade-pill arcade-pill-blue text-on-electric-blue px-3.5 py-1 font-label text-label-md uppercase tracking-widest" data-design-text-token="label-md">Open Daily · 4:00 PM – 5:00 AM</span>
+            <h2 data-tilt-layer="text" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-light-card tracking-tight" data-design-text-token="display-lg">
+              SEE YOU AT NEXGEN.
+            </h2>
+            <div data-tilt-layer="cta" class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+              <a href="#reserve" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="arcade-btn arcade-btn-red inline-flex shrink-0 items-center justify-center gap-2 text-on-crimson-red px-6 py-3 font-headline text-label-lg uppercase tracking-wider">
+                <span data-design-text-token="label-lg">BOOK YOUR SLOT</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#cafe" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="arcade-btn arcade-btn-blue inline-flex shrink-0 items-center justify-center gap-2 text-on-surface px-6 py-3 font-headline text-label-lg uppercase tracking-wider">
+                <span data-design-text-token="label-lg">ORDER NOW</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="relative z-10 overflow-hidden border-t border-outline-variant bg-ground pt-section-lg pb-section-sm">
+    <div class="relative mx-auto flex max-w-7xl flex-col gap-section-md px-gutter-md md:px-page-margin">
+      <div class="grid grid-cols-1 gap-gutter-xl md:grid-cols-12">
+        <div class="flex flex-col gap-gutter-md md:col-span-4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlQTt7AHxf9tG6xVBh9phGPJXF7ECjA5hnLIliLOxseBarbGZU1_OSRhBFlRLWO77RwtgFJeznBM6rfcNem_-xIViJQag0sIGGGZS0XXHY_JQm_L_o-kiwdlQ8d2hk7CnbilEAJCxzKwy24aTPI5aZODo7pYinAQcmBf-hK9sn4kcu5EGto3CxYRYkleP6L4ehpgJqvYaNJnliVeOUfKSYNxv3_96qmVgQfTI7jbnnPryE4hWd_LyV798" alt="NEXGEN ARENA &amp; CAFE" class="h-14 w-fit object-contain md:h-20 lg:h-24" data-stitch-original-src="4ffc14e82273c71d===../../uploads/whatsapp-image-2026-11-25-at-9-37-36-pm-89fa3b.jpg">
+          <p class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty" data-design-text-token="body-md">
+            NEXGEN ARENA &amp; CAFE — Sports arena, PS5 &amp; Counter-Strike gaming, indoor tables, and late-night café fuel.
+          </p>
+          <div class="flex items-center gap-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-variant">
+            <a href="#top" class="hover:text-sky-blue">Instagram</a>
+            <a href="#top" class="hover:text-sky-blue">Discord</a>
+            <a href="#top" class="hover:text-crimson-red">Directions</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-xl sm:grid-cols-4 md:col-span-8">
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-label-lg uppercase tracking-wider text-on-surface" data-design-text-token="label-lg">Navigation</h3>
+            <a href="#zones" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Zones</a>
+            <a href="#ps5-slots" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Gaming</a>
+            <a href="#events" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Schedule</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-label-lg uppercase tracking-wider text-on-surface" data-design-text-token="label-lg">Cafe</h3>
+            <a href="#cafe" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Burgers &amp; Fries</a>
+            <a href="#cafe" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Shakes &amp; Coffee</a>
+            <a href="#cafe" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Late-Night Bites</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-label-lg uppercase tracking-wider text-on-surface" data-design-text-token="label-lg">Location &amp; Hours</h3>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">4:00 PM – 5:00 AM Daily</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mon–Thu: Family · Fri–Sun: Mixed</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">742 Arena Row, Downtown</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-label-lg uppercase tracking-wider text-on-surface" data-design-text-token="label-lg">Contact</h3>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">hello@nexgenarena.cafe</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">+1 (555) 234-8890</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-outline-variant pt-gutter-lg flex flex-col items-center justify-between gap-gutter-sm sm:flex-row">
+        <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant" data-design-text-token="label-md">NEXGEN ARENA &amp; CAFE</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Play. Eat. Repeat.</span>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-section-sm w-full max-w-7xl px-gutter-md md:px-page-margin">
+      <svg class="pointer-events-none block h-auto w-full select-none" viewBox="0 0 1200 220" aria-hidden="true">
+        <text x="600" y="195" text-anchor="middle" fill="#efe9df14" font-family="Barlow Condensed, sans-serif" font-size="240" font-weight="900" letter-spacing="8">NEXGEN</text>
+      </svg>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Cafe filter pill interaction
+      var copyMap = {
+        burgers: "Double smash burgers, crispy loaded fries, cold-brew iced coffees, and thick shakes served straight to your pod or booth.",
+        shakes: "Velvety Oreo & salted caramel shakes, nitro cold brews, and espresso tonics built to keep your reaction time sharp.",
+        shareables: "Loaded nacho trays, crispy chicken tenders, and cheesy fries made for passing around the squad booth.",
+        latenight: "Hot wraps, spicy sliders, and midnight snack boxes served fresh until 5 AM every single night."
+      };
+      var buttons = document.querySelectorAll(".cafe-pill");
+      var copyEl = document.getElementById("cafe-spotlight-copy");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-cafe-tab");
+          if (copyMap[key] && copyEl) {
+            copyEl.textContent = copyMap[key];
+          }
+          buttons.forEach(function (b) {
+            b.className = "cafe-pill arcade-btn arcade-btn-blue text-on-surface px-4 py-2 font-headline text-label-md uppercase tracking-wider";
+          });
+          btn.className = "cafe-pill arcade-btn arcade-btn-red text-on-crimson-red px-4 py-2 font-headline text-label-md uppercase tracking-wider";
+        });
+      });
+
+      // Cursor-Reactive Irregular Technical Grid (Layer 3 & 5)
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var gridCanvas = document.getElementById("arena-grid-canvas");
+      var mouseX = -9999;
+      var mouseY = -9999;
+      var lastMouseX = -9999;
+      var lastMouseY = -9999;
+      var cursorSpeed = 0;
+      var hoveringCard = false;
+      var gridRaf = null;
+      var stopTimer = null;
+
+      if (gridCanvas && gridCanvas.getContext) {
+        var ctx = gridCanvas.getContext("2d");
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var vw = 0;
+        var vh = 0;
+        var cols = [96, 224, 380, 560, 740, 960, 1140, 1340];
+        var rows = [88, 210, 340, 490, 640, 800, 960];
+
+        function resizeGrid() {
+          vw = window.innerWidth;
+          vh = window.innerHeight;
+          gridCanvas.width = vw * dpr;
+          gridCanvas.height = vh * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          drawGrid();
+        }
+
+        function drawGrid() {
+          ctx.clearRect(0, 0, vw, vh);
+          var radius = 260;
+          var activeColor = hoveringCard ? "255, 42, 60" : "56, 152, 255";
+
+          // Irregular broken vertical & horizontal lines
+          for (var i = 0; i < cols.length; i++) {
+            var x = (cols[i] / 1440) * vw;
+            var distX = Math.abs(mouseX - x);
+            var boostX = !prefersReduced && distX < radius ? (1 - distX / radius) : 0;
+            ctx.strokeStyle = "rgba(56, 152, 255, " + (0.028 + boostX * 0.22).toFixed(3) + ")";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            if (i % 2 === 0) {
+              ctx.moveTo(x, 0);
+              ctx.lineTo(x, vh * 0.44);
+              ctx.moveTo(x, vh * 0.56);
+              ctx.lineTo(x, vh);
+            } else {
+              ctx.moveTo(x, vh * 0.08);
+              ctx.lineTo(x, vh * 0.88);
+            }
+            ctx.stroke();
+          }
+
+          for (var j = 0; j < rows.length; j++) {
+            var y = (rows[j] / 1000) * vh;
+            var distY = Math.abs(mouseY - y);
+            var boostY = !prefersReduced && distY < radius ? (1 - distY / radius) : 0;
+            ctx.strokeStyle = "rgba(56, 152, 255, " + (0.026 + boostY * 0.22).toFixed(3) + ")";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            if (j % 2 === 0) {
+              ctx.moveTo(0, y);
+              ctx.lineTo(vw * 0.62, y);
+              ctx.moveTo(vw * 0.72, y);
+              ctx.lineTo(vw, y);
+            } else {
+              ctx.moveTo(vw * 0.06, y);
+              ctx.lineTo(vw * 0.94, y);
+            }
+            ctx.stroke();
+          }
+
+          // Subtle architectural arcs
+          ctx.strokeStyle = "rgba(56, 152, 255, 0.05)";
+          ctx.beginPath();
+          ctx.arc(vw * 0.5, vh * 0.25, 220, 0.2, Math.PI - 0.4);
+          ctx.stroke();
+
+          // Intersection crosshairs & dots illuminated + subtly distorted toward cursor
+          for (var ci = 0; ci < cols.length; ci++) {
+            for (var rj = 0; rj < rows.length; rj++) {
+              if ((ci + rj) % 2 !== 0) continue;
+              var px = (cols[ci] / 1440) * vw;
+              var py = (rows[rj] / 1000) * vh;
+              var dx = mouseX - px;
+              var dy = mouseY - py;
+              var d = Math.hypot(dx, dy);
+              var b = !prefersReduced && d < radius ? Math.pow(1 - d / radius, 1.45) : 0;
+              var pull = b * 8;
+              var drawX = d > 1 ? px + (dx / d) * pull : px;
+              var drawY = d > 1 ? py + (dy / d) * pull : py;
+              var alpha = 0.06 + b * 0.64;
+              ctx.fillStyle = "rgba(" + activeColor + ", " + alpha.toFixed(3) + ")";
+              ctx.beginPath();
+              ctx.arc(drawX, drawY, 1.3 + b * 1.6, 0, Math.PI * 2);
+              ctx.fill();
+
+              if (b > 0.05) {
+                ctx.strokeStyle = "rgba(56, 152, 255, " + (b * 0.52).toFixed(3) + ")";
+                ctx.beginPath();
+                ctx.moveTo(drawX - 6, drawY);
+                ctx.lineTo(drawX + 6, drawY);
+                ctx.moveTo(drawX, drawY - 6);
+                ctx.lineTo(drawX, drawY + 6);
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        resizeGrid();
+        window.addEventListener("resize", resizeGrid);
+
+        if (!prefersReduced) {
+          document.addEventListener("mousemove", function (e) {
+            if (lastMouseX > -9000) {
+              cursorSpeed = Math.min(1, Math.hypot(e.clientX - lastMouseX, e.clientY - lastMouseY) / 48);
+            }
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            hoveringCard = !!(e.target && e.target.closest && e.target.closest("[data-tilt-card]"));
+            updateProximityBorders();
+            if (stopTimer) clearTimeout(stopTimer);
+            stopTimer = setTimeout(function () {
+              cursorSpeed = 0;
+              updateProximityBorders();
+            }, 140);
+            if (!gridRaf) {
+              gridRaf = window.requestAnimationFrame(function () {
+                drawGrid();
+                gridRaf = null;
+              });
+            }
+          });
+
+          document.addEventListener("mouseleave", function () {
+            mouseX = -9999;
+            mouseY = -9999;
+            lastMouseX = -9999;
+            lastMouseY = -9999;
+            cursorSpeed = 0;
+            hoveringCard = false;
+            updateProximityBorders();
+            drawGrid();
+          });
+        }
+      }
+
+      // Layered 3D perspective, proximity-reactive 2-3px liquid border & specular tracking
+      if (prefersReduced) return;
+
+      var cards = document.querySelectorAll("[data-tilt-card]");
+      var layerDepths = {
+        image: { z: 12, shift: 3.5 },
+        text: { z: 20, shift: 5 },
+        badge: { z: 28, shift: 7 },
+        cta: { z: 34, shift: 8.5 }
+      };
+
+      function updateProximityBorders() {
+        var proxRadius = 160;
+        cards.forEach(function (card) {
+          if (mouseX < -9000) {
+            card.classList.remove("is-near");
+            card.style.setProperty("--prox", "0");
+            card.style.setProperty("--spin-dur", "4.2s");
+            return;
+          }
+          var rect = card.getBoundingClientRect();
+          var cx = Math.max(rect.left, Math.min(mouseX, rect.right));
+          var cy = Math.max(rect.top, Math.min(mouseY, rect.bottom));
+          var dist = Math.hypot(mouseX - cx, mouseY - cy);
+          var prox = dist < proxRadius ? (1 - dist / proxRadius) : 0;
+          card.style.setProperty("--prox", prox.toFixed(2));
+          if (prox > 0.12) {
+            card.classList.add("is-near");
+            var angle = (Math.atan2(mouseY - (rect.top + rect.height / 2), mouseX - (rect.left + rect.width / 2)) * 180) / Math.PI;
+            card.style.setProperty("--cangle", angle.toFixed(1) + "deg");
+            var dur = Math.max(1.4, 3.4 - cursorSpeed * 1.6 - prox * 0.6);
+            card.style.setProperty("--spin-dur", dur.toFixed(2) + "s");
+          } else {
+            card.classList.remove("is-near");
+            card.style.setProperty("--spin-dur", "4.2s");
+          }
+        });
+      }
+
+      cards.forEach(function (card) {
+        var maxTilt = card.getAttribute("data-tilt-card") === "high" ? 5.5 : 4.5;
+        var layers = card.querySelectorAll("[data-tilt-layer]");
+        var stage = card.closest(".physical-stage");
+        var backplate = stage ? stage.querySelector(".physical-backplate") : null;
+        var isWhite = card.classList.contains("card-white-physical");
+
+        card.addEventListener("mouseenter", function () {
+          card.classList.add("is-tilting");
+        });
+
+        card.addEventListener("mousemove", function (e) {
+          var rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var px = (e.clientX - rect.left) / rect.width;
+          var py = (e.clientY - rect.top) / rect.height;
+          var nx = (px - 0.5) * 2;
+          var ny = (py - 0.5) * 2;
+          var angle = (Math.atan2(ny, nx) * 180) / Math.PI;
+
+          card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+          card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+          card.style.setProperty("--cangle", angle.toFixed(1) + "deg");
+
+          var rotY = nx * maxTilt;
+          var rotX = -ny * maxTilt;
+
+          card.style.transform = "rotateX(" + rotX.toFixed(2) + "deg) rotateY(" + rotY.toFixed(2) + "deg) translateZ(6px)";
+
+          if (backplate) {
+            var bx = (-nx * 3.5 + 4).toFixed(2);
+            var by = (-ny * 3.5 + 6).toFixed(2);
+            backplate.style.transform = "translate3d(" + bx + "px, " + by + "px, -8px)";
+          }
+
+          var sx = (-nx * 10 + 14).toFixed(1);
+          var sy = (-ny * 10 + 24).toFixed(1);
+          if (isWhite) {
+            card.style.boxShadow =
+              "inset 1px 1px 0 rgba(255,255,255,0.98), " +
+              "inset -4px 0 0 rgba(210,208,214,0.92), " +
+              "inset -1px 0 0 rgba(56,152,255,0.35), " +
+              "-12px -8px 38px -12px rgba(30,107,255,0.34), " +
+              "12px 10px 38px -12px rgba(255,42,60,0.30), " +
+              sx + "px " + sy + "px 48px -6px rgba(0,0,0,0.92), " +
+              "3px 5px 10px rgba(0,0,0,0.85)";
+          } else {
+            card.style.boxShadow =
+              "inset 1px 1px 0 rgba(56,152,255,0.22), " +
+              sx + "px " + sy + "px 44px -8px rgba(0,0,0,0.88), " +
+              "0 4px 10px rgba(0,0,0,0.6)";
+          }
+
+          layers.forEach(function (layer) {
+            var kind = layer.getAttribute("data-tilt-layer");
+            if (kind === "backplate") return;
+            var cfg = layerDepths[kind] || { z: 14, shift: 4 };
+            var tx = (nx * cfg.shift).toFixed(2);
+            var ty = (ny * cfg.shift).toFixed(2);
+            layer.style.transform = "translate3d(" + tx + "px, " + ty + "px, " + cfg.z + "px)";
+          });
+        });
+
+        card.addEventListener("mouseleave", function () {
+          card.classList.remove("is-tilting");
+          card.style.transform = "";
+          card.style.boxShadow = "";
+          if (backplate) {
+            backplate.style.transform = "";
+          }
+          layers.forEach(function (layer) {
+            if (layer.getAttribute("data-tilt-layer") === "backplate") return;
+            layer.style.transform = "";
+          });
+        });
+      });
+    })();
+
+    (function () {
+      var neonTargets = document.querySelectorAll(".neon-outline-red, .neon-outline-blue, .neon-outline-amber, .tubelight-left-blue, .tubelight-right-red");
+      if (!neonTargets.length) return;
+      if (!("IntersectionObserver" in window)) {
+        neonTargets.forEach(function (el) { el.classList.add("is-ignited"); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-ignited");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.45, rootMargin: "0px 0px -18% 0px" });
+      neonTargets.forEach(function (el) { observer.observe(el); });
+    })();
+
+    (function () {
+      var revealTargets = document.querySelectorAll("[data-scroll-reveal]");
+      if (!revealTargets.length) return;
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced || !("IntersectionObserver" in window)) {
+        revealTargets.forEach(function (el) { el.classList.add("is-revealed"); });
+        return;
+      }
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+      revealTargets.forEach(function (el) { revealObserver.observe(el); });
+    })();
+
+    (function () {
+      var toggleBtn = document.getElementById("mobile-menu-toggle");
+      var drawer = document.getElementById("mobile-nav-drawer");
+      if (!toggleBtn || !drawer) return;
+      function setOpen(open) {
+        toggleBtn.classList.toggle("is-open", open);
+        drawer.classList.toggle("is-open", open);
+        toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      toggleBtn.addEventListener("click", function () {
+        setOpen(!drawer.classList.contains("is-open"));
+      });
+      drawer.querySelectorAll(".mobile-menu-link").forEach(function (link) {
+        link.addEventListener("click", function () { setOpen(false); });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+          setOpen(false);
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

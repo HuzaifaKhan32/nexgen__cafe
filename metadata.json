@@ -1,0 +1,6 @@
+{
+  "name": "NEXGEN ARENA & CAFE",
+  "description": "Sports arena, PS5 & Counter-Strike gaming, indoor tables, and late-night café fuel open daily 4 PM – 5 AM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
