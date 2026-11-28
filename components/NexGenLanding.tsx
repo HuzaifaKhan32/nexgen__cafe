@@ -918,7 +918,7 @@ export default function NexGenLanding() {
                   <div className="relative z-10 overflow-hidden rounded-lg border-2 border-electric-blue/30 bg-navy-surface edge-light-blue -rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
                     <div className="relative aspect-[16/10] w-full">
                       <SafeImage
-                        src={ARENA_IMAGES.sportsArena}
+                        src={ARENA_IMAGES.padelCourt}
                         alt="NEXGEN Sports Arena Padel Court and Cricket Bowling Machine"
                         fill
                         sizes="(max-width: 1024px) 100vw, 58vw"

@@ -1,21 +1,14 @@
 export const ARENA_IMAGES = {
-  logo: 'https://lh3.googleusercontent.com/aida/ALJJyrAlQTt7AHxf9tG6xVBh9phGPJXF7ECjA5hnLIliLOxseBarbGZU1_OSRhBFlRLWO77RwtgFJeznBM6rfcNem_-xIViJQag0sIGGGZS0XXHY_JQm_L_o-kiwdlQ8d2hk7CnbilEAJCxzKwy24aTPI5aZODo7pYinAQcmBf-hK9sn4kcu5EGto3CxYRYkleP6L4ehpgJqvYaNJnliVeOUfKSYNxv3_96qmVgQfTI7jbnnPryE4hWd_LyV798',
-  heroLounge:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBY5HDMW6_wlSUlzhTwkSxKWobnJgWrasxl8E0lBI7qtnbXaK8JRZvXzdCpxcHhZ1B0s12J8i5F1BJSncJqYJSSW_Qr5yrIJv4LdnCIpu4wnczL57oWo0JbzdXlDlxTc3GcObWueCDl0m7CrXfc7tnANwWTR9L3UXQVKgecjmbnf1MUmnRr1CDa87UDnkZ1ckqwXAVC1ipzUWELeAJ80JlZeoG07C5A8Ouz-gjTO0OMEaF_VFS2R1ArXt4',
-  sportsArena:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBYSQVzUWfgwHeko8_laiy5lRX5u8iprEtqGvsbEPYqBvbsIw0HIKuhhjsrOSP_yWG5Rjl-BGdaiPJQ_4XeT09hNferFAg6mIFkCsa6uc6mpJdPQgigZM__6z0Ghi59u4RBXDTH1oD0IIYrlpm88FdhESrQrHGl9lG59RTbNCQ0b9DXRMitmdvU7j-NPbyqmWfZ1m6E3iZcmMpOK4AchnGsLzgEYkPsdEe25YSRSrQnlCjOovQST7ZDrkggvg',
-  digitalGaming:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCG3sW0Zi5FrwjCsgj59auQE6jqFtKEj3izP3lrX-h2VJKrhEVvENg3US8Ocr74e6u0zDXPWHBVSOH4xuUmtLHMcnVv6dI7zFWyhnEqrF7dVw1TJS-hH6Tj8A3Ocz_zGYFxcRqWPDZQ2-AifT_sB-zsEZI3-yoRvIbV_v1EFGncQxkfKeMh5sG7kndzQWyQijsGKOHcLpGG5NFTe8BxjWO5NpuMJPlcVNwvOqIqjNxOmzWLrSq7Qewi-A',
-  tableGames:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBUf3WwTk2eTMlRU-AeQXPqa9f06zT43wN9H143HWM9mfwKq71lgikDGUvEDh4zd9MZNYwkvFI9SdMWrfTSDtIPoahBUxC8-QCJ22PUljXqq4j6htDrXOdJBWiqcSeamVYTNefunsl7Dau9Tw3wV4_T8tdxyqkJA_GszYGv9chYt7SolVi9XECtM9YzBu7y9dRud3voVSjhoe9cZ8H-bbYLUQf-43zT2Q3qZnIlENefTs3eztL-Sk7cIE1w',
-  cafeLounge:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBrjwJddocFulfvVkzLr4ERMmxcc57gEPZ1yLNC2H7VvgENcuPWSUMYLZDJ_ez9MjM898kljReCXnwAcDKxXjRCNofjqzW2J7k0XVhEI-4u6njgYN4Uqcs4GjgxHuudMOyRxSXJs89CS3YpGeM-ZF5kLaSBrPpk4r9TQD3v1xaNw9NrJdWwWySGYTy38HQR7dWnC-XhlztQ3jw8vITd2X5Ostafsdrr8EoXNV9gRrm7TnqtR_iJbezpTQ',
-  cafeFeast:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCoesDBjM3ACOoML9JrwxhqTh0sYO3D2XjAqmC1rdhg8Asg5bq6aaZ5ugp5iV0SobKNpxv2fV-1eQ-mcS77-qUqTDMenap46Ba0QpT4VMrb0PLOKXH_S9_xmzzgoosZMfN6r3htXsLZgbel-CFLKcSvFHLvV3-xrCSqVmKlvlnEazNc2nqfpH-EwCqJZZ4BfUgXdtdU4JqL95tlXKwK5p3Q3g4mCTvmO4AjnLZRa44Z1TuNUdUAiu_nu4uJ5GMe',
-  partyNight:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAAeVB5XXRyh09YKJhgiV-W94kvdlgg4umdeDlrN9y__3LFL8P0Ij4uRx8O1udGXKnP9m1nB8DDuVJsgOF94Af1j6cRgfaM0PdaIxl1GflNI5MuYzkBj7t7bZV7w_3Q0voZh9N2Sr6En3oNZ9VrEd1lBF5OcocidXaOalVyzjlCqi2VKdgWE2is_XqYVXNaat0m5wZcbJKYqbgztX8oA8JEyXJCHfiomdSjrXwk_Pi4XbnCLhuAaVRurL4m',
-  familySession:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCKgRLnwQAi8swxVHYKeRw4kk3JS32R70Kafsmq7ad50MKRPYqysRuANTzvH1GD8jfZ7--okPbjiASKOO3GT4wkiDtZ6H1Gj3WJu2VeCG7lcR2jpXz596Q_rvpQrmrWu-ZZxpxJ4azSYWUR0KjMWXEmDskwqx_jdztyuyfEMwQ9i5-c_5TSsv0SS1F1kXlPppfTgo7_ysLWN_u0pEg9a2v8UdNuCuLNEEZtGsiNPUvxJELR7c8kEsbt3YlyyQ',
+  logo: '/nexgen-removebg-preview.png',
+  heroLounge: '/hero.jpg',
+  sportsArena: '/sport_arena.jpg',
+  padelCourt: '/padel_court.jpg',
+  digitalGaming: '/ps5.jpg',
+  tableGames: '/indoor.jpg',
+  cafeLounge: '/cafe.jpg',
+  cafeFeast: '/cafe.jpg',
+  partyNight: '/friends.jpg',
+  familySession: '/controller.jpg',
 } as const;
 
 export type ZoneId =
