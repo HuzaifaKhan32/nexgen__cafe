@@ -211,9 +211,9 @@ function BookingModalInner({
                     <button
                       type="button"
                       onClick={() => setActiveTab('book')}
-                      className="mt-gutter-md arcade-btn arcade-btn-red inline-flex items-center justify-center px-5 py-2 font-headline text-label-md uppercase tracking-wider text-on-crimson-red cursor-pointer"
+                      className="mt-gutter-md arcade-btn arcade-btn-red inline-flex items-center justify-center px-6 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider text-white cursor-pointer"
                     >
-                      Book First Slot
+                      <span>Book First Slot</span>
                     </button>
                   </div>
                 ) : (
@@ -258,7 +258,7 @@ function BookingModalInner({
                 )}
               </div>
             ) : confirmedBooking ? (
-              <div className="mt-gutter-lg rounded-lg border-2 border-electric-blue/40 card-white-physical p-gutter-xl text-on-light-card">
+              <div className="mt-gutter-lg rounded-lg border-2 border-electric-blue/40 card-white-physical shadow-env-blue p-gutter-xl text-on-light-card">
                 <div className="flex items-center gap-3">
                   <CheckCircle2 className="h-8 w-8 text-electric-blue shrink-0" aria-hidden="true" />
                   <div>
@@ -316,16 +316,16 @@ function BookingModalInner({
                   <button
                     type="button"
                     onClick={() => setConfirmedBooking(null)}
-                    className="arcade-btn arcade-btn-blue px-5 py-2.5 font-headline text-label-md uppercase tracking-wider text-on-surface cursor-pointer"
+                    className="arcade-btn arcade-btn-blue px-5 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider text-white cursor-pointer"
                   >
-                    Book Another Zone
+                    <span>Book Another Zone</span>
                   </button>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="arcade-btn arcade-btn-red px-5 py-2.5 font-headline text-label-md uppercase tracking-wider text-on-crimson-red cursor-pointer"
+                    className="arcade-btn arcade-btn-red px-5 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider text-white cursor-pointer"
                   >
-                    Done
+                    <span>Done</span>
                   </button>
                 </div>
               </div>
@@ -501,7 +501,7 @@ function BookingModalInner({
                     <input
                       id="guest-contact"
                       type="text"
-                      placeholder="+1 (555) 234-8890"
+                      placeholder="03202300053"
                       value={guestContact}
                       onChange={(e) => setGuestContact(e.target.value)}
                       required
@@ -529,9 +529,9 @@ function BookingModalInner({
 
                   <button
                     type="submit"
-                    className="arcade-btn arcade-btn-red inline-flex w-full items-center justify-center gap-2 px-7 py-3 font-headline text-label-lg uppercase tracking-wider text-on-crimson-red sm:w-auto cursor-pointer"
+                    className="arcade-btn arcade-btn-red inline-flex w-full items-center justify-center gap-2 px-7 py-3.5 font-headline text-[18px] leading-none font-bold uppercase tracking-wider text-white sm:w-auto cursor-pointer"
                   >
-                    <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                    <CalendarCheck className="h-[18px] w-[18px]" aria-hidden="true" />
                     <span>Confirm Slot</span>
                   </button>
                 </div>

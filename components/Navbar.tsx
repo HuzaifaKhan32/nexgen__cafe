@@ -86,7 +86,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={onOpenBooking}
-            className="hidden lg:inline-flex arcade-btn arcade-btn-red items-center justify-center gap-2 text-on-crimson-red px-5 py-2 font-headline text-label-lg uppercase tracking-wider whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden lg:inline-flex arcade-btn arcade-btn-red items-center justify-center gap-2 text-white px-6 py-2.5 font-headline text-[18px] leading-none font-bold uppercase tracking-wider whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>Reserve Spot</span>
           </button>
@@ -158,10 +158,10 @@ export default function Navbar({
                   setMenuOpen(false);
                   onOpenBooking();
                 }}
-                className="mobile-menu-link arcade-btn arcade-btn-red inline-flex w-full items-center justify-center gap-2 text-on-crimson-red px-5 py-2.5 font-headline text-label-lg uppercase tracking-wider cursor-pointer"
+                className="mobile-menu-link arcade-btn arcade-btn-red inline-flex w-full items-center justify-center gap-2 text-white px-5 py-3 font-headline text-[18px] leading-none font-bold uppercase tracking-wider cursor-pointer"
               >
                 <span>Reserve Spot{bookingCount > 0 ? ` (${bookingCount})` : ''}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
               <div className="grid grid-cols-2 gap-3">
                 <button
@@ -170,7 +170,7 @@ export default function Navbar({
                     setMenuOpen(false);
                     onOpenBooking();
                   }}
-                  className="mobile-menu-link arcade-btn arcade-btn-blue inline-flex items-center justify-center gap-1.5 text-on-surface px-3 py-2 font-headline text-label-md uppercase tracking-wider cursor-pointer"
+                  className="mobile-menu-link arcade-btn arcade-btn-blue inline-flex items-center justify-center gap-1.5 text-white px-3 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider cursor-pointer"
                 >
                   <span>Book Slot</span>
                 </button>
@@ -180,7 +180,7 @@ export default function Navbar({
                     setMenuOpen(false);
                     onOpenCafeOrder();
                   }}
-                  className="mobile-menu-link arcade-btn arcade-btn-blue inline-flex items-center justify-center gap-1.5 text-on-surface px-3 py-2 font-headline text-label-md uppercase tracking-wider cursor-pointer"
+                  className="mobile-menu-link arcade-btn arcade-btn-blue inline-flex items-center justify-center gap-1.5 text-white px-3 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider cursor-pointer"
                 >
                   <span>Order Now</span>
                 </button>

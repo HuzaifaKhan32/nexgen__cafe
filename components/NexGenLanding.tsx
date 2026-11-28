@@ -51,6 +51,74 @@ function NeonLetters({ text, startIndex = 0 }: { text: string; startIndex?: numb
   );
 }
 
+function ElectricCurrentLine({
+  segments,
+}: {
+  segments: { text: string; nowrap?: boolean }[];
+}) {
+  let cursor = 0;
+
+  const renderWordChars = (word: string, keyPrefix: string) =>
+    word.split('').map((ch, idx) => {
+      const charIndex = cursor++;
+      return (
+        <span
+          key={`${keyPrefix}-${idx}`}
+          className="electric-char"
+          style={{ '--char-i': charIndex } as React.CSSProperties}
+        >
+          {ch}
+        </span>
+      );
+    });
+
+  return (
+    <>
+      {segments.map((segment, segIdx) => {
+        if (segment.nowrap) {
+          const chars = segment.text.split('').map((ch, idx) => {
+            if (ch === ' ') {
+              return <React.Fragment key={`nw-sp-${segIdx}-${idx}`}> </React.Fragment>;
+            }
+            const charIndex = cursor++;
+            return (
+              <span
+                key={`nw-ec-${segIdx}-${idx}`}
+                className="electric-char"
+                style={{ '--char-i': charIndex } as React.CSSProperties}
+              >
+                {ch}
+              </span>
+            );
+          });
+          return (
+            <span key={`seg-${segIdx}`} className="inline-block whitespace-nowrap">
+              {chars}
+            </span>
+          );
+        }
+
+        const tokens = segment.text.split(/( +)/);
+        return (
+          <React.Fragment key={`seg-${segIdx}`}>
+            {tokens.map((token, tokIdx) => {
+              if (!token) return null;
+              if (/^ +$/.test(token)) {
+                return <React.Fragment key={`sp-${segIdx}-${tokIdx}`}> </React.Fragment>;
+              }
+              return (
+                <span key={`wd-${segIdx}-${tokIdx}`} className="inline-block whitespace-nowrap">
+                  {renderWordChars(token, `ec-${segIdx}-${tokIdx}`)}
+                </span>
+              );
+            })}
+          </React.Fragment>
+        );
+      })}
+    </>
+  );
+}
+
 export default function NexGenLanding() {
   const [activeCafeTab, setActiveCafeTab] = useState<CafeTabKey>('burgers');
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
@@ -221,20 +289,59 @@ export default function NexGenLanding() {
 
           const sx = (-nx * 10 + 14).toFixed(1);
           const sy = (-ny * 10 + 24).toFixed(1);
-          if (isWhite) {
+          const isBlueNeon =
+            card.classList.contains('smoked-glass-blue') ||
+            card.classList.contains('shadow-env-blue') ||
+            card.classList.contains('edge-light-blue');
+          const isRedNeon =
+            card.classList.contains('smoked-glass-red') ||
+            card.classList.contains('shadow-env-red') ||
+            card.classList.contains('edge-light-red');
+          const isDualNeon =
+            card.classList.contains('shadow-env-dual') ||
+            card.classList.contains('edge-light-dual');
+
+          if (isBlueNeon) {
             card.style.boxShadow =
-              'inset 1px 1px 0 rgba(255,255,255,0.98), ' +
-              'inset -4px 0 0 rgba(210,208,214,0.92), ' +
-              'inset -1px 0 0 rgba(56,152,255,0.35), ' +
-              '-12px -8px 38px -12px rgba(30,107,255,0.34), ' +
-              '12px 10px 38px -12px rgba(255,42,60,0.30), ' +
-              `${sx}px ${sy}px 48px -6px rgba(0,0,0,0.92), ` +
-              '3px 5px 10px rgba(0,0,0,0.85)';
+              'inset 0 0 0 1px rgba(232,248,255,0.56), ' +
+              'inset 0 0 14px rgba(86,178,255,0.54), ' +
+              '0 0 7px rgba(162,224,255,0.98), ' +
+              '0 0 22px rgba(30,107,255,0.86), ' +
+              '0 0 40px rgba(30,107,255,0.42), ' +
+              `${sx}px ${sy}px 52px -8px rgba(0,0,0,0.95)`;
+          } else if (isRedNeon) {
+            card.style.boxShadow =
+              'inset 0 0 0 1px rgba(255,232,236,0.54), ' +
+              'inset 0 0 14px rgba(255,76,94,0.54), ' +
+              '0 0 7px rgba(255,152,164,0.98), ' +
+              '0 0 22px rgba(255,42,60,0.86), ' +
+              '0 0 40px rgba(255,42,60,0.42), ' +
+              `${sx}px ${sy}px 52px -8px rgba(0,0,0,0.95)`;
+          } else if (isDualNeon) {
+            card.style.boxShadow =
+              'inset 0 0 0 1px rgba(232,248,255,0.52), ' +
+              'inset 2px 2px 12px rgba(56,152,255,0.46), ' +
+              'inset -2px -2px 12px rgba(255,42,60,0.44), ' +
+              '-4px -3px 8px rgba(138,214,255,0.96), ' +
+              '4px 3px 8px rgba(255,120,136,0.94), ' +
+              '-10px -8px 24px rgba(30,107,255,0.74), ' +
+              '10px 8px 24px rgba(255,42,60,0.70), ' +
+              '0 0 38px rgba(30,107,255,0.28), ' +
+              `${sx}px ${sy}px 54px -8px rgba(0,0,0,0.95)`;
+          } else if (isWhite) {
+            card.style.boxShadow =
+              'inset 0 0 0 1px rgba(232,248,255,0.54), ' +
+              '0 0 7px rgba(138,214,255,0.96), ' +
+              '0 0 22px rgba(30,107,255,0.80), ' +
+              '0 0 38px rgba(30,107,255,0.34), ' +
+              `${sx}px ${sy}px 52px -6px rgba(0,0,0,0.95)`;
           } else {
             card.style.boxShadow =
-              'inset 1px 1px 0 rgba(56,152,255,0.22), ' +
-              `${sx}px ${sy}px 44px -8px rgba(0,0,0,0.88), ` +
-              '0 4px 10px rgba(0,0,0,0.6)';
+              'inset 0 0 0 1px rgba(218,242,255,0.46), ' +
+              '0 0 6px rgba(132,210,255,0.95), ' +
+              '0 0 18px rgba(30,107,255,0.74), ' +
+              '0 0 34px rgba(30,107,255,0.32), ' +
+              `${sx}px ${sy}px 50px -8px rgba(0,0,0,0.94)`;
           }
 
           layers.forEach((layer) => {
@@ -287,8 +394,15 @@ export default function NexGenLanding() {
         bookingCount={bookings.length}
       />
 
-      <main id="top" className="relative overflow-x-clip">
-        <ArenaGridCanvas />
+      <div className="relative">
+        {/* Continuous Dark Weathered Brick Wallpaper Carried Across Entire Page */}
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+          <div className="absolute inset-0 site-brick-backdrop" />
+          <div className="absolute inset-0 site-brick-vignette" />
+        </div>
+
+        <main id="top" className="relative z-10 overflow-x-clip">
+          <ArenaGridCanvas />
 
         {/* 2. Hero Section (Full-Viewport Centered Cinematic Venue Presentation) */}
         <section className="relative z-10 flex w-full min-h-[480px] sm:min-h-[540px] md:min-h-[calc(100dvh-5.5rem)] items-center justify-center overflow-hidden border-b border-outline-variant bg-ground">
@@ -338,9 +452,17 @@ export default function NexGenLanding() {
             <p
               data-hero-reveal
               style={{ '--hero-delay': '80ms' } as React.CSSProperties}
+              aria-label="NEXGEN ARENA & CAFE · 4 PM – 5 AM"
               className="font-headline text-headline-sm sm:text-headline-md md:text-headline-lg lg:text-display-md uppercase tracking-wider text-on-surface"
             >
-              NEXGEN ARENA &amp; CAFE · <span className="whitespace-nowrap">4 PM – 5 AM</span>
+              <span aria-hidden="true">
+                <ElectricCurrentLine
+                  segments={[
+                    { text: 'NEXGEN ARENA & CAFE · ' },
+                    { text: '4 PM – 5 AM', nowrap: true },
+                  ]}
+                />
+              </span>
             </p>
 
             {/* Dominant Editorial Statement inside Offset Hot-Red Poster Shape with Electric-Blue Backing */}
@@ -350,14 +472,14 @@ export default function NexGenLanding() {
               className="relative my-gutter-xs md:my-gutter-sm inline-block max-w-full"
             >
               <div
-                className="pointer-events-none absolute -inset-1 translate-x-2 translate-y-2 md:translate-x-2.5 md:translate-y-2.5 rotate-1 rounded-sm bg-electric-blue/90"
+                className="pointer-events-none absolute -inset-1 translate-x-2 translate-y-2 md:translate-x-2.5 md:translate-y-2.5 rotate-1 rounded-sm bg-electric-blue/90 neon-border-red"
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute -inset-1 -translate-x-1.5 -translate-y-1.5 -rotate-2 rounded-sm bg-ground/90 border-2 border-electric-blue/50"
+                className="pointer-events-none absolute -inset-1 -translate-x-1.5 -translate-y-1.5 -rotate-2 rounded-sm bg-ground/90 neon-border-white"
                 aria-hidden="true"
               />
-              <div className="relative -rotate-1 rounded-sm bg-crimson-red px-5 py-2.5 md:px-10 md:py-5 elev-high">
+              <div className="relative -rotate-1 rounded-sm bg-crimson-red px-5 py-2.5 md:px-10 md:py-5 neon-border-blue">
                 <h1 className="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-crimson-red tracking-tight">
                   PLAY. EAT. REPEAT.
                 </h1>
@@ -380,19 +502,19 @@ export default function NexGenLanding() {
               <button
                 type="button"
                 onClick={() => openBooking('padel-court', null)}
-                className="arcade-btn arcade-btn-red inline-flex shrink-0 items-center justify-center gap-2 text-on-crimson-red px-5 py-2.5 sm:px-6 md:px-7 md:py-3 font-headline text-label-md sm:text-label-lg uppercase tracking-wider whitespace-nowrap cursor-pointer"
+                className="arcade-btn arcade-btn-red inline-flex shrink-0 items-center justify-center gap-2 text-on-crimson-red px-6 py-3 sm:px-7 md:px-8 md:py-3.5 font-headline text-[18px] sm:text-[20px] leading-none font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer"
               >
                 <span>BOOK YOUR SLOT</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={() => setCafeModalOpen(true)}
-                className="arcade-btn arcade-btn-blue inline-flex shrink-0 items-center justify-center gap-2 text-on-surface px-5 py-2.5 sm:px-6 md:px-7 md:py-3 font-headline text-label-md sm:text-label-lg uppercase tracking-wider whitespace-nowrap cursor-pointer"
+                className="arcade-btn arcade-btn-blue inline-flex shrink-0 items-center justify-center gap-2 text-on-surface px-6 py-3 sm:px-7 md:px-8 md:py-3.5 font-headline text-[18px] sm:text-[20px] leading-none font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer"
               >
                 <span>ORDER NOW</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -451,15 +573,21 @@ export default function NexGenLanding() {
           </div>
         </section>
 
-        {/* 4. Quick Category Strip (Solid White, Red, Blue, Yellow Funky Cards + Neon Glows) */}
-        <section id="zones" className="relative z-10 py-section-sm md:py-section-md">
+        {/* 4. Quick Category Strip (Smoked-Glass Cards + Patterned Neon Washes Over Continuous Brick) */}
+        <section id="zones" className="relative z-10 overflow-x-clip py-section-sm md:py-section-md">
+          {/* Rhythmic Crimson/Cobalt Ambient Light Field Over Carried-On Brick Wallpaper */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div className="absolute inset-0 zones-brick-neon-field" />
+            <div className="absolute inset-0 zones-brick-neon-highlight" />
+          </div>
+
           <div
-            className="hidden lg:block tubelight-left-blue top-24 bottom-24"
+            className="hidden lg:block tubelight-left-blue top-24 bottom-24 z-10"
             style={{ '--tube-i': 0 } as React.CSSProperties}
             aria-hidden="true"
           />
           <svg
-            className="pointer-events-none absolute right-12 top-6 hidden lg:block h-5 w-48"
+            className="pointer-events-none absolute right-12 top-6 z-10 hidden lg:block h-5 w-48"
             viewBox="0 0 192 20"
             aria-hidden="true"
           >
@@ -477,14 +605,14 @@ export default function NexGenLanding() {
             </text>
           </svg>
           <span
-            className="pointer-events-none absolute left-14 top-1/2 -translate-y-1/2 hidden xl:block select-none neon-outline-red"
+            className="pointer-events-none absolute left-14 top-1/2 -translate-y-1/2 z-10 hidden xl:block select-none neon-outline-red"
             style={{ fontSize: '128px' }}
             aria-hidden="true"
           >
             <NeonLetters text="PLAY" />
           </span>
 
-          <div className="relative mx-auto max-w-7xl px-gutter-md md:px-page-margin">
+          <div className="relative z-10 mx-auto max-w-7xl px-gutter-md md:px-page-margin">
             <div className="mb-4 block xl:hidden select-none">
               <span
                 className="neon-outline-red inline-block"
@@ -496,20 +624,20 @@ export default function NexGenLanding() {
             </div>
 
             <div className="grid grid-cols-1 gap-gutter-xl lg:grid-cols-12">
-              {/* Card 1: Sports Arena (7 cols) */}
+              {/* Card 1: Sports Arena (7 cols — Cobalt Blue Neon Wash) */}
               <div
                 data-scroll-reveal="card-left"
                 style={{ '--reveal-delay': '0ms' } as React.CSSProperties}
-                className="physical-stage lg:col-span-7 lg:-rotate-1 transition-transform duration-state-change ease-state-change hover:rotate-0"
+                className="physical-stage lg:col-span-7 transition-transform duration-state-change ease-state-change"
               >
+                <div className="zone-ambient-wash zone-wash-blue-tl" aria-hidden="true" />
                 <article
                   data-tilt-card="high"
-                  className="group flex h-full flex-col justify-between overflow-hidden rounded-tl-xl rounded-tr-md rounded-br-xl rounded-bl-md border-[3px] border-electric-blue/80 bg-light-card text-on-light-card neon-glow-white"
+                  className="group flex h-full flex-col justify-between overflow-hidden rounded-tl-xl rounded-tr-md rounded-br-xl rounded-bl-md smoked-glass-card smoked-glass-blue text-on-surface"
                 >
-                  <div className="card-specular" aria-hidden="true" />
                   <div
                     data-tilt-layer="image"
-                    className="relative aspect-[16/9] w-full overflow-hidden bg-ground"
+                    className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-ground"
                   >
                     <SafeImage
                       src={ARENA_IMAGES.sportsArena}
@@ -518,11 +646,15 @@ export default function NexGenLanding() {
                       sizes="(max-width: 1024px) 100vw, 58vw"
                       className="object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
                     />
+                    <div
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#070A14]/75 to-transparent"
+                      aria-hidden="true"
+                    />
                   </div>
                   <div className="flex flex-1 flex-col justify-between gap-gutter-md p-gutter-lg md:p-gutter-xl">
                     <div className="flex flex-col gap-gutter-xs" data-tilt-layer="text">
                       <div className="flex items-center justify-between gap-gutter-sm">
-                        <h2 className="font-headline text-headline-sm text-on-light-card">
+                        <h2 className="font-headline text-headline-sm text-on-surface">
                           Sports Arena
                         </h2>
                         <span
@@ -532,7 +664,7 @@ export default function NexGenLanding() {
                           LIVE · COURTS
                         </span>
                       </div>
-                      <p className="font-body text-body-md text-light-card-muted max-w-lg">
+                      <p className="font-body text-body-md text-on-surface-variant max-w-lg">
                         Padel Court · Cricket with Bowling Machine.
                       </p>
                     </div>
@@ -540,7 +672,7 @@ export default function NexGenLanding() {
                       <button
                         type="button"
                         onClick={() => openBooking('padel-court', null)}
-                        className="inline-flex items-center gap-1.5 font-headline text-label-lg uppercase tracking-wider text-on-light-card hover:text-electric-blue cursor-pointer"
+                        className="inline-flex items-center gap-1.5 font-headline text-label-lg uppercase tracking-wider text-on-surface transition-colors duration-state-change ease-state-change hover:text-sky-blue cursor-pointer"
                       >
                         <span>Explore Arena</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -550,20 +682,20 @@ export default function NexGenLanding() {
                 </article>
               </div>
 
-              {/* Card 2: Digital Gaming (5 cols) */}
+              {/* Card 2: Digital Gaming (5 cols — Crimson Red Neon Wash) */}
               <div
                 data-scroll-reveal="card-right"
                 style={{ '--reveal-delay': '140ms' } as React.CSSProperties}
-                className="physical-stage lg:col-span-5 lg:rotate-1 transition-transform duration-state-change ease-state-change hover:rotate-0"
+                className="physical-stage lg:col-span-5 transition-transform duration-state-change ease-state-change"
               >
+                <div className="zone-ambient-wash zone-wash-red-tr" aria-hidden="true" />
                 <article
                   data-tilt-card="med"
-                  className="group flex h-full flex-col justify-between overflow-hidden rounded-tl-md rounded-tr-xl rounded-br-md rounded-bl-xl border-[3px] border-sky-blue/80 bg-crimson-red text-on-crimson-red neon-glow-red"
+                  className="group flex h-full flex-col justify-between overflow-hidden rounded-tl-md rounded-tr-xl rounded-br-md rounded-bl-xl smoked-glass-card smoked-glass-red text-on-surface"
                 >
-                  <div className="card-specular" aria-hidden="true" />
                   <div
                     data-tilt-layer="image"
-                    className="relative aspect-[4/3] w-full overflow-hidden bg-ground"
+                    className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-ground"
                   >
                     <SafeImage
                       src={ARENA_IMAGES.digitalGaming}
@@ -572,21 +704,25 @@ export default function NexGenLanding() {
                       sizes="(max-width: 1024px) 100vw, 42vw"
                       className="object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
                     />
+                    <div
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#070A14]/75 to-transparent"
+                      aria-hidden="true"
+                    />
                   </div>
                   <div className="flex flex-1 flex-col justify-between gap-gutter-md p-gutter-lg">
                     <div className="flex flex-col gap-gutter-xs" data-tilt-layer="text">
                       <div className="flex items-center justify-between gap-gutter-sm">
-                        <h2 className="font-headline text-title-lg text-on-crimson-red">
+                        <h2 className="font-headline text-title-lg text-on-surface">
                           Digital Gaming
                         </h2>
                         <span
                           data-tilt-layer="badge"
-                          className="arcade-pill arcade-pill-red text-on-crimson-red px-3 py-1 font-label text-label-md uppercase tracking-wider whitespace-nowrap shrink-0"
+                          className="arcade-pill arcade-pill-red text-on-electric-blue px-3 py-1 font-label text-label-md uppercase tracking-wider whitespace-nowrap shrink-0"
                         >
                           PS5 &amp; PC
                         </span>
                       </div>
-                      <p className="font-body text-body-sm text-on-crimson-red">
+                      <p className="font-body text-body-sm text-on-surface-variant">
                         PS5 · Counter-Strike PC Games.
                       </p>
                     </div>
@@ -594,7 +730,7 @@ export default function NexGenLanding() {
                       <button
                         type="button"
                         onClick={() => openBooking('ps5-lounge', null)}
-                        className="inline-flex items-center gap-1.5 font-headline text-label-md uppercase tracking-wider text-on-crimson-red hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1.5 font-headline text-label-md uppercase tracking-wider text-on-surface transition-colors duration-state-change ease-state-change hover:text-crimson-red cursor-pointer"
                       >
                         <span>See Gaming Rigs</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -604,20 +740,20 @@ export default function NexGenLanding() {
                 </article>
               </div>
 
-              {/* Card 3: Indoor & Table Games (5 cols) */}
+              {/* Card 3: Indoor & Table Games (5 cols — Crimson Red Neon Wash) */}
               <div
                 data-scroll-reveal="card-left"
                 style={{ '--reveal-delay': '140ms' } as React.CSSProperties}
-                className="physical-stage lg:col-span-5 lg:-rotate-1 transition-transform duration-state-change ease-state-change hover:rotate-0"
+                className="physical-stage lg:col-span-5 transition-transform duration-state-change ease-state-change"
               >
+                <div className="zone-ambient-wash zone-wash-red-bl" aria-hidden="true" />
                 <article
                   data-tilt-card="med"
-                  className="group flex h-full flex-col justify-between overflow-hidden rounded-tl-md rounded-tr-xl rounded-br-md rounded-bl-xl border-[3px] border-crimson-red/85 bg-electric-blue text-on-electric-blue neon-glow-blue"
+                  className="group flex h-full flex-col justify-between overflow-hidden rounded-tl-md rounded-tr-xl rounded-br-md rounded-bl-xl smoked-glass-card smoked-glass-red text-on-surface"
                 >
-                  <div className="card-specular" aria-hidden="true" />
                   <div
                     data-tilt-layer="image"
-                    className="relative aspect-[4/3] w-full overflow-hidden bg-ground"
+                    className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-ground"
                   >
                     <SafeImage
                       src={ARENA_IMAGES.tableGames}
@@ -626,13 +762,17 @@ export default function NexGenLanding() {
                       sizes="(max-width: 1024px) 100vw, 42vw"
                       className="object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
                     />
+                    <div
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#070A14]/75 to-transparent"
+                      aria-hidden="true"
+                    />
                   </div>
                   <div className="flex flex-1 flex-col justify-between gap-gutter-md p-gutter-lg">
                     <div className="flex flex-col gap-gutter-xs" data-tilt-layer="text">
-                      <h2 className="font-headline text-title-lg text-on-electric-blue">
+                      <h2 className="font-headline text-title-lg text-on-surface">
                         Indoor &amp; Table Games
                       </h2>
-                      <p className="font-body text-body-sm text-on-electric-blue text-balance">
+                      <p className="font-body text-body-sm text-on-surface-variant text-balance">
                         Snooker Table · Pool Table · Daboo / Carrom · Patti / Foosball.
                       </p>
                     </div>
@@ -640,7 +780,7 @@ export default function NexGenLanding() {
                       <button
                         type="button"
                         onClick={() => openBooking('snooker-table', null)}
-                        className="inline-flex items-center gap-1.5 font-headline text-label-md uppercase tracking-wider text-on-electric-blue hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1.5 font-headline text-label-md uppercase tracking-wider text-on-surface transition-colors duration-state-change ease-state-change hover:text-crimson-red cursor-pointer"
                       >
                         <span>Book a Table</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -650,20 +790,20 @@ export default function NexGenLanding() {
                 </article>
               </div>
 
-              {/* Card 4: Café & Lounge (7 cols) */}
+              {/* Card 4: Café & Lounge (7 cols — Cobalt Blue Neon Wash) */}
               <div
                 data-scroll-reveal="card-right"
                 style={{ '--reveal-delay': '260ms' } as React.CSSProperties}
-                className="physical-stage lg:col-span-7 lg:rotate-[0.75deg] transition-transform duration-state-change ease-state-change hover:rotate-0"
+                className="physical-stage lg:col-span-7 transition-transform duration-state-change ease-state-change"
               >
+                <div className="zone-ambient-wash zone-wash-blue-br" aria-hidden="true" />
                 <article
                   data-tilt-card="high"
-                  className="group flex h-full flex-col justify-between overflow-hidden rounded-tl-xl rounded-tr-md rounded-br-xl rounded-bl-md border-[3px] border-electric-blue/80 bg-warm-amber text-on-warm-amber neon-glow-yellow"
+                  className="group flex h-full flex-col justify-between overflow-hidden rounded-tl-xl rounded-tr-md rounded-br-xl rounded-bl-md smoked-glass-card smoked-glass-blue text-on-surface"
                 >
-                  <div className="card-specular" aria-hidden="true" />
                   <div
                     data-tilt-layer="image"
-                    className="relative aspect-[16/9] w-full overflow-hidden bg-ground"
+                    className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-ground"
                   >
                     <SafeImage
                       src={ARENA_IMAGES.cafeLounge}
@@ -672,11 +812,15 @@ export default function NexGenLanding() {
                       sizes="(max-width: 1024px) 100vw, 58vw"
                       className="object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
                     />
+                    <div
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#070A14]/75 to-transparent"
+                      aria-hidden="true"
+                    />
                   </div>
                   <div className="flex flex-1 flex-col justify-between gap-gutter-md p-gutter-lg md:p-gutter-xl">
                     <div className="flex flex-col gap-gutter-xs" data-tilt-layer="text">
                       <div className="flex items-center justify-between gap-gutter-sm">
-                        <h2 className="font-headline text-headline-sm text-on-warm-amber">
+                        <h2 className="font-headline text-headline-sm text-on-surface">
                           Café &amp; Lounge
                         </h2>
                         <span
@@ -686,7 +830,7 @@ export default function NexGenLanding() {
                           Open Till 5 AM
                         </span>
                       </div>
-                      <p className="font-body text-body-md text-on-warm-amber max-w-lg">
+                      <p className="font-body text-body-md text-on-surface-variant max-w-lg">
                         Café Food · Drinks · Lounge Experience.
                       </p>
                     </div>
@@ -694,7 +838,7 @@ export default function NexGenLanding() {
                       <button
                         type="button"
                         onClick={() => setCafeModalOpen(true)}
-                        className="inline-flex items-center gap-1.5 font-headline text-label-lg uppercase tracking-wider text-on-warm-amber hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1.5 font-headline text-label-lg uppercase tracking-wider text-on-surface transition-colors duration-state-change ease-state-change hover:text-sky-blue cursor-pointer"
                       >
                         <span>View Cafe Menu</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -708,7 +852,13 @@ export default function NexGenLanding() {
         </section>
 
         {/* 5. Staggered Feature Showcase */}
-        <section id="ps5-slots" className="relative z-10 py-section-sm md:py-section-md">
+        <section id="ps5-slots" className="relative z-10 overflow-x-clip py-section-sm md:py-section-md">
+          {/* Controlled Ambient Neon Light Field Over Brick Wallpaper */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div className="absolute inset-0 showcase-brick-neon-field" />
+            <div className="absolute inset-0 showcase-brick-neon-highlight" />
+          </div>
+
           <div
             className="pointer-events-none absolute inset-x-0 top-16 h-[560px] overflow-hidden opacity-[0.08]"
             aria-hidden="true"
@@ -721,36 +871,36 @@ export default function NexGenLanding() {
               ariaHidden
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-ground via-transparent to-ground" />
+            <div className="absolute inset-0 bg-gradient-to-b from-ground/55 via-transparent to-ground/55" />
           </div>
 
           <span
-            className="pointer-events-none absolute right-14 top-12 hidden xl:block select-none neon-outline-blue"
+            className="pointer-events-none absolute right-14 -top-4 z-10 hidden xl:block select-none neon-outline-blue"
             style={{ fontSize: '124px' }}
             aria-hidden="true"
           >
             <NeonLetters text="ARENA" />
           </span>
           <span
-            className="pointer-events-none absolute left-14 bottom-32 hidden xl:block select-none neon-outline-red"
+            className="pointer-events-none absolute left-14 bottom-32 z-10 hidden xl:block select-none neon-outline-red"
             style={{ fontSize: '112px' }}
             aria-hidden="true"
           >
             <NeonLetters text="COMPETE" />
           </span>
           <div
-            className="hidden lg:block tubelight-right-red top-10 h-72"
+            className="hidden lg:block tubelight-right-red top-10 h-72 z-10"
             style={{ '--tube-i': 1 } as React.CSSProperties}
             aria-hidden="true"
           />
           <div
-            className="hidden lg:block tubelight-left-blue bottom-16 h-72"
+            className="hidden lg:block tubelight-left-blue bottom-16 h-72 z-10"
             style={{ '--tube-i': 2 } as React.CSSProperties}
             aria-hidden="true"
           />
 
-          <div className="relative mx-auto max-w-7xl px-gutter-md md:px-page-margin">
-            <div className="mb-4 block xl:hidden select-none">
+          <div className="relative z-10 mx-auto max-w-7xl px-gutter-md md:px-page-margin">
+            <div className="-mt-4 mb-5 block xl:hidden select-none">
               <span
                 className="neon-outline-blue inline-block"
                 style={{ fontSize: 'clamp(46px, 12vw, 68px)' }}
@@ -763,21 +913,22 @@ export default function NexGenLanding() {
             <div className="flex flex-col gap-section-md">
               {/* Block 1: Sports Arena */}
               <div className="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
-                <div
-                  data-scroll-reveal="left"
-                  className="lg:col-span-7 overflow-hidden rounded-lg border-2 border-electric-blue/30 bg-navy-surface edge-light-blue -rotate-2 transition-transform duration-300 ease-out hover:rotate-0"
-                >
-                  <div className="relative aspect-[16/10] w-full">
-                    <SafeImage
-                      src={ARENA_IMAGES.padelCourt}
-                      alt="NEXGEN Sports Arena Padel Court and Cricket Bowling Machine"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover"
-                    />
+                <div data-scroll-reveal="left" className="relative lg:col-span-7">
+                  <div className="zone-ambient-wash zone-wash-blue-tl" aria-hidden="true" />
+                  <div className="relative z-10 overflow-hidden rounded-lg border-2 border-electric-blue/30 bg-navy-surface edge-light-blue -rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
+                    <div className="relative aspect-[16/10] w-full">
+                      <SafeImage
+                        src={ARENA_IMAGES.sportsArena}
+                        alt="NEXGEN Sports Arena Padel Court and Cricket Bowling Machine"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover"
+                      />
+                    </div>
                   </div>
                 </div>
                 <div data-scroll-reveal="right" className="physical-stage lg:col-span-5">
+                  <div className="zone-ambient-wash zone-wash-blue-br" aria-hidden="true" />
                   <div className="physical-backplate" data-tilt-layer="backplate" aria-hidden="true" />
                   <article
                     data-tilt-card="high"
@@ -819,6 +970,7 @@ export default function NexGenLanding() {
                   data-scroll-reveal="left"
                   className="physical-stage order-2 lg:order-1 lg:col-span-4"
                 >
+                  <div className="zone-ambient-wash zone-wash-red-bl" aria-hidden="true" />
                   <div className="physical-backplate" data-tilt-layer="backplate" aria-hidden="true" />
                   <article
                     data-tilt-card="med"
@@ -852,18 +1004,18 @@ export default function NexGenLanding() {
                     </footer>
                   </article>
                 </div>
-                <div
-                  data-scroll-reveal="right"
-                  className="order-1 lg:order-2 lg:col-span-8 overflow-hidden rounded-lg border-2 border-crimson-red/25 bg-navy-surface edge-light-red rotate-2 transition-transform duration-300 ease-out hover:rotate-0"
-                >
-                  <div className="relative aspect-[16/9] w-full">
-                    <SafeImage
-                      src={ARENA_IMAGES.digitalGaming}
-                      alt="NEXGEN PS5 pods and Counter-Strike PC gaming stations"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 66vw"
-                      className="object-cover"
-                    />
+                <div data-scroll-reveal="right" className="relative order-1 lg:order-2 lg:col-span-8">
+                  <div className="zone-ambient-wash zone-wash-red-tr" aria-hidden="true" />
+                  <div className="relative z-10 overflow-hidden rounded-lg border-2 border-crimson-red/25 bg-navy-surface edge-light-red rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
+                    <div className="relative aspect-[16/9] w-full">
+                      <SafeImage
+                        src={ARENA_IMAGES.digitalGaming}
+                        alt="NEXGEN PS5 pods and Counter-Strike PC gaming stations"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 66vw"
+                        className="object-cover"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -880,21 +1032,22 @@ export default function NexGenLanding() {
 
               {/* Block 3: Indoor & Table Games */}
               <div className="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
-                <div
-                  data-scroll-reveal="left"
-                  className="lg:col-span-7 overflow-hidden rounded-lg border-2 border-electric-blue/25 bg-navy-surface edge-light-blue -rotate-2 transition-transform duration-300 ease-out hover:rotate-0"
-                >
-                  <div className="relative aspect-[16/10] w-full">
-                    <SafeImage
-                      src={ARENA_IMAGES.tableGames}
-                      alt="NEXGEN Indoor and Table Games Snooker, Pool, Daboo Carrom, and Patti Foosball"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover"
-                    />
+                <div data-scroll-reveal="left" className="relative lg:col-span-7">
+                  <div className="zone-ambient-wash zone-wash-blue-tl" aria-hidden="true" />
+                  <div className="relative z-10 overflow-hidden rounded-lg border-2 border-electric-blue/25 bg-navy-surface edge-light-blue -rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
+                    <div className="relative aspect-[16/10] w-full">
+                      <SafeImage
+                        src={ARENA_IMAGES.tableGames}
+                        alt="NEXGEN Indoor and Table Games Snooker, Pool, Daboo Carrom, and Patti Foosball"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover"
+                      />
+                    </div>
                   </div>
                 </div>
                 <div data-scroll-reveal="right" className="physical-stage lg:col-span-5">
+                  <div className="zone-ambient-wash zone-wash-blue-br" aria-hidden="true" />
                   <div className="physical-backplate" data-tilt-layer="backplate" aria-hidden="true" />
                   <article
                     data-tilt-card="high"
@@ -936,6 +1089,7 @@ export default function NexGenLanding() {
                   data-scroll-reveal="left"
                   className="physical-stage order-2 lg:order-1 lg:col-span-5"
                 >
+                  <div className="zone-ambient-wash zone-wash-red-bl" aria-hidden="true" />
                   <div className="physical-backplate" data-tilt-layer="backplate" aria-hidden="true" />
                   <article
                     data-tilt-card="med"
@@ -969,18 +1123,18 @@ export default function NexGenLanding() {
                     </footer>
                   </article>
                 </div>
-                <div
-                  data-scroll-reveal="right"
-                  className="order-1 lg:order-2 lg:col-span-7 overflow-hidden rounded-lg border-2 border-warm-amber/25 bg-navy-surface edge-light-amber rotate-2 transition-transform duration-300 ease-out hover:rotate-0"
-                >
-                  <div className="relative aspect-[16/10] w-full">
-                    <SafeImage
-                      src={ARENA_IMAGES.cafeLounge}
-                      alt="NEXGEN Cafe and lounge food and iced drinks"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover"
-                    />
+                <div data-scroll-reveal="right" className="relative order-1 lg:order-2 lg:col-span-7">
+                  <div className="zone-ambient-wash zone-wash-red-tr" aria-hidden="true" />
+                  <div className="relative z-10 overflow-hidden rounded-lg border-2 border-warm-amber/25 bg-navy-surface edge-light-amber rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
+                    <div className="relative aspect-[16/10] w-full">
+                      <SafeImage
+                        src={ARENA_IMAGES.cafeLounge}
+                        alt="NEXGEN Cafe and lounge food and iced drinks"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1041,10 +1195,10 @@ export default function NexGenLanding() {
                     type="button"
                     data-tilt-layer="cta"
                     onClick={() => openBooking('padel-court', null)}
-                    className="arcade-btn arcade-btn-red inline-flex w-full items-center justify-center gap-2 text-on-crimson-red px-6 py-3 font-headline text-label-lg uppercase tracking-wider cursor-pointer"
+                    className="arcade-btn arcade-btn-red inline-flex w-full items-center justify-center gap-2 text-on-crimson-red px-6 py-3.5 font-headline text-[19px] leading-none font-bold uppercase tracking-wider cursor-pointer"
                   >
                     <span>Reserve Your Spot</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -1054,41 +1208,50 @@ export default function NexGenLanding() {
 
         {/* 7. Stacked Overlapping Tilted Ribbons */}
         <section className="relative z-10 mx-auto max-w-6xl px-gutter-md py-section-sm md:px-page-margin md:py-section-md">
-          <div data-scroll-reveal="up" className="flex flex-col items-center gap-gutter-lg text-center">
-            <div className="flex flex-col items-center gap-gutter-xs">
+          <div
+            data-scroll-reveal="up"
+            className="relative flex flex-col items-center gap-gutter-lg text-center"
+          >
+            <div
+              className="pointer-events-none absolute -inset-x-10 -inset-y-10 ribbons-ambient-wash"
+              aria-hidden="true"
+            />
+            <div className="relative z-10 flex flex-col items-center gap-gutter-xs">
               <p className="font-body text-body-md text-on-surface">All Under One Roof.</p>
               <p className="font-body text-body-md text-on-surface-variant">
                 Discover What Makes NEXGEN Different.
               </p>
             </div>
 
-            <div className="flex w-full max-w-4xl flex-col items-center gap-gutter-xs py-gutter-md">
-              <div className="inline-flex rotate-2 items-center justify-center bg-electric-blue text-on-electric-blue px-8 py-2 md:px-12 md:py-2.5">
-                <span className="whitespace-nowrap font-display text-headline-md md:text-display-md uppercase tracking-tight leading-none">
-                  PADEL &amp; CRICKET
+            <div className="relative z-10 flex w-full max-w-4xl flex-col items-center gap-gutter-xs py-gutter-md">
+              <div className="inline-flex rotate-2 items-center justify-center bg-electric-blue text-on-electric-blue px-6 py-2 md:px-12 md:py-2.5 shadow-[0_14px_32px_-8px_rgba(0,0,0,0.85)]">
+                <span className="whitespace-nowrap font-display text-headline-sm sm:text-headline-md md:text-display-md uppercase tracking-tight leading-none">
+                  PADEL, CRICKET &amp; SNOOKBALL
                 </span>
               </div>
 
-              <div className="inline-flex -rotate-1 items-center justify-center bg-crimson-red text-on-crimson-red px-6 py-2 md:px-12 md:py-2.5">
+              <div className="inline-flex -rotate-1 items-center justify-center bg-crimson-red text-on-crimson-red px-6 py-2 md:px-12 md:py-2.5 shadow-[0_14px_32px_-8px_rgba(0,0,0,0.85)]">
                 <span className="whitespace-nowrap font-display text-headline-sm sm:text-headline-md md:text-display-md uppercase tracking-tight leading-none">
                   SNOOKER, POOL &amp; PATTI FOOSBALL
                 </span>
               </div>
 
-              <div className="inline-flex rotate-1 items-center justify-center bg-warm-amber text-on-warm-amber px-10 py-2 md:px-16 md:py-2.5">
+              <div className="inline-flex rotate-1 items-center justify-center bg-warm-amber text-on-warm-amber px-10 py-2 md:px-16 md:py-2.5 shadow-[0_14px_32px_-8px_rgba(0,0,0,0.85)]">
                 <span className="whitespace-nowrap font-display text-headline-md md:text-display-md uppercase tracking-tight leading-none">
                   PS5 &amp; CS PC
                 </span>
               </div>
 
-              <div className="inline-flex -rotate-2 items-center justify-center bg-light-card text-on-light-card px-8 py-2 md:px-14 md:py-2.5">
+              <div className="inline-flex -rotate-2 items-center justify-center bg-light-card text-on-light-card px-8 py-2 md:px-14 md:py-2.5 shadow-[0_14px_32px_-8px_rgba(0,0,0,0.85)]">
                 <span className="whitespace-nowrap font-display text-headline-md md:text-display-md uppercase tracking-tight leading-none">
                   4 PM – 5 AM
                 </span>
               </div>
             </div>
 
-            <p className="font-body text-body-sm text-on-surface-variant">And much more ...</p>
+            <p className="relative z-10 font-body text-body-sm text-on-surface-variant">
+              And much more ...
+            </p>
           </div>
         </section>
 
@@ -1165,7 +1328,7 @@ export default function NexGenLanding() {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActiveCafeTab(cat.key)}
-                        className={`cafe-pill arcade-btn px-4 py-2 font-headline text-label-md uppercase tracking-wider whitespace-nowrap cursor-pointer ${
+                        className={`cafe-pill arcade-btn px-5 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer ${
                           isActive
                             ? 'arcade-btn-red text-on-crimson-red'
                             : 'arcade-btn-blue text-on-surface'
@@ -1196,7 +1359,7 @@ export default function NexGenLanding() {
                   }}
                   aria-hidden="true"
                 />
-                <div className="relative z-10 aspect-video w-full overflow-hidden rounded-lg bg-ground elev-high">
+                <div className="relative z-10 aspect-video w-full overflow-hidden rounded-lg bg-ground edge-light-amber">
                   <SafeImage
                     src={ARENA_IMAGES.cafeFeast}
                     alt="Loaded double burger, seasoned fries, and iced shake at NexGen Cafe"
@@ -1438,7 +1601,7 @@ export default function NexGenLanding() {
         </section>
 
         {/* 11. Final Cinematic CTA Moment */}
-        <section className="relative z-10 overflow-hidden border-t border-outline-variant bg-ground py-section-lg">
+        <section className="relative z-10 overflow-hidden border-t border-outline-variant bg-ground/45 py-section-lg">
           <div className="absolute inset-0">
             <SafeImage
               src={ARENA_IMAGES.heroLounge}
@@ -1446,9 +1609,9 @@ export default function NexGenLanding() {
               fill
               sizes="100vw"
               ariaHidden
-              className="object-cover opacity-30"
+              className="object-cover opacity-25"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-ground via-ground/65 to-ground" />
+            <div className="absolute inset-0 bg-gradient-to-b from-ground/60 via-ground/35 to-ground/65" />
           </div>
 
           <div className="relative mx-auto max-w-4xl px-gutter-md md:px-page-margin">
@@ -1477,18 +1640,18 @@ export default function NexGenLanding() {
                   <button
                     type="button"
                     onClick={() => openBooking('padel-court', null)}
-                    className="arcade-btn arcade-btn-red inline-flex shrink-0 items-center justify-center gap-2 text-on-crimson-red px-6 py-3 font-headline text-label-lg uppercase tracking-wider whitespace-nowrap cursor-pointer"
+                    className="arcade-btn arcade-btn-red inline-flex shrink-0 items-center justify-center gap-2 text-on-crimson-red px-7 py-3.5 font-headline text-[19px] leading-none font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer"
                   >
                     <span>BOOK YOUR SLOT</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setCafeModalOpen(true)}
-                    className="arcade-btn arcade-btn-blue inline-flex shrink-0 items-center justify-center gap-2 text-on-surface px-6 py-3 font-headline text-label-lg uppercase tracking-wider whitespace-nowrap cursor-pointer"
+                    className="arcade-btn arcade-btn-blue inline-flex shrink-0 items-center justify-center gap-2 text-on-surface px-7 py-3.5 font-headline text-[19px] leading-none font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer"
                   >
                     <span>ORDER NOW</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -1498,7 +1661,7 @@ export default function NexGenLanding() {
       </main>
 
       {/* Editorial Footer */}
-      <footer className="relative z-10 overflow-hidden border-t border-outline-variant bg-ground pt-section-lg pb-section-sm">
+      <footer className="relative z-10 overflow-hidden border-t border-outline-variant bg-ground/60 pt-section-lg pb-section-sm">
         <div className="relative mx-auto flex max-w-7xl flex-col gap-section-md px-gutter-md md:px-page-margin">
           <div className="grid grid-cols-1 gap-gutter-xl md:grid-cols-12">
             <div className="flex flex-col gap-gutter-md md:col-span-4">
@@ -1616,7 +1779,7 @@ export default function NexGenLanding() {
                   onClick={() => setVenueModalTopic('directions')}
                   className="text-left font-body text-body-sm text-on-surface-variant hover:text-sky-blue cursor-pointer"
                 >
-                  742 Arena Row, Downtown
+                  D:25 Block L North Nazimabad, North Block L Nazimabad, Karachi, Pakistan.
                 </button>
               </div>
 
@@ -1631,10 +1794,10 @@ export default function NexGenLanding() {
                   hello@nexgenarena.cafe
                 </a>
                 <a
-                  href="tel:+15552348890"
+                  href="tel:03202300053"
                   className="font-body text-body-sm text-on-surface-variant hover:text-on-surface tabular-nums"
                 >
-                  +1 (555) 234-8890
+                  03202300053
                 </a>
               </div>
             </div>
@@ -1665,6 +1828,7 @@ export default function NexGenLanding() {
           </div>
         </div>
       </footer>
+      </div>
 
       {/* Interactive Modals */}
       <BookingModal

@@ -61,7 +61,7 @@ export default function VenueInfoModal({
             <div className="flex items-start justify-between gap-4 border-b border-outline-variant pb-gutter-md">
               <div>
                 <span className="font-label text-label-md uppercase tracking-widest text-sky-blue">
-                  742 Arena Row, Downtown
+                  D:25 Block L North Nazimabad, Karachi
                 </span>
                 <h2
                   id="venue-modal-title"
@@ -87,7 +87,7 @@ export default function VenueInfoModal({
                     <MapPin className="mt-0.5 h-5 w-5 text-crimson-red shrink-0" aria-hidden="true" />
                     <div>
                       <p className="font-headline text-title-md text-on-surface">
-                        742 Arena Row, Downtown District
+                        D:25 Block L North Nazimabad, North Block L Nazimabad, Karachi, Pakistan.
                       </p>
                       <p className="font-body text-body-sm text-on-surface-variant">
                         Valet &amp; dedicated late-night parking available right beside the Padel
@@ -109,8 +109,11 @@ export default function VenueInfoModal({
                   <div className="flex items-start gap-3 rounded-md border border-outline bg-surface-container p-gutter-md">
                     <Phone className="mt-0.5 h-5 w-5 text-warm-amber shrink-0" aria-hidden="true" />
                     <div>
-                      <p className="font-headline text-title-md text-on-surface">
-                        +1 (555) 234-8890 · hello@nexgenarena.cafe
+                      <p className="font-headline text-title-md text-on-surface tabular-nums">
+                        <a href="tel:03202300053" className="hover:text-sky-blue transition-colors">
+                          03202300053
+                        </a>{' '}
+                        · hello@nexgenarena.cafe
                       </p>
                       <p className="font-body text-body-sm text-on-surface-variant">
                         Floor desk answers calls during all open hours.
@@ -143,9 +146,9 @@ export default function VenueInfoModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="arcade-btn arcade-btn-blue px-5 py-2.5 font-headline text-label-md uppercase tracking-wider text-on-surface cursor-pointer"
+                  className="arcade-btn arcade-btn-blue px-5 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider text-white cursor-pointer"
                 >
-                  Close
+                  <span>Close</span>
                 </button>
                 <button
                   type="button"
@@ -153,9 +156,9 @@ export default function VenueInfoModal({
                     onClose();
                     onOpenBooking();
                   }}
-                  className="arcade-btn arcade-btn-red px-5 py-2.5 font-headline text-label-md uppercase tracking-wider text-on-crimson-red cursor-pointer"
+                  className="arcade-btn arcade-btn-red px-5 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider text-white cursor-pointer"
                 >
-                  Reserve Spot
+                  <span>Reserve Spot</span>
                 </button>
               </div>
             </div>

@@ -1,18 +1,11 @@
 import type { Metadata } from 'next';
-import { Barlow_Condensed, Radio_Canada_Big, Source_Code_Pro } from 'next/font/google';
+import { Barlow_Condensed, Source_Code_Pro } from 'next/font/google';
 import './globals.css';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
-  weight: ['700', '800', '900'],
+  weight: ['400', '500', '600', '700', '800', '900'],
   variable: '--font-barlow-condensed',
-  display: 'swap',
-});
-
-const radioCanadaBig = Radio_Canada_Big({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-radio-canada-big',
   display: 'swap',
 });
 
@@ -27,9 +20,6 @@ export const metadata: Metadata = {
   title: 'NEXGEN ARENA & CAFE — Play. Eat. Repeat.',
   description:
     'Sports arena, PS5 & Counter-Strike gaming, indoor tables, and late-night café fuel open daily 4 PM – 5 AM.',
-  icons: {
-    icon: '/nexgen-removebg-preview.png',
-  },
   openGraph: {
     title: 'NEXGEN ARENA & CAFE — Play. Eat. Repeat.',
     description:
@@ -48,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`dark scroll-smooth ${barlowCondensed.variable} ${radioCanadaBig.variable} ${sourceCodePro.variable}`}
+      className={`dark scroll-smooth ${barlowCondensed.variable} ${sourceCodePro.variable}`}
     >
       <body
         suppressHydrationWarning

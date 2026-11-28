@@ -148,7 +148,7 @@ function CafeOrderModalInner({
             </div>
 
             {submittedOrder ? (
-              <div className="mt-gutter-lg rounded-lg border-2 border-warm-amber/40 card-white-physical p-gutter-xl text-on-light-card">
+              <div className="mt-gutter-lg rounded-lg border-2 border-warm-amber/40 card-white-physical edge-light-amber p-gutter-xl text-on-light-card">
                 <div className="flex items-center gap-3">
                   <CheckCircle2 className="h-8 w-8 text-crimson-red shrink-0" aria-hidden="true" />
                   <div>
@@ -192,16 +192,16 @@ function CafeOrderModalInner({
                   <button
                     type="button"
                     onClick={() => setSubmittedOrder(null)}
-                    className="arcade-btn arcade-btn-blue px-5 py-2.5 font-headline text-label-md uppercase tracking-wider text-on-surface cursor-pointer"
+                    className="arcade-btn arcade-btn-blue px-5 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider text-white cursor-pointer"
                   >
-                    Order More Items
+                    <span>Order More Items</span>
                   </button>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="arcade-btn arcade-btn-red px-5 py-2.5 font-headline text-label-md uppercase tracking-wider text-on-crimson-red cursor-pointer"
+                    className="arcade-btn arcade-btn-red px-5 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider text-white cursor-pointer"
                   >
-                    Back to Arena
+                    <span>Back to Arena</span>
                   </button>
                 </div>
               </div>
@@ -347,9 +347,9 @@ function CafeOrderModalInner({
 
                     <button
                       type="submit"
-                      className="arcade-btn arcade-btn-red inline-flex w-full items-center justify-center gap-2 px-7 py-3 font-headline text-label-lg uppercase tracking-wider text-on-crimson-red sm:w-auto cursor-pointer"
+                      className="arcade-btn arcade-btn-red inline-flex w-full items-center justify-center gap-2 px-7 py-3.5 font-headline text-[18px] leading-none font-bold uppercase tracking-wider text-white sm:w-auto cursor-pointer"
                     >
-                      <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+                      <ShoppingBag className="h-[18px] w-[18px]" aria-hidden="true" />
                       <span>Send to Kitchen</span>
                     </button>
                   </div>
