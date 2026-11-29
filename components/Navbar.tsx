@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, ChevronRight } from 'lucide-react';
-import { ARENA_IMAGES } from '@/lib/arena-data';
+import { ARENA_IMAGES, getWhatsAppBookingUrl } from '@/lib/arena-data';
 import SafeImage from './SafeImage';
 
 interface NavbarProps {
@@ -73,23 +73,31 @@ export default function Navbar({
           >
             Schedule
           </a>
-          <button
-            type="button"
-            onClick={onOpenBooking}
+          <a
+            href="#location"
+            className="whitespace-nowrap shrink-0 font-body text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface"
+          >
+            Location
+          </a>
+          <a
+            href={getWhatsAppBookingUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
             className="whitespace-nowrap shrink-0 font-body text-label-lg text-sky-blue transition-colors duration-state-change ease-state-change hover:text-on-surface cursor-pointer"
           >
             Book Now{bookingCount > 0 ? ` (${bookingCount})` : ''}
-          </button>
+          </a>
         </nav>
 
         <div className="flex items-center gap-gutter-sm shrink-0">
-          <button
-            type="button"
-            onClick={onOpenBooking}
+          <a
+            href={getWhatsAppBookingUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden lg:inline-flex arcade-btn arcade-btn-red items-center justify-center gap-2 text-white px-6 py-2.5 font-headline text-[18px] leading-none font-bold uppercase tracking-wider whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>Reserve Spot</span>
-          </button>
+            <span>Book Now</span>
+          </a>
 
           <button
             id="mobile-menu-toggle"
@@ -149,31 +157,37 @@ export default function Navbar({
                 <span>Schedule</span>
                 <ChevronRight className="h-4 w-4 text-sky-blue" aria-hidden="true" />
               </a>
+              <a
+                href="#location"
+                onClick={() => setMenuOpen(false)}
+                className="mobile-menu-link flex items-center justify-between rounded-md px-3 py-2 font-headline text-title-md uppercase tracking-wider text-on-surface transition-colors hover:bg-electric-blue/15 hover:text-sky-blue"
+              >
+                <span>Location</span>
+                <ChevronRight className="h-4 w-4 text-sky-blue" aria-hidden="true" />
+              </a>
             </nav>
 
             <div className="border-t border-outline-variant pt-gutter-md flex flex-col gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onOpenBooking();
-                }}
+              <a
+                href={getWhatsAppBookingUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
                 className="mobile-menu-link arcade-btn arcade-btn-red inline-flex w-full items-center justify-center gap-2 text-white px-5 py-3 font-headline text-[18px] leading-none font-bold uppercase tracking-wider cursor-pointer"
               >
-                <span>Reserve Spot{bookingCount > 0 ? ` (${bookingCount})` : ''}</span>
+                <span>Book Now{bookingCount > 0 ? ` (${bookingCount})` : ''}</span>
                 <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
-              </button>
+              </a>
               <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    onOpenBooking();
-                  }}
+                <a
+                  href={getWhatsAppBookingUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
                   className="mobile-menu-link arcade-btn arcade-btn-blue inline-flex items-center justify-center gap-1.5 text-white px-3 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider cursor-pointer"
                 >
-                  <span>Book Slot</span>
-                </button>
+                  <span>WhatsApp</span>
+                </a>
                 <button
                   type="button"
                   onClick={() => {

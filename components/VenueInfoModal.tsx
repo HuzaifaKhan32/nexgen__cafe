@@ -2,7 +2,8 @@
 
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Clock, MapPin, MessageSquare, Phone, X } from 'lucide-react';
+import { Clock, ExternalLink, MapPin, MessageSquare, Phone, X } from 'lucide-react';
+import { NEXGEN_MAPS_URL, getWhatsAppBookingUrl } from '@/lib/arena-data';
 
 export type VenueModalTopic = 'directions' | 'instagram' | 'discord' | null;
 
@@ -142,7 +143,18 @@ export default function VenueInfoModal({
                 </div>
               )}
 
-              <div className="mt-2 flex justify-end gap-3">
+              <div className="mt-2 flex flex-wrap justify-end gap-3">
+                {topic === 'directions' && (
+                  <a
+                    href={NEXGEN_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="arcade-btn arcade-btn-blue inline-flex items-center gap-1.5 px-5 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider text-white cursor-pointer"
+                  >
+                    <span>Google Maps</span>
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={onClose}
@@ -150,16 +162,15 @@ export default function VenueInfoModal({
                 >
                   <span>Close</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenBooking();
-                  }}
-                  className="arcade-btn arcade-btn-red px-5 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider text-white cursor-pointer"
+                <a
+                  href={getWhatsAppBookingUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onClose}
+                  className="arcade-btn arcade-btn-red inline-flex items-center gap-1.5 px-5 py-2.5 font-headline text-[16px] leading-none font-bold uppercase tracking-wider text-white cursor-pointer"
                 >
-                  <span>Reserve Spot</span>
-                </button>
+                  <span>Book Now</span>
+                </a>
               </div>
             </div>
           </motion.div>

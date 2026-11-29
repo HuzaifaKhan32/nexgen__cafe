@@ -1,15 +1,27 @@
 'use client';
 
 import React, { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import { ArrowRight, CalendarCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  CalendarCheck,
+  Clock,
+  ExternalLink,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
 import {
   ARENA_IMAGES,
+  BOOKABLE_ZONES,
   BookingRecord,
   CAFE_CATEGORIES,
   CAFE_SPOTLIGHT_COPY,
   CafeOrderRecord,
   CafeTabKey,
+  NEXGEN_MAPS_URL,
+  NEXGEN_PHONE_DISPLAY,
   ZoneId,
+  getWhatsAppBookingUrl,
 } from '@/lib/arena-data';
 import ArenaGridCanvas from './ArenaGridCanvas';
 import BookingModal from './BookingModal';
@@ -259,17 +271,22 @@ export default function NexGenLanding() {
         const layers = card.querySelectorAll<HTMLElement>('[data-tilt-layer]');
         const stage = card.closest('.physical-stage');
         const backplate = stage ? stage.querySelector<HTMLElement>('.physical-backplate') : null;
-        const isWhite = card.classList.contains('card-white-physical');
+        let cachedRect: DOMRect | null = null;
+        let rafId: number | null = null;
+        let latestX = 0;
+        let latestY = 0;
 
         const onEnter = () => {
+          cachedRect = card.getBoundingClientRect();
           card.classList.add('is-tilting');
         };
 
-        const onMove = (e: MouseEvent) => {
-          const rect = card.getBoundingClientRect();
+        const applyTilt = () => {
+          rafId = null;
+          const rect = cachedRect || card.getBoundingClientRect();
           if (!rect.width || !rect.height) return;
-          const px = (e.clientX - rect.left) / rect.width;
-          const py = (e.clientY - rect.top) / rect.height;
+          const px = (latestX - rect.left) / rect.width;
+          const py = (latestY - rect.top) / rect.height;
           const nx = (px - 0.5) * 2;
           const ny = (py - 0.5) * 2;
 
@@ -287,63 +304,6 @@ export default function NexGenLanding() {
             backplate.style.transform = `translate3d(${bx}px, ${by}px, -8px)`;
           }
 
-          const sx = (-nx * 10 + 14).toFixed(1);
-          const sy = (-ny * 10 + 24).toFixed(1);
-          const isBlueNeon =
-            card.classList.contains('smoked-glass-blue') ||
-            card.classList.contains('shadow-env-blue') ||
-            card.classList.contains('edge-light-blue');
-          const isRedNeon =
-            card.classList.contains('smoked-glass-red') ||
-            card.classList.contains('shadow-env-red') ||
-            card.classList.contains('edge-light-red');
-          const isDualNeon =
-            card.classList.contains('shadow-env-dual') ||
-            card.classList.contains('edge-light-dual');
-
-          if (isBlueNeon) {
-            card.style.boxShadow =
-              'inset 0 0 0 1px rgba(232,248,255,0.56), ' +
-              'inset 0 0 14px rgba(86,178,255,0.54), ' +
-              '0 0 7px rgba(162,224,255,0.98), ' +
-              '0 0 22px rgba(30,107,255,0.86), ' +
-              '0 0 40px rgba(30,107,255,0.42), ' +
-              `${sx}px ${sy}px 52px -8px rgba(0,0,0,0.95)`;
-          } else if (isRedNeon) {
-            card.style.boxShadow =
-              'inset 0 0 0 1px rgba(255,232,236,0.54), ' +
-              'inset 0 0 14px rgba(255,76,94,0.54), ' +
-              '0 0 7px rgba(255,152,164,0.98), ' +
-              '0 0 22px rgba(255,42,60,0.86), ' +
-              '0 0 40px rgba(255,42,60,0.42), ' +
-              `${sx}px ${sy}px 52px -8px rgba(0,0,0,0.95)`;
-          } else if (isDualNeon) {
-            card.style.boxShadow =
-              'inset 0 0 0 1px rgba(232,248,255,0.52), ' +
-              'inset 2px 2px 12px rgba(56,152,255,0.46), ' +
-              'inset -2px -2px 12px rgba(255,42,60,0.44), ' +
-              '-4px -3px 8px rgba(138,214,255,0.96), ' +
-              '4px 3px 8px rgba(255,120,136,0.94), ' +
-              '-10px -8px 24px rgba(30,107,255,0.74), ' +
-              '10px 8px 24px rgba(255,42,60,0.70), ' +
-              '0 0 38px rgba(30,107,255,0.28), ' +
-              `${sx}px ${sy}px 54px -8px rgba(0,0,0,0.95)`;
-          } else if (isWhite) {
-            card.style.boxShadow =
-              'inset 0 0 0 1px rgba(232,248,255,0.54), ' +
-              '0 0 7px rgba(138,214,255,0.96), ' +
-              '0 0 22px rgba(30,107,255,0.80), ' +
-              '0 0 38px rgba(30,107,255,0.34), ' +
-              `${sx}px ${sy}px 52px -6px rgba(0,0,0,0.95)`;
-          } else {
-            card.style.boxShadow =
-              'inset 0 0 0 1px rgba(218,242,255,0.46), ' +
-              '0 0 6px rgba(132,210,255,0.95), ' +
-              '0 0 18px rgba(30,107,255,0.74), ' +
-              '0 0 34px rgba(30,107,255,0.32), ' +
-              `${sx}px ${sy}px 50px -8px rgba(0,0,0,0.94)`;
-          }
-
           layers.forEach((layer) => {
             const kind = layer.getAttribute('data-tilt-layer') || '';
             if (kind === 'backplate') return;
@@ -354,10 +314,22 @@ export default function NexGenLanding() {
           });
         };
 
+        const onMove = (e: MouseEvent) => {
+          latestX = e.clientX;
+          latestY = e.clientY;
+          if (rafId === null) {
+            rafId = window.requestAnimationFrame(applyTilt);
+          }
+        };
+
         const onLeave = () => {
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          cachedRect = null;
           card.classList.remove('is-tilting');
           card.style.transform = '';
-          card.style.boxShadow = '';
           if (backplate) {
             backplate.style.transform = '';
           }
@@ -372,6 +344,7 @@ export default function NexGenLanding() {
         card.addEventListener('mouseleave', onLeave);
 
         cleanups.push(() => {
+          if (rafId !== null) window.cancelAnimationFrame(rafId);
           card.removeEventListener('mouseenter', onEnter);
           card.removeEventListener('mousemove', onMove);
           card.removeEventListener('mouseleave', onLeave);
@@ -499,14 +472,15 @@ export default function NexGenLanding() {
               style={{ '--hero-delay': '520ms' } as React.CSSProperties}
               className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-gutter-md pt-gutter-xs"
             >
-              <button
-                type="button"
-                onClick={() => openBooking('padel-court', null)}
+              <a
+                href={getWhatsAppBookingUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="arcade-btn arcade-btn-red inline-flex shrink-0 items-center justify-center gap-2 text-on-crimson-red px-6 py-3 sm:px-7 md:px-8 md:py-3.5 font-headline text-[18px] sm:text-[20px] leading-none font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer"
               >
-                <span>BOOK YOUR SLOT</span>
+                <span>BOOK NOW</span>
                 <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
-              </button>
+              </a>
 
               <button
                 type="button"
@@ -757,7 +731,7 @@ export default function NexGenLanding() {
                   >
                     <SafeImage
                       src={ARENA_IMAGES.tableGames}
-                      alt="NEXGEN Indoor and Table Games Snooker, Pool, Carrom, and Foosball"
+                      alt="NEXGEN Indoor and Table Games Snooker, Table Tennis, Carrom, and Foosball"
                       fill
                       sizes="(max-width: 1024px) 100vw, 42vw"
                       className="object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
@@ -773,7 +747,7 @@ export default function NexGenLanding() {
                         Indoor &amp; Table Games
                       </h2>
                       <p className="font-body text-body-sm text-on-surface-variant text-balance">
-                        Snooker Table · Pool Table · Daboo / Carrom · Patti / Foosball.
+                        Snooker Table · Table Tennis · Daboo / Carrom · Patti / Foosball.
                       </p>
                     </div>
                     <div data-tilt-layer="cta">
@@ -852,7 +826,7 @@ export default function NexGenLanding() {
         </section>
 
         {/* 5. Staggered Feature Showcase */}
-        <section id="ps5-slots" className="relative z-10 overflow-x-clip py-section-sm md:py-section-md">
+        <section id="ps5-slots" className="perf-section relative z-10 overflow-x-clip py-section-sm md:py-section-md">
           {/* Controlled Ambient Neon Light Field Over Brick Wallpaper */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <div className="absolute inset-0 showcase-brick-neon-field" />
@@ -911,233 +885,217 @@ export default function NexGenLanding() {
             </div>
 
             <div className="flex flex-col gap-section-md">
-              {/* Block 1: Sports Arena */}
-              <div className="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
-                <div data-scroll-reveal="left" className="relative lg:col-span-7">
-                  <div className="zone-ambient-wash zone-wash-blue-tl" aria-hidden="true" />
-                  <div className="relative z-10 overflow-hidden rounded-lg border-2 border-electric-blue/30 bg-navy-surface edge-light-blue -rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
-                    <div className="relative aspect-[16/10] w-full">
-                      <SafeImage
-                        src={ARENA_IMAGES.padelCourt}
-                        alt="NEXGEN Sports Arena Padel Court and Cricket Bowling Machine"
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 58vw"
-                        className="object-cover"
+              {/* Individual Staggered Cards for All 10 Activities */}
+              {BOOKABLE_ZONES.map((zone, idx) => {
+                const isImageLeft = idx % 2 === 0;
+                const isRed = idx % 2 === 1;
+
+                return (
+                  <React.Fragment key={zone.id}>
+                    {idx === 5 && (
+                      <div className="block xl:hidden select-none -mb-6">
+                        <span
+                          className="neon-outline-red inline-block"
+                          style={{ fontSize: 'clamp(42px, 11vw, 64px)' }}
+                          aria-hidden="true"
+                        >
+                          <NeonLetters text="COMPETE" />
+                        </span>
+                      </div>
+                    )}
+                    <div className="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
+                      <div
+                        data-scroll-reveal={isImageLeft ? 'left' : 'right'}
+                        className={`relative ${
+                          isImageLeft ? 'lg:col-span-7' : 'order-1 lg:order-2 lg:col-span-7'
+                        }`}
+                      >
+                        <div
+                          className={`zone-ambient-wash ${
+                            isRed
+                              ? isImageLeft
+                                ? 'zone-wash-red-bl'
+                                : 'zone-wash-red-tr'
+                              : isImageLeft
+                              ? 'zone-wash-blue-tl'
+                              : 'zone-wash-blue-br'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <div
+                          className={`relative z-10 overflow-hidden rounded-lg border-2 bg-navy-surface transition-transform duration-300 ease-out hover:rotate-0 ${
+                            isRed
+                              ? 'border-crimson-red/25 edge-light-red'
+                              : 'border-electric-blue/30 edge-light-blue'
+                          } ${isImageLeft ? '-rotate-2' : 'rotate-2'}`}
+                        >
+                          <div className="relative aspect-[16/10] w-full">
+                            <SafeImage
+                              src={zone.image}
+                              alt={`NEXGEN ${zone.name}`}
+                              fill
+                              sizes="(max-width: 1024px) 100vw, 58vw"
+                              className="object-cover"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div
+                        data-scroll-reveal={isImageLeft ? 'right' : 'left'}
+                        className={`physical-stage ${
+                          isImageLeft ? 'lg:col-span-5' : 'order-2 lg:order-1 lg:col-span-5'
+                        }`}
+                      >
+                        <div
+                          className={`zone-ambient-wash ${
+                            isRed
+                              ? isImageLeft
+                                ? 'zone-wash-red-tr'
+                                : 'zone-wash-red-bl'
+                              : isImageLeft
+                              ? 'zone-wash-blue-br'
+                              : 'zone-wash-blue-tl'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <div
+                          className="physical-backplate"
+                          data-tilt-layer="backplate"
+                          aria-hidden="true"
+                        />
+                        <article
+                          data-tilt-card={isImageLeft ? 'high' : 'med'}
+                          className={`flex flex-col justify-between gap-gutter-lg rounded-lg border-2 card-white-physical p-gutter-xl ${
+                            isRed
+                              ? 'border-crimson-red/35 shadow-env-red'
+                              : 'border-electric-blue/35 shadow-env-blue'
+                          }`}
+                        >
+                          <div className="card-specular" aria-hidden="true" />
+                          <header className="flex flex-col gap-gutter-sm" data-tilt-layer="text">
+                            <span
+                              data-tilt-layer="badge"
+                              className={`w-fit arcade-pill px-3 py-1 font-label text-label-md uppercase tracking-widest ${
+                                isRed
+                                  ? 'arcade-pill-red text-on-crimson-red'
+                                  : 'arcade-pill-blue text-on-electric-blue'
+                              }`}
+                            >
+                              {zone.category}
+                            </span>
+                            <h2 className="font-headline text-headline-md text-on-light-card">
+                              {zone.name}
+                            </h2>
+                            <p className="font-body text-body-md text-light-card-muted">
+                              {zone.description}
+                            </p>
+                          </header>
+                          <footer data-tilt-layer="cta">
+                            <a
+                              href={getWhatsAppBookingUrl(zone.name)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`inline-flex items-center gap-2 font-headline text-label-lg uppercase tracking-wider text-on-light-card transition-colors duration-state-change ease-state-change cursor-pointer ${
+                                isRed ? 'hover:text-crimson-red' : 'hover:text-electric-blue'
+                              }`}
+                            >
+                              <span>Book {zone.name}</span>
+                              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </a>
+                          </footer>
+                        </article>
+                      </div>
+                    </div>
+                  </React.Fragment>
+                );
+              })}
+
+              {/* Block 4: Café & Lounge (Automatically alternates after BOOKABLE_ZONES) */}
+              {(() => {
+                const isCafeImageLeft = BOOKABLE_ZONES.length % 2 === 0;
+                return (
+                  <div className="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
+                    <div
+                      data-scroll-reveal={isCafeImageLeft ? 'left' : 'right'}
+                      className={`relative ${
+                        isCafeImageLeft ? 'lg:col-span-7' : 'order-1 lg:order-2 lg:col-span-7'
+                      }`}
+                    >
+                      <div
+                        className={`zone-ambient-wash ${
+                          isCafeImageLeft ? 'zone-wash-blue-tl' : 'zone-wash-red-tr'
+                        }`}
+                        aria-hidden="true"
                       />
+                      <div
+                        className={`relative z-10 overflow-hidden rounded-lg border-2 border-warm-amber/25 bg-navy-surface edge-light-amber transition-transform duration-300 ease-out hover:rotate-0 ${
+                          isCafeImageLeft ? '-rotate-2' : 'rotate-2'
+                        }`}
+                      >
+                        <div className="relative aspect-[16/10] w-full">
+                          <SafeImage
+                            src={ARENA_IMAGES.cafeLounge}
+                            alt="NEXGEN Cafe and lounge food and iced drinks"
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 58vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      data-scroll-reveal={isCafeImageLeft ? 'right' : 'left'}
+                      className={`physical-stage ${
+                        isCafeImageLeft ? 'lg:col-span-5' : 'order-2 lg:order-1 lg:col-span-5'
+                      }`}
+                    >
+                      <div
+                        className={`zone-ambient-wash ${
+                          isCafeImageLeft ? 'zone-wash-blue-br' : 'zone-wash-red-bl'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <div
+                        className="physical-backplate"
+                        data-tilt-layer="backplate"
+                        aria-hidden="true"
+                      />
+                      <article
+                        data-tilt-card={isCafeImageLeft ? 'high' : 'med'}
+                        className="flex flex-col justify-between gap-gutter-lg rounded-lg border-2 border-crimson-red/35 card-white-physical shadow-env-dual p-gutter-xl"
+                      >
+                        <div className="card-specular" aria-hidden="true" />
+                        <header className="flex flex-col gap-gutter-sm" data-tilt-layer="text">
+                          <span
+                            data-tilt-layer="badge"
+                            className="w-fit arcade-pill arcade-pill-dark text-warm-amber px-3 py-1 font-label text-label-md uppercase tracking-widest"
+                          >
+                            Café &amp; Lounge
+                          </span>
+                          <h2 className="font-headline text-headline-md text-on-light-card">
+                            Café Food, Drinks &amp; Lounge
+                          </h2>
+                          <p className="font-body text-body-md text-light-card-muted">
+                            Refuel between matches with loaded café food, signature drinks, and
+                            relaxed lounge seating till 5 AM.
+                          </p>
+                        </header>
+                        <footer data-tilt-layer="cta">
+                          <button
+                            type="button"
+                            onClick={() => setCafeModalOpen(true)}
+                            className="inline-flex items-center gap-2 font-headline text-label-lg uppercase tracking-wider text-on-light-card transition-colors duration-state-change ease-state-change hover:text-crimson-red cursor-pointer"
+                          >
+                            <span>See Cafe Favorites</span>
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                        </footer>
+                      </article>
                     </div>
                   </div>
-                </div>
-                <div data-scroll-reveal="right" className="physical-stage lg:col-span-5">
-                  <div className="zone-ambient-wash zone-wash-blue-br" aria-hidden="true" />
-                  <div className="physical-backplate" data-tilt-layer="backplate" aria-hidden="true" />
-                  <article
-                    data-tilt-card="high"
-                    className="flex flex-col justify-between gap-gutter-lg rounded-lg border-2 border-electric-blue/35 card-white-physical shadow-env-blue p-gutter-xl"
-                  >
-                    <div className="card-specular" aria-hidden="true" />
-                    <header className="flex flex-col gap-gutter-sm" data-tilt-layer="text">
-                      <span
-                        data-tilt-layer="badge"
-                        className="w-fit arcade-pill arcade-pill-blue text-on-electric-blue px-3 py-1 font-label text-label-md uppercase tracking-widest"
-                      >
-                        Sports Arena
-                      </span>
-                      <h2 className="font-headline text-headline-md text-on-light-card">
-                        Padel Court &amp; Cricket Bowling Machine
-                      </h2>
-                      <p className="font-body text-body-md text-light-card-muted">
-                        Floodlit Padel matches and high-speed Cricket bowling machine sessions built
-                        for serious rallies and squad rivalries.
-                      </p>
-                    </header>
-                    <footer data-tilt-layer="cta">
-                      <button
-                        type="button"
-                        onClick={() => openBooking('padel-court', null)}
-                        className="inline-flex items-center gap-2 font-headline text-label-lg uppercase tracking-wider text-on-light-card transition-colors duration-state-change ease-state-change hover:text-electric-blue cursor-pointer"
-                      >
-                        <span>Reserve Court / Pitch</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    </footer>
-                  </article>
-                </div>
-              </div>
-
-              {/* Block 2: Digital Gaming */}
-              <div className="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
-                <div
-                  data-scroll-reveal="left"
-                  className="physical-stage order-2 lg:order-1 lg:col-span-4"
-                >
-                  <div className="zone-ambient-wash zone-wash-red-bl" aria-hidden="true" />
-                  <div className="physical-backplate" data-tilt-layer="backplate" aria-hidden="true" />
-                  <article
-                    data-tilt-card="med"
-                    className="flex flex-col justify-between gap-gutter-lg rounded-lg border-2 border-crimson-red/35 card-white-physical shadow-env-red p-gutter-xl"
-                  >
-                    <div className="card-specular" aria-hidden="true" />
-                    <header className="flex flex-col gap-gutter-sm" data-tilt-layer="text">
-                      <span
-                        data-tilt-layer="badge"
-                        className="w-fit arcade-pill arcade-pill-red text-on-crimson-red px-3 py-1 font-label text-label-md uppercase tracking-widest"
-                      >
-                        Digital Gaming
-                      </span>
-                      <h2 className="font-headline text-headline-md text-on-light-card">
-                        PS5 &amp; Counter-Strike PCs
-                      </h2>
-                      <p className="font-body text-body-md text-light-card-muted">
-                        4K PS5 lounge setups and high-refresh Counter-Strike PC stations tuned for
-                        zero-lag competitive play.
-                      </p>
-                    </header>
-                    <footer data-tilt-layer="cta">
-                      <button
-                        type="button"
-                        onClick={() => openBooking('ps5-lounge', null)}
-                        className="inline-flex items-center gap-2 font-headline text-label-lg uppercase tracking-wider text-on-light-card transition-colors duration-state-change ease-state-change hover:text-crimson-red cursor-pointer"
-                      >
-                        <span>Book Gaming Rig</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    </footer>
-                  </article>
-                </div>
-                <div data-scroll-reveal="right" className="relative order-1 lg:order-2 lg:col-span-8">
-                  <div className="zone-ambient-wash zone-wash-red-tr" aria-hidden="true" />
-                  <div className="relative z-10 overflow-hidden rounded-lg border-2 border-crimson-red/25 bg-navy-surface edge-light-red rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
-                    <div className="relative aspect-[16/9] w-full">
-                      <SafeImage
-                        src={ARENA_IMAGES.digitalGaming}
-                        alt="NEXGEN PS5 pods and Counter-Strike PC gaming stations"
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 66vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="block xl:hidden select-none -mb-6">
-                <span
-                  className="neon-outline-red inline-block"
-                  style={{ fontSize: 'clamp(42px, 11vw, 64px)' }}
-                  aria-hidden="true"
-                >
-                  <NeonLetters text="COMPETE" />
-                </span>
-              </div>
-
-              {/* Block 3: Indoor & Table Games */}
-              <div className="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
-                <div data-scroll-reveal="left" className="relative lg:col-span-7">
-                  <div className="zone-ambient-wash zone-wash-blue-tl" aria-hidden="true" />
-                  <div className="relative z-10 overflow-hidden rounded-lg border-2 border-electric-blue/25 bg-navy-surface edge-light-blue -rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
-                    <div className="relative aspect-[16/10] w-full">
-                      <SafeImage
-                        src={ARENA_IMAGES.tableGames}
-                        alt="NEXGEN Indoor and Table Games Snooker, Pool, Daboo Carrom, and Patti Foosball"
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 58vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-                </div>
-                <div data-scroll-reveal="right" className="physical-stage lg:col-span-5">
-                  <div className="zone-ambient-wash zone-wash-blue-br" aria-hidden="true" />
-                  <div className="physical-backplate" data-tilt-layer="backplate" aria-hidden="true" />
-                  <article
-                    data-tilt-card="high"
-                    className="flex flex-col justify-between gap-gutter-lg rounded-lg border-2 border-electric-blue/35 card-white-physical shadow-env-blue p-gutter-xl"
-                  >
-                    <div className="card-specular" aria-hidden="true" />
-                    <header className="flex flex-col gap-gutter-sm" data-tilt-layer="text">
-                      <span
-                        data-tilt-layer="badge"
-                        className="w-fit arcade-pill arcade-pill-blue text-on-electric-blue px-3 py-1 font-label text-label-md uppercase tracking-widest"
-                      >
-                        Indoor &amp; Table Games
-                      </span>
-                      <h2 className="font-headline text-headline-md text-on-light-card">
-                        Snooker, Pool, Daboo &amp; Patti
-                      </h2>
-                      <p className="font-body text-body-md text-light-card-muted">
-                        Tournament-grade Snooker Table, Pool Table, Daboo / Carrom boards, and Patti
-                        / Foosball tables for late-night rounds.
-                      </p>
-                    </header>
-                    <footer data-tilt-layer="cta">
-                      <button
-                        type="button"
-                        onClick={() => openBooking('snooker-table', null)}
-                        className="inline-flex items-center gap-2 font-headline text-label-lg uppercase tracking-wider text-on-light-card transition-colors duration-state-change ease-state-change hover:text-electric-blue cursor-pointer"
-                      >
-                        <span>Book a Table</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    </footer>
-                  </article>
-                </div>
-              </div>
-
-              {/* Block 4: Café & Lounge */}
-              <div className="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
-                <div
-                  data-scroll-reveal="left"
-                  className="physical-stage order-2 lg:order-1 lg:col-span-5"
-                >
-                  <div className="zone-ambient-wash zone-wash-red-bl" aria-hidden="true" />
-                  <div className="physical-backplate" data-tilt-layer="backplate" aria-hidden="true" />
-                  <article
-                    data-tilt-card="med"
-                    className="flex flex-col justify-between gap-gutter-lg rounded-lg border-2 border-crimson-red/35 card-white-physical shadow-env-dual p-gutter-xl"
-                  >
-                    <div className="card-specular" aria-hidden="true" />
-                    <header className="flex flex-col gap-gutter-sm" data-tilt-layer="text">
-                      <span
-                        data-tilt-layer="badge"
-                        className="w-fit arcade-pill arcade-pill-dark text-warm-amber px-3 py-1 font-label text-label-md uppercase tracking-widest"
-                      >
-                        Café &amp; Lounge
-                      </span>
-                      <h2 className="font-headline text-headline-md text-on-light-card">
-                        Café Food, Drinks &amp; Lounge
-                      </h2>
-                      <p className="font-body text-body-md text-light-card-muted">
-                        Refuel between matches with loaded café food, signature drinks, and relaxed
-                        lounge seating till 5 AM.
-                      </p>
-                    </header>
-                    <footer data-tilt-layer="cta">
-                      <button
-                        type="button"
-                        onClick={() => setCafeModalOpen(true)}
-                        className="inline-flex items-center gap-2 font-headline text-label-lg uppercase tracking-wider text-on-light-card transition-colors duration-state-change ease-state-change hover:text-crimson-red cursor-pointer"
-                      >
-                        <span>See Cafe Favorites</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    </footer>
-                  </article>
-                </div>
-                <div data-scroll-reveal="right" className="relative order-1 lg:order-2 lg:col-span-7">
-                  <div className="zone-ambient-wash zone-wash-red-tr" aria-hidden="true" />
-                  <div className="relative z-10 overflow-hidden rounded-lg border-2 border-warm-amber/25 bg-navy-surface edge-light-amber rotate-2 transition-transform duration-300 ease-out hover:rotate-0">
-                    <div className="relative aspect-[16/10] w-full">
-                      <SafeImage
-                        src={ARENA_IMAGES.cafeLounge}
-                        alt="NEXGEN Cafe and lounge food and iced drinks"
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 58vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
+                );
+              })()}
             </div>
           </div>
         </section>
@@ -1145,7 +1103,7 @@ export default function NexGenLanding() {
         {/* 6. Reservation Banner & Timings / Crowd Schedule */}
         <section
           id="reserve"
-          className="relative z-10 mx-auto max-w-7xl px-gutter-md py-section-sm md:px-page-margin md:py-section-md"
+          className="perf-section relative z-10 mx-auto max-w-7xl px-gutter-md py-section-sm md:px-page-margin md:py-section-md"
         >
           <div className="relative overflow-hidden rounded-lg border-2 border-electric-blue/30 card-navy edge-light-dual">
             <div className="absolute inset-0">
@@ -1191,15 +1149,16 @@ export default function NexGenLanding() {
                   >
                     Pick your zone, choose your time, and walk right in.
                   </p>
-                  <button
-                    type="button"
+                  <a
+                    href={getWhatsAppBookingUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     data-tilt-layer="cta"
-                    onClick={() => openBooking('padel-court', null)}
                     className="arcade-btn arcade-btn-red inline-flex w-full items-center justify-center gap-2 text-on-crimson-red px-6 py-3.5 font-headline text-[19px] leading-none font-bold uppercase tracking-wider cursor-pointer"
                   >
-                    <span>Reserve Your Spot</span>
+                    <span>Book Now on WhatsApp</span>
                     <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>
@@ -1232,7 +1191,7 @@ export default function NexGenLanding() {
 
               <div className="inline-flex -rotate-1 items-center justify-center bg-crimson-red text-on-crimson-red px-6 py-2 md:px-12 md:py-2.5 shadow-[0_14px_32px_-8px_rgba(0,0,0,0.85)]">
                 <span className="whitespace-nowrap font-display text-headline-sm sm:text-headline-md md:text-display-md uppercase tracking-tight leading-none">
-                  SNOOKER, POOL &amp; PATTI FOOSBALL
+                  SNOOKER, TABLE TENNIS &amp; PATTI FOOSBALL
                 </span>
               </div>
 
@@ -1256,7 +1215,7 @@ export default function NexGenLanding() {
         </section>
 
         {/* 8. Cafe & Food Spotlight */}
-        <section id="cafe" className="relative z-10 py-section-sm md:py-section-md">
+        <section id="cafe" className="perf-section relative z-10 py-section-sm md:py-section-md">
           <div className="pointer-events-none absolute inset-0 atmo-cafe-warm" aria-hidden="true" />
           <div
             className="hidden lg:block tubelight-left-blue top-4 h-56"
@@ -1342,7 +1301,7 @@ export default function NexGenLanding() {
 
               </div>
 
-              <div data-scroll-reveal="right" className="relative lg:col-span-7 lg:-mr-6 lg:-my-6">
+              <div data-scroll-reveal="right" className="relative lg:col-span-7">
                 <div
                   className="pointer-events-none absolute -top-12 -right-12 h-52 w-52 rounded-full"
                   style={{
@@ -1374,7 +1333,7 @@ export default function NexGenLanding() {
         </section>
 
         {/* 9. Crowd Schedule & Match Nights */}
-        <section id="events" className="relative z-10 py-section-sm md:py-section-md">
+        <section id="events" className="perf-section relative z-10 py-section-sm md:py-section-md">
           <div className="relative mx-auto max-w-7xl px-gutter-md md:px-page-margin">
             <div className="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12 items-stretch">
               {/* Left Card (Fri–Sun Mixed Get-Together & Match Nights - 7 cols) */}
@@ -1478,7 +1437,7 @@ export default function NexGenLanding() {
         </section>
 
         {/* 10. Social Proof / Testimonials */}
-        <section className="relative z-10 py-section-sm md:py-section-md">
+        <section className="perf-section relative z-10 py-section-sm md:py-section-md">
           <div className="relative mx-auto max-w-7xl px-gutter-md md:px-page-margin">
             <div className="flex flex-col gap-gutter-xl">
               <div
@@ -1601,7 +1560,7 @@ export default function NexGenLanding() {
         </section>
 
         {/* 11. Final Cinematic CTA Moment */}
-        <section className="relative z-10 overflow-hidden border-t border-outline-variant bg-ground/45 py-section-lg">
+        <section className="perf-section relative z-10 overflow-hidden border-t border-outline-variant bg-ground/45 py-section-lg">
           <div className="absolute inset-0">
             <SafeImage
               src={ARENA_IMAGES.heroLounge}
@@ -1637,14 +1596,15 @@ export default function NexGenLanding() {
                   data-tilt-layer="cta"
                   className="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs"
                 >
-                  <button
-                    type="button"
-                    onClick={() => openBooking('padel-court', null)}
+                  <a
+                    href={getWhatsAppBookingUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="arcade-btn arcade-btn-red inline-flex shrink-0 items-center justify-center gap-2 text-on-crimson-red px-7 py-3.5 font-headline text-[19px] leading-none font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer"
                   >
-                    <span>BOOK YOUR SLOT</span>
+                    <span>BOOK NOW</span>
                     <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
-                  </button>
+                  </a>
                   <button
                     type="button"
                     onClick={() => setCafeModalOpen(true)}
@@ -1654,6 +1614,357 @@ export default function NexGenLanding() {
                     <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
                   </button>
                 </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 12. Contact Information & Custom Tactical Gaming Location Map */}
+        <section
+          id="location"
+          className="perf-section relative z-10 border-t border-outline-variant py-section-sm md:py-section-md"
+        >
+          <div className="relative mx-auto max-w-7xl px-gutter-md md:px-page-margin">
+            <div className="mb-gutter-xl flex flex-col gap-gutter-xs md:flex-row md:items-end md:justify-between">
+              <div data-scroll-reveal="up" className="flex flex-col gap-gutter-xs">
+                <span className="font-label text-label-md uppercase tracking-widest text-sky-blue">
+                  SEC-04 // ARENA COORDINATES &amp; DIRECT LINE
+                </span>
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface text-balance">
+                  DROP INTO NEXGEN ARENA &amp; CAFE
+                </h2>
+              </div>
+              <span className="font-mono text-label-md uppercase tracking-wider text-on-surface-variant">
+                D:25 BLOCK L · NORTH NAZIMABAD · KARACHI
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 items-stretch gap-gutter-xl lg:grid-cols-12">
+              {/* Left: Contact Information & WhatsApp Book Now Card (5 cols) */}
+              <div data-scroll-reveal="left" className="physical-stage lg:col-span-5">
+                <div className="zone-ambient-wash zone-wash-red-bl" aria-hidden="true" />
+                <div className="physical-backplate" data-tilt-layer="backplate" aria-hidden="true" />
+                <article
+                  data-tilt-card="med"
+                  className="flex h-full flex-col justify-between gap-gutter-lg rounded-lg border-2 border-crimson-red/35 card-white-physical shadow-env-red p-gutter-xl"
+                >
+                  <div className="card-specular" aria-hidden="true" />
+
+                  <div className="flex flex-col gap-gutter-md" data-tilt-layer="text">
+                    <span
+                      data-tilt-layer="badge"
+                      className="w-fit arcade-pill arcade-pill-red text-on-crimson-red px-3 py-1 font-label text-label-md uppercase tracking-widest"
+                    >
+                      Contact &amp; Instant Booking
+                    </span>
+                    <h3 className="font-headline text-headline-md text-on-light-card uppercase">
+                      Reach the Floor Desk
+                    </h3>
+
+                    <div className="flex flex-col gap-gutter-sm pt-1">
+                      <div className="flex items-start gap-3 rounded-md border border-black/10 bg-black/[0.035] p-3.5">
+                        <MapPin
+                          className="mt-0.5 h-5 w-5 shrink-0 text-crimson-red"
+                          aria-hidden="true"
+                        />
+                        <div className="flex flex-col gap-0.5">
+                          <span className="font-label text-label-sm uppercase tracking-wider text-light-card-muted">
+                            Arena Address
+                          </span>
+                          <p className="font-headline text-title-md text-on-light-card">
+                            D:25 Block L North Nazimabad, Karachi, Pakistan
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start gap-3 rounded-md border border-black/10 bg-black/[0.035] p-3.5">
+                        <Clock
+                          className="mt-0.5 h-5 w-5 shrink-0 text-electric-blue"
+                          aria-hidden="true"
+                        />
+                        <div className="flex flex-col gap-0.5">
+                          <span className="font-label text-label-sm uppercase tracking-wider text-light-card-muted">
+                            Daily Hours &amp; Schedule
+                          </span>
+                          <p className="font-headline text-title-md text-on-light-card">
+                            4:00 PM – 5:00 AM Daily
+                          </p>
+                          <p className="font-body text-body-sm text-light-card-muted">
+                            Mon–Thu: Family Only · Fri–Sun: Mixed Get-Together
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start gap-3 rounded-md border border-black/10 bg-black/[0.035] p-3.5">
+                        <Phone
+                          className="mt-0.5 h-5 w-5 shrink-0 text-crimson-red"
+                          aria-hidden="true"
+                        />
+                        <div className="flex flex-col gap-0.5">
+                          <span className="font-label text-label-sm uppercase tracking-wider text-light-card-muted">
+                            WhatsApp &amp; Direct Call
+                          </span>
+                          <a
+                            href={getWhatsAppBookingUrl()}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-headline text-title-lg text-on-light-card tabular-nums hover:text-crimson-red transition-colors"
+                          >
+                            {NEXGEN_PHONE_DISPLAY}
+                          </a>
+                          <a
+                            href="mailto:hello@nexgenarena.cafe"
+                            className="font-body text-body-sm text-light-card-muted hover:text-electric-blue transition-colors"
+                          >
+                            hello@nexgenarena.cafe
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-3 sm:flex-row" data-tilt-layer="cta">
+                    <a
+                      href={getWhatsAppBookingUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="arcade-btn arcade-btn-red inline-flex flex-1 items-center justify-center gap-2 text-on-crimson-red px-6 py-3.5 font-headline text-[18px] leading-none font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer"
+                    >
+                      <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+                      <span>BOOK NOW</span>
+                    </a>
+                    <a
+                      href={NEXGEN_MAPS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="arcade-btn arcade-btn-blue inline-flex items-center justify-center gap-2 text-on-surface px-5 py-3.5 font-headline text-[17px] leading-none font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer"
+                    >
+                      <span>DIRECTIONS</span>
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              </div>
+
+              {/* Right: Custom Gaming-Lines Tactical Vector Map (7 cols) */}
+              <div data-scroll-reveal="right" className="relative lg:col-span-7">
+                <div className="zone-ambient-wash zone-wash-blue-br" aria-hidden="true" />
+                <a
+                  href={NEXGEN_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open NEXGEN ARENA & CAFE location in Google Maps"
+                  className="group relative flex h-full min-h-[380px] md:min-h-[440px] flex-col justify-between overflow-hidden rounded-lg border-2 border-electric-blue/40 bg-[#050812] edge-light-blue p-gutter-lg transition-transform duration-300 ease-out hover:scale-[1.008]"
+                >
+                  {/* Custom SVG Gaming-Lines Street & Radar Vector Map */}
+                  <svg
+                    className="pointer-events-none absolute inset-0 h-full w-full"
+                    viewBox="0 0 800 500"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <radialGradient id="nexgenMapGlowBlue" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stopColor="#1E6BFF" stopOpacity="0.34" />
+                        <stop offset="55%" stopColor="#3898FF" stopOpacity="0.09" />
+                        <stop offset="100%" stopColor="#050812" stopOpacity="0" />
+                      </radialGradient>
+                      <radialGradient id="nexgenPinPulse" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stopColor="#FF2A3C" stopOpacity="0.55" />
+                        <stop offset="60%" stopColor="#FF2A3C" stopOpacity="0.14" />
+                        <stop offset="100%" stopColor="#FF2A3C" stopOpacity="0" />
+                      </radialGradient>
+                      <pattern
+                        id="tacticalGridSmall"
+                        width="40"
+                        height="40"
+                        patternUnits="userSpaceOnUse"
+                      >
+                        <path
+                          d="M 40 0 L 0 0 0 40"
+                          fill="none"
+                          stroke="rgba(56,152,255,0.08)"
+                          strokeWidth="1"
+                        />
+                      </pattern>
+                    </defs>
+
+                    {/* Base Dark Tactical Grid */}
+                    <rect width="800" height="500" fill="#050812" />
+                    <rect width="800" height="500" fill="url(#tacticalGridSmall)" />
+                    <circle cx="420" cy="250" r="240" fill="url(#nexgenMapGlowBlue)" />
+
+                    {/* Secondary Urban Block Polygons */}
+                    <g fill="rgba(14,22,42,0.65)" stroke="rgba(56,152,255,0.16)" strokeWidth="1">
+                      <polygon points="70,60 220,60 205,155 55,155" />
+                      <polygon points="245,60 390,60 375,155 230,155" />
+                      <polygon points="455,55 615,55 600,150 440,150" />
+                      <polygon points="635,55 755,55 745,150 620,150" />
+                      <polygon points="50,185 195,185 180,295 35,295" />
+                      <polygon points="220,185 365,185 350,295 205,295" />
+                      <polygon points="465,180 610,180 595,295 450,295" />
+                      <polygon points="630,180 760,180 745,295 615,295" />
+                      <polygon points="40,330 185,330 170,435 25,435" />
+                      <polygon points="210,330 355,330 340,435 195,435" />
+                      <polygon points="455,330 605,330 590,435 440,435" />
+                    </g>
+
+                    {/* Highlighted Block L Sector Polygon */}
+                    <polygon
+                      points="375,180 445,180 432,295 362,295"
+                      fill="rgba(255,42,60,0.12)"
+                      stroke="#FF5263"
+                      strokeWidth="1.75"
+                    />
+
+                    {/* Neon Gaming Street & Arterial Corridors */}
+                    <g fill="none" strokeLinecap="round">
+                      {/* Main Diagonal / Arterial Roads */}
+                      <path
+                        d="M -20 170 L 820 166"
+                        stroke="rgba(56,152,255,0.55)"
+                        strokeWidth="4"
+                      />
+                      <path
+                        d="M -20 170 L 820 166"
+                        stroke="#8AD0FF"
+                        strokeWidth="1.2"
+                        strokeDasharray="12 10"
+                      />
+
+                      <path
+                        d="M -20 312 L 820 310"
+                        stroke="rgba(56,152,255,0.42)"
+                        strokeWidth="3.5"
+                      />
+
+                      {/* North Nazimabad Main Corridor */}
+                      <path
+                        d="M 418 -10 L 382 510"
+                        stroke="rgba(255,42,60,0.62)"
+                        strokeWidth="5"
+                      />
+                      <path
+                        d="M 418 -10 L 382 510"
+                        stroke="#FF9AA4"
+                        strokeWidth="1.4"
+                      />
+
+                      {/* Secondary Cross Gaming Lines */}
+                      <path d="M 218 0 L 182 500" stroke="rgba(56,152,255,0.28)" strokeWidth="2" />
+                      <path d="M 624 0 L 592 500" stroke="rgba(56,152,255,0.28)" strokeWidth="2" />
+                      <path
+                        d="M 90 490 L 735 30"
+                        stroke="rgba(56,152,255,0.18)"
+                        strokeWidth="1.5"
+                        strokeDasharray="6 8"
+                      />
+
+                      {/* Illuminated Route Path Leading Into D:25 Block L */}
+                      <path
+                        d="M 140 312 L 396 311 L 404 242"
+                        stroke="#3898FF"
+                        strokeWidth="3.5"
+                      />
+                      <circle cx="140" cy="312" r="4.5" fill="#3898FF" />
+                    </g>
+
+                    {/* Tactical Radar Rings & Crosshair Around NEXGEN Pin */}
+                    <g transform="translate(404, 242)">
+                      <circle r="92" fill="url(#nexgenPinPulse)" />
+                      <circle
+                        r="86"
+                        fill="none"
+                        stroke="rgba(56,152,255,0.32)"
+                        strokeWidth="1"
+                        strokeDasharray="8 6"
+                      />
+                      <circle
+                        r="52"
+                        fill="none"
+                        stroke="rgba(255,42,60,0.52)"
+                        strokeWidth="1.4"
+                      />
+                      <circle r="24" fill="rgba(255,42,60,0.20)" stroke="#FF5C6C" strokeWidth="1.8" />
+                      <line x1="-112" y1="0" x2="-62" y2="0" stroke="#3898FF" strokeWidth="1.4" />
+                      <line x1="62" y1="0" x2="112" y2="0" stroke="#3898FF" strokeWidth="1.4" />
+                      <line x1="0" y1="-112" x2="0" y2="-62" stroke="#3898FF" strokeWidth="1.4" />
+                      <line x1="0" y1="62" x2="0" y2="112" stroke="#3898FF" strokeWidth="1.4" />
+
+                      {/* Glowing Waypoint Diamond / Pin */}
+                      <polygon
+                        points="0,-22 14,-6 0,12 -14,-6"
+                        fill="#FF2A3C"
+                        stroke="#FEFEFD"
+                        strokeWidth="2"
+                      />
+                      <circle cy="-6" r="4" fill="#FEFEFD" />
+                    </g>
+
+                    {/* Map Sector Labels */}
+                    <g
+                      fill="rgba(196,200,212,0.55)"
+                      fontFamily="Source Code Pro, monospace"
+                      fontSize="10"
+                      fontWeight="600"
+                      letterSpacing="1.6"
+                    >
+                      <text x="92" y="114">SECTOR // BLK-K</text>
+                      <text x="492" y="110">SECTOR // BLK-M</text>
+                      <text x="242" y="160" fill="rgba(138,208,255,0.75)">
+                        SHAHRAH-E-SHER SHAH SURI
+                      </text>
+                      <text x="488" y="388">NORTH NAZIMABAD</text>
+                    </g>
+
+                    {/* Corner Gaming Reticle Brackets */}
+                    <g stroke="#5EB8FF" strokeWidth="2.5" fill="none" opacity="0.75">
+                      <path d="M 18 42 L 18 18 L 42 18" />
+                      <path d="M 758 18 L 782 18 L 782 42" />
+                      <path d="M 18 458 L 18 482 L 42 482" />
+                      <path d="M 758 482 L 782 482 L 782 458" />
+                    </g>
+                  </svg>
+
+                  {/* Top Tactical HUD Telemetry Bar */}
+                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 rounded-sm border border-electric-blue/45 bg-ground/90 px-3 py-1 font-mono text-label-sm uppercase tracking-wider text-sky-blue">
+                      <span className="h-2 w-2 rounded-full bg-crimson-red" />
+                      LIVE RADAR // BLOCK L · D:25
+                    </span>
+                    <span className="rounded-sm border border-outline bg-ground/85 px-2.5 py-1 font-mono text-label-sm uppercase tracking-wider text-on-surface-variant">
+                      24.9389° N · 67.0394° E
+                    </span>
+                  </div>
+
+                  {/* Center Callout Marker Badge Indicating NEXGEN ARENA & CAFE */}
+                  <div className="relative z-10 my-auto flex flex-col items-center justify-center pt-16 text-center pointer-events-none">
+                    <div className="rounded-md border-2 border-crimson-red bg-ground/95 px-4 py-2 shadow-[0_0_24px_rgba(255,42,60,0.55)]">
+                      <p className="font-headline text-title-md uppercase tracking-wider text-on-surface">
+                        NEXGEN ARENA &amp; CAFE
+                      </p>
+                      <p className="font-mono text-[11px] uppercase tracking-widest text-sky-blue">
+                        D:25 BLOCK L · NORTH NAZIMABAD
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Bottom Interactive Action Bar */}
+                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 rounded-md border border-electric-blue/35 bg-ground/90 px-4 py-3 backdrop-blur-xs">
+                    <div className="flex flex-col">
+                      <span className="font-headline text-label-lg uppercase tracking-wider text-on-surface">
+                        Tap Map to Launch Turn-by-Turn Navigation
+                      </span>
+                      <span className="font-body text-body-sm text-on-surface-variant">
+                        Dedicated parking right outside the Padel &amp; Cafe entrance till 5:00 AM
+                      </span>
+                    </div>
+                    <span className="arcade-pill arcade-pill-blue inline-flex items-center gap-1.5 px-3.5 py-1.5 font-headline text-label-md uppercase tracking-wider text-on-electric-blue group-hover:brightness-110">
+                      <span>Open Google Maps</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </a>
               </div>
             </div>
           </div>
@@ -1693,13 +2004,14 @@ export default function NexGenLanding() {
                 >
                   Discord
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setVenueModalTopic('directions')}
+                <a
+                  href={NEXGEN_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-crimson-red cursor-pointer"
                 >
                   Directions
-                </button>
+                </a>
               </div>
             </div>
 
@@ -1725,6 +2037,12 @@ export default function NexGenLanding() {
                   className="font-body text-body-sm text-on-surface-variant hover:text-on-surface"
                 >
                   Schedule
+                </a>
+                <a
+                  href="#location"
+                  className="font-body text-body-sm text-on-surface-variant hover:text-on-surface"
+                >
+                  Location
                 </a>
               </div>
 
@@ -1774,13 +2092,14 @@ export default function NexGenLanding() {
                 <span className="font-body text-body-sm text-on-surface-variant">
                   Mon–Thu: Family · Fri–Sun: Mixed
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setVenueModalTopic('directions')}
+                <a
+                  href={NEXGEN_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-left font-body text-body-sm text-on-surface-variant hover:text-sky-blue cursor-pointer"
                 >
                   D:25 Block L North Nazimabad, North Block L Nazimabad, Karachi, Pakistan.
-                </button>
+                </a>
               </div>
 
               <div className="flex flex-col gap-gutter-sm">

@@ -11,14 +11,43 @@ export const ARENA_IMAGES = {
   familySession: '/controller.jpg',
 } as const;
 
+/**
+ * Add your image file paths here (relative to /public, e.g. '/snookball.jpg').
+ * Leave as '' to display the built-in placeholder until the image is ready.
+ */
+export const SERVICE_IMAGES = {
+  snookball: '/snook_ball.jpg',
+  counterStrikePc: '/counter_strike.jpg',
+  ps5: '/ps5.jpg',
+  tableTennis: '/tabble_tennis.jpg',
+  snookerTable: '/snooker.png',
+  dabooCarrom: '/carrom.jpg',
+  foosballPatti: '/patti_foosball.jpg',
+  cricketBowlingMachine: '/cricket_bowling_machine.jpg',
+  padelCourt: '/padel_court.jpg',
+} as const;
+
+export const NEXGEN_WHATSAPP_NUMBER = '923202300053';
+export const NEXGEN_PHONE_DISPLAY = '0320-2300053';
+export const NEXGEN_MAPS_URL = 'https://maps.app.goo.gl/JhUxMBN24NTRHjGh8?g_st=awb';
+
+export function getWhatsAppBookingUrl(serviceName?: string): string {
+  const message = serviceName
+    ? `Hi NEXGEN Arena & Cafe! I would like to book ${serviceName}.`
+    : 'Hi NEXGEN Arena & Cafe! I would like to book a slot.';
+  return `https://wa.me/${NEXGEN_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 export type ZoneId =
-  | 'padel-court'
-  | 'cricket-machine'
-  | 'ps5-lounge'
+  | 'snookball'
   | 'cs-pc'
+  | 'ps5-lounge'
+  | 'table-tennis'
   | 'snooker-table'
-  | 'pool-table'
-  | 'table-games';
+  | 'daboo-carrom'
+  | 'foosball-patti'
+  | 'cricket-machine'
+  | 'padel-court';
 
 export interface BookableZone {
   id: ZoneId;
@@ -28,17 +57,79 @@ export interface BookableZone {
   maxPlayers: number;
   description: string;
   accent: 'blue' | 'red';
+  image: string;
 }
 
 export const BOOKABLE_ZONES: BookableZone[] = [
   {
-    id: 'padel-court',
+    id: 'snookball',
     category: 'Sports Arena',
-    name: 'Padel Court',
-    ratePerHour: 45,
+    name: 'Snookball',
+    ratePerHour: 24,
     maxPlayers: 4,
-    description: 'Floodlit panoramic glass court with pro turf & rackets included.',
+    description: 'Enjoy exciting snookball matches where football meets cue strategy with your squad.',
     accent: 'blue',
+    image: SERVICE_IMAGES.snookball,
+  },
+  {
+    id: 'cs-pc',
+    category: 'Digital Gaming',
+    name: 'Counter Strike PC',
+    ratePerHour: 14,
+    maxPlayers: 5,
+    description: 'Team up with friends and enjoy action-packed Counter-Strike matches in our gaming zone.',
+    accent: 'red',
+    image: SERVICE_IMAGES.counterStrikePc,
+  },
+  {
+    id: 'ps5-lounge',
+    category: 'Digital Gaming',
+    name: 'PS5',
+    ratePerHour: 18,
+    maxPlayers: 4,
+    description: 'Kick back in comfortable lounge seating and enjoy your favorite PlayStation games together.',
+    accent: 'red',
+    image: SERVICE_IMAGES.ps5,
+  },
+  {
+    id: 'table-tennis',
+    category: 'Indoor & Table Games',
+    name: 'Table Tennis',
+    ratePerHour: 14,
+    maxPlayers: 4,
+    description: 'Enjoy lively rallies and friendly table tennis matches with friends and family.',
+    accent: 'blue',
+    image: SERVICE_IMAGES.tableTennis,
+  },
+  {
+    id: 'snooker-table',
+    category: 'Indoor & Table Games',
+    name: 'Snooker Table',
+    ratePerHour: 22,
+    maxPlayers: 4,
+    description: 'Enjoy classic snooker frames and friendly competition in a relaxed indoor setting.',
+    accent: 'blue',
+    image: SERVICE_IMAGES.snookerTable,
+  },
+  {
+    id: 'daboo-carrom',
+    category: 'Indoor & Table Games',
+    name: 'Daboo (Carrom)',
+    ratePerHour: 10,
+    maxPlayers: 4,
+    description: 'Gather around the board and enjoy fun rounds of Daboo and Carrom with everyone.',
+    accent: 'blue',
+    image: SERVICE_IMAGES.dabooCarrom,
+  },
+  {
+    id: 'foosball-patti',
+    category: 'Indoor & Table Games',
+    name: 'Foosball / Patti',
+    ratePerHour: 12,
+    maxPlayers: 4,
+    description: 'Jump into energetic Foosball and Patti games built for nonstop group fun.',
+    accent: 'blue',
+    image: SERVICE_IMAGES.foosballPatti,
   },
   {
     id: 'cricket-machine',
@@ -46,53 +137,19 @@ export const BOOKABLE_ZONES: BookableZone[] = [
     name: 'Cricket Bowling Machine',
     ratePerHour: 32,
     maxPlayers: 6,
-    description: 'Programmable pace, swing & spin up to 150 km/h with safety netting.',
+    description: 'Step up to the crease and enjoy thrilling batting sessions and cricket challenges.',
     accent: 'blue',
+    image: SERVICE_IMAGES.cricketBowlingMachine,
   },
   {
-    id: 'ps5-lounge',
-    category: 'Digital Gaming',
-    name: '4K PS5 Lounge Pod',
-    ratePerHour: 18,
+    id: 'padel-court',
+    category: 'Sports Arena',
+    name: 'Padel Court',
+    ratePerHour: 45,
     maxPlayers: 4,
-    description: 'OLED 4K display, DualSense Edge controllers & plush booth seating.',
-    accent: 'red',
-  },
-  {
-    id: 'cs-pc',
-    category: 'Digital Gaming',
-    name: 'Counter-Strike PC Station',
-    ratePerHour: 14,
-    maxPlayers: 5,
-    description: '240Hz competitive monitors, low-latency LAN & pro peripherals.',
-    accent: 'red',
-  },
-  {
-    id: 'snooker-table',
-    category: 'Indoor & Table Games',
-    name: 'Tournament Snooker Table',
-    ratePerHour: 22,
-    maxPlayers: 4,
-    description: 'Full-size 12ft slate bed with Strachan cloth and pro cues.',
+    description: 'Enjoy energetic Padel rallies and team matches on a vibrant indoor court.',
     accent: 'blue',
-  },
-  {
-    id: 'pool-table',
-    category: 'Indoor & Table Games',
-    name: 'American Pool Table',
-    ratePerHour: 16,
-    maxPlayers: 4,
-    description: '8-ball & 9-ball championship table beside the lounge counter.',
-    accent: 'blue',
-  },
-  {
-    id: 'table-games',
-    category: 'Indoor & Table Games',
-    name: 'Daboo Carrom & Patti Foosball',
-    ratePerHour: 12,
-    maxPlayers: 4,
-    description: 'Tournament Carrom boards and heavy-duty Foosball tables.',
-    accent: 'blue',
+    image: SERVICE_IMAGES.padelCourt,
   },
 ];
 
@@ -245,7 +302,7 @@ export const DELIVERY_LOCATIONS = [
   'Counter-Strike PC Bay',
   'Padel Court Bench',
   'Cricket Nets Lounge',
-  'Snooker / Pool Table',
+  'Snooker / Table Tennis Area',
   'Cafe Lounge Booth',
 ];
 
