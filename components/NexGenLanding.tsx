@@ -1081,16 +1081,6 @@ export default function NexGenLanding() {
                             relaxed lounge seating till 5 AM.
                           </p>
                         </header>
-                        <footer data-tilt-layer="cta">
-                          <button
-                            type="button"
-                            onClick={() => setCafeModalOpen(true)}
-                            className="inline-flex items-center gap-2 font-headline text-label-lg uppercase tracking-wider text-on-light-card transition-colors duration-state-change ease-state-change hover:text-crimson-red cursor-pointer"
-                          >
-                            <span>See Cafe Favorites</span>
-                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                          </button>
-                        </footer>
                       </article>
                     </div>
                   </div>

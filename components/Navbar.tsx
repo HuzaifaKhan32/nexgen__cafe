@@ -11,12 +11,20 @@ interface NavbarProps {
   bookingCount: number;
 }
 
+const NAV_ITEMS = [
+  { href: '#zones', label: 'Zones' },
+  { href: '#ps5-slots', label: 'Gaming' },
+  { href: '#cafe', label: 'Cafe' },
+  { href: '#events', label: 'Schedule' },
+  { href: '#location', label: 'Location' },
+] as const;
+
 export default function Navbar({
-  onOpenBooking,
   onOpenCafeOrder,
   bookingCount,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>('');
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -33,7 +41,8 @@ export default function Navbar({
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-gutter-md py-gutter-md md:px-page-margin">
         <a
           href="#top"
-          className="flex items-center shrink-0 whitespace-nowrap"
+          onClick={() => setActiveHref('')}
+          className="flex items-center shrink-0 whitespace-nowrap transition-transform duration-150 active:scale-95"
           aria-label="NEXGEN ARENA & CAFE Home"
         >
           <div className="relative h-10 w-28 md:h-14 md:w-36 lg:h-16 lg:w-44">
@@ -48,45 +57,33 @@ export default function Navbar({
           </div>
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-gutter-lg lg:flex">
-          <a
-            href="#zones"
-            className="whitespace-nowrap shrink-0 font-body text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface"
-          >
-            Zones
-          </a>
-          <a
-            href="#ps5-slots"
-            className="whitespace-nowrap shrink-0 font-body text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface"
-          >
-            Gaming
-          </a>
-          <a
-            href="#cafe"
-            className="whitespace-nowrap shrink-0 font-body text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface"
-          >
-            Cafe
-          </a>
-          <a
-            href="#events"
-            className="whitespace-nowrap shrink-0 font-body text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface"
-          >
-            Schedule
-          </a>
-          <a
-            href="#location"
-            className="whitespace-nowrap shrink-0 font-body text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface"
-          >
-            Location
-          </a>
-          <a
-            href={getWhatsAppBookingUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whitespace-nowrap shrink-0 font-body text-label-lg text-sky-blue transition-colors duration-state-change ease-state-change hover:text-on-surface cursor-pointer"
-          >
-            Book Now{bookingCount > 0 ? ` (${bookingCount})` : ''}
-          </a>
+        <nav aria-label="Primary navigation" className="hidden items-center gap-2 lg:flex">
+          {NAV_ITEMS.map((item, idx) => {
+            const isActive = activeHref === item.href;
+            const isRed = idx % 2 === 1;
+
+            const activeClasses = isRed
+              ? 'border-[#FF5263] bg-crimson-red/20 text-white shadow-[inset_0_0_8px_rgba(255,42,60,0.45),0_0_12px_rgba(255,42,60,0.65)]'
+              : 'border-[#5EB8FF] bg-electric-blue/20 text-white shadow-[inset_0_0_8px_rgba(56,152,255,0.45),0_0_12px_rgba(30,107,255,0.65)]';
+
+            const idleClasses = isRed
+              ? 'border-transparent text-on-surface-variant hover:border-crimson-red/40 hover:bg-crimson-red/10 hover:text-on-surface active:border-[#FF5263] active:bg-crimson-red/25'
+              : 'border-transparent text-on-surface-variant hover:border-electric-blue/40 hover:bg-electric-blue/10 hover:text-on-surface active:border-[#5EB8FF] active:bg-electric-blue/25';
+
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setActiveHref(item.href)}
+                aria-current={isActive ? 'location' : undefined}
+                className={`whitespace-nowrap shrink-0 rounded-full border px-4 py-1.5 font-headline text-[15px] font-bold uppercase tracking-wider transition-all duration-150 active:translate-y-[2px] active:scale-[0.97] ${
+                  isActive ? activeClasses : idleClasses
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-gutter-sm shrink-0">
@@ -125,46 +122,37 @@ export default function Navbar({
         <div className="mobile-menu-inner">
           <div className="mb-gutter-md rounded-lg border-2 border-electric-blue/40 card-navy edge-light-dual p-gutter-lg flex flex-col gap-gutter-md">
             <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
-              <a
-                href="#zones"
-                onClick={() => setMenuOpen(false)}
-                className="mobile-menu-link flex items-center justify-between rounded-md px-3 py-2 font-headline text-title-md uppercase tracking-wider text-on-surface transition-colors hover:bg-electric-blue/15 hover:text-sky-blue"
-              >
-                <span>Zones</span>
-                <ChevronRight className="h-4 w-4 text-sky-blue" aria-hidden="true" />
-              </a>
-              <a
-                href="#ps5-slots"
-                onClick={() => setMenuOpen(false)}
-                className="mobile-menu-link flex items-center justify-between rounded-md px-3 py-2 font-headline text-title-md uppercase tracking-wider text-on-surface transition-colors hover:bg-electric-blue/15 hover:text-sky-blue"
-              >
-                <span>Gaming</span>
-                <ChevronRight className="h-4 w-4 text-sky-blue" aria-hidden="true" />
-              </a>
-              <a
-                href="#cafe"
-                onClick={() => setMenuOpen(false)}
-                className="mobile-menu-link flex items-center justify-between rounded-md px-3 py-2 font-headline text-title-md uppercase tracking-wider text-on-surface transition-colors hover:bg-electric-blue/15 hover:text-sky-blue"
-              >
-                <span>Cafe</span>
-                <ChevronRight className="h-4 w-4 text-sky-blue" aria-hidden="true" />
-              </a>
-              <a
-                href="#events"
-                onClick={() => setMenuOpen(false)}
-                className="mobile-menu-link flex items-center justify-between rounded-md px-3 py-2 font-headline text-title-md uppercase tracking-wider text-on-surface transition-colors hover:bg-electric-blue/15 hover:text-sky-blue"
-              >
-                <span>Schedule</span>
-                <ChevronRight className="h-4 w-4 text-sky-blue" aria-hidden="true" />
-              </a>
-              <a
-                href="#location"
-                onClick={() => setMenuOpen(false)}
-                className="mobile-menu-link flex items-center justify-between rounded-md px-3 py-2 font-headline text-title-md uppercase tracking-wider text-on-surface transition-colors hover:bg-electric-blue/15 hover:text-sky-blue"
-              >
-                <span>Location</span>
-                <ChevronRight className="h-4 w-4 text-sky-blue" aria-hidden="true" />
-              </a>
+              {NAV_ITEMS.map((item, idx) => {
+                const isActive = activeHref === item.href;
+                const isRed = idx % 2 === 1;
+
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => {
+                      setActiveHref(item.href);
+                      setMenuOpen(false);
+                    }}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`mobile-menu-link flex items-center justify-between rounded-md border px-3.5 py-2.5 font-headline text-title-md uppercase tracking-wider transition-all duration-150 active:translate-y-[1.5px] active:scale-[0.98] ${
+                      isActive
+                        ? isRed
+                          ? 'border-[#FF5263] bg-crimson-red/20 text-white shadow-[inset_0_0_8px_rgba(255,42,60,0.4),0_0_10px_rgba(255,42,60,0.5)]'
+                          : 'border-[#5EB8FF] bg-electric-blue/20 text-white shadow-[inset_0_0_8px_rgba(56,152,255,0.4),0_0_10px_rgba(30,107,255,0.5)]'
+                        : 'border-transparent text-on-surface hover:border-electric-blue/35 hover:bg-electric-blue/15 hover:text-sky-blue'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronRight
+                      className={`h-4 w-4 ${
+                        isActive && isRed ? 'text-crimson-red' : 'text-sky-blue'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </a>
+                );
+              })}
             </nav>
 
             <div className="border-t border-outline-variant pt-gutter-md flex flex-col gap-3">
